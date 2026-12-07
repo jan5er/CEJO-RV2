@@ -118,6 +118,7 @@ function Game() {
   const isPaused = game.phase === 'paused';
   const isModalOpen = game.phase === 'selecting' || isPaused;
   const isCountryGuess = game.activeMode?.kind === 'countryGuess';
+  const isSandbox = game.activeMode?.kind === 'sandbox';
   const isCountryGuessRunning = isCountryGuess && game.phase === 'started';
   const highlightedCountries =
     (isCountryGuessRunning || (isCountryGuess && isPaused)) && currentQuestion && 'mapCountries' in currentQuestion
@@ -182,6 +183,11 @@ function Game() {
 
   const selectMode = async (mode: GameMode) => {
     resetGame('selecting');
+    if (mode.kind === 'sandbox') {
+      // Prosti način nima vprašanj, zato API ni potreben
+      dispatch({ type: 'modeLoaded', mode, questions: [] });
+      return;
+    }
     const requestId = ++modeRequestId.current;
     dispatch({ type: 'loading', modeId: mode.id });
     try {
@@ -208,7 +214,7 @@ function Game() {
   };
 
   const selectMapLocation = (data: EuropeMapClickEvent) => {
-    if (game.phase !== 'started' || isCountryGuess || isAnswerSubmitted || checkingAnswer.current) {
+    if (game.phase !== 'started' || isCountryGuess || isSandbox || isAnswerSubmitted || checkingAnswer.current) {
       return;
     }
     const coordinates = { lng: data.lngLat.lng, lat: data.lngLat.lat };
@@ -583,13 +589,20 @@ function Game() {
               {formatTime(game.elapsedMs)}
             </span>
           )}
-          <GameButton type="pause" label={gameText.controls.pause} hover onClick={() => void pause()} />
-          <GameButton type="stop" label={gameText.controls.stop} hover onClick={stop} />
+          {!isSandbox && (
+            <GameButton type="pause" label={gameText.controls.pause} hover onClick={() => void pause()} />
+          )}
+          <GameButton
+            type="stop"
+            label={isSandbox ? gameText.controls.exitSandbox : gameText.controls.stop}
+            hover
+            onClick={stop}
+          />
         </FloatingPanel>
       )}
       {game.activeMode && (
         <>
-          {!isQuizComplete && (
+          {!isQuizComplete && !isSandbox && (
             <PlayerScore
               name={currentPlayer}
               points={game.points}
@@ -623,7 +636,7 @@ function Game() {
               />
             </FloatingPanel>
           )}
-          {gameState === 'started' && !isCountryGuess && (
+          {gameState === 'started' && !isCountryGuess && !isSandbox && (
             <FloatingPanel position="left-center" mobilePosition="bottom-center">
               <QuestionPanel
                 question={currentQuestion}

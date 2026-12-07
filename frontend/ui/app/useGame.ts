@@ -26,13 +26,19 @@ export const GAME_MODES = [
     ...gameText.modes.guessCountry,
     display: {},
   },
+  {
+    id: 4,
+    kind: "sandbox",
+    ...gameText.modes.sandbox,
+    display: { country: true, city: true, navigation: true },
+  },
 ] satisfies ({
   id: number;
   name: string;
   description: string;
   icon: string;
   display: EuropeMapDisplay;
-} & ({ kind: "map"; type: QuestionType } | { kind: "countryGuess" }))[];
+} & ({ kind: "map"; type: QuestionType } | { kind: "countryGuess" } | { kind: "sandbox" }))[];
 
 export type GameMode = (typeof GAME_MODES)[number];
 export type GamePhase = "ready" | "selecting" | "started" | "paused" | "completed";

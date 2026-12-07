@@ -21,6 +21,11 @@ export const gameText = {
       description: 'Na zemljevidu je označena država. Čim hitreje vpiši njeno ime.',
       icon: '⏱️',
     },
+    sandbox: {
+      name: 'Prosti način',
+      description: 'Brez vprašanj in točk. Prosto raziskuj zemljevid Evrope.',
+      icon: '🧭',
+    },
     startAction: 'Začni igrati',
     loadingAction: 'Nalaganje vprašanj…',
     actionArrow: '→',
@@ -127,6 +132,7 @@ export const gameText = {
   controls: {
     pause: 'Začasno ustavi igro',
     stop: 'Končaj igro',
+    exitSandbox: 'Zapusti prosti način',
     back: 'Nazaj',
     pausedEyebrow: 'IGRA JE ZAČASNO USTAVLJENA',
     readyEyebrow: 'SI PRIPRAVLJEN NA RAZISKOVANJE?',
