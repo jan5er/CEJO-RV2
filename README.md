@@ -58,3 +58,30 @@ docker compose stop frontend backend
 ```
 
 Navodila so v [backend/README.md](backend/README.md) in [frontend/README.md](frontend/README.md).
+
+### Hiter zagon z enim ukazom
+
+V korenu repozitorija je `package.json`, ki zažene vse naenkrat. Potrebuješ Docker Desktop in Node.js.
+
+1. Ustavi vsebnika aplikacije, če tečeta: `docker compose stop frontend backend`
+2. Namesti odvisnosti in zgradi knjižnico komponent: `npm run setup`
+3. Ustvari lokalni datoteki z nastavitvami (v repozitorij se ne shranita):
+   - `backend/.env`: kopiraj `backend/.env.example`
+     (`copy backend\.env.example backend\.env` v cmd, `cp backend/.env.example backend/.env` drugje)
+   - `frontend/ui/.env.local` z vsebino:
+     ```
+     NEXT_PUBLIC_API_URL=http://localhost:8080/api
+     NEXT_PUBLIC_USE_MOCK_QUESTIONS=false
+     NEXT_PUBLIC_USE_MOCK_GEO=true
+     ```
+     Brez `NEXT_PUBLIC_API_URL` brskalnik kliče `/api` na vratih 3000 in dobi napako 404.
+4. Zaženi: `npm run dev`
+
+`npm run dev` zažene bazo v Dockerju, zgradi `frontend/components` ter zažene API (`:8080`) in aplikacijo (`:3000`) z osveževanjem ob spremembah.
+
+| Ukaz | Kaj naredi |
+| --- | --- |
+| `npm run setup` | Namesti odvisnosti v vseh mapah in zgradi komponente |
+| `npm run dev` | Baza, API in aplikacija skupaj |
+| `npm run dev:backend` / `npm run dev:frontend` | Samo en del |
+| `npm run build:components` | Znova zgradi `frontend/components`, potrebno po spremembah v njej |
