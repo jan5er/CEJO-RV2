@@ -21,6 +21,20 @@ export const gameText = {
       description: 'Na zemljevidu je označena država. Čim hitreje vpiši njeno ime.',
       icon: '⏱️',
     },
+    continents: {
+      name: 'Kontinent',
+      description: 'Izberi kontinent za igro',
+      icon: '🗺️',
+      label: 'Kontinent',
+      list: [
+        "Afrika",
+        "Azija",
+        "Evropa",
+        "Severna Amerika",
+        "Južna Amerika",
+        "Avstralija"
+      ]
+    },
     startAction: 'Začni igrati',
     loadingAction: 'Nalaganje vprašanj…',
     actionArrow: '→',

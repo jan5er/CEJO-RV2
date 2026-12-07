@@ -101,6 +101,7 @@ function Game() {
   const leaderboardRequestId = useRef(0);
   const [mapError, setMapError] = useState<string | null>(null);
   const [leaderboardError, setLeaderboardError] = useState<string | null>(null);
+  const [selectedContinent, setSelectedContinent] = useState<string>(gameText.modes.continents.list[3]);
   const gameState = game.phase;
   const display = game.activeMode?.display ?? DEFAULT_DISPLAY;
   const leaderboards =
@@ -127,6 +128,7 @@ function Game() {
   const notices = [mapError, activeLeaderboardError, game.error].filter(
     (notice): notice is string => notice !== null,
   );
+  
 
   useEffect(() => {
     gameStateRef.current = game.phase;
@@ -671,6 +673,34 @@ function Game() {
           )
         }
       >
+        {!game.activeMode &&
+          (
+            <div style={{gridColumn: "1 / -1"}}>
+            <Card key={"continent_select"} onClick={() => {}} style={{marginLeft: "auto", marginRight:"auto", width: "30vw"}}>
+              <span className={styles.cardIcon}>{gameText.modes.continents.icon}</span>
+              <span className={styles.cardDescription} style={{marginBottom: "1vh", marginTop:"-9px"}}>{gameText.modes.continents.description}</span>
+
+              <label className={styles.cardTitle} htmlFor="floating-position">
+                  {gameText.modes.continents.label}
+                </label>
+                <select
+                  id="floating-position"
+                  className={styles.select}
+                  value={selectedContinent}
+                  onChange={(event) => {
+                    const continent = gameText.modes.continents.list.find((option) => option === event.currentTarget.value);
+                    if (continent) {
+                      setSelectedContinent(continent);
+                    }
+                  }}
+                >
+                  {gameText.modes.continents.list.map((continent) => (
+                    <option key={continent}>{continent}</option>
+                  ))}
+                </select>                      
+            </Card>
+            </div>           
+          )}
         {!game.activeMode &&
           GAME_MODES.map((mode) => (
             <Card key={mode.name} onClick={() => void selectMode(mode)}>
