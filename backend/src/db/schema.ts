@@ -1,6 +1,10 @@
 import { sql } from "drizzle-orm";
 import {
+  boolean,
+  check,
+  char,
   doublePrecision,
+  index,
   integer,
   pgEnum,
   pgTable,
@@ -137,8 +141,53 @@ export const maturaResults = pgTable(
   (t) => [primaryKey({ columns: [t.sessionId, t.position] })],
 );
 
+export const countryIndicator = pgEnum("country_indicator", [
+  "population",
+  "gdp_per_capita",
+  "area",
+  "population_density",
+]);
+
+export const countryStats = pgTable(
+  "country_stats",
+  {
+    iso3: char("iso3", { length: 3 }).notNull(),
+    indicator: countryIndicator("indicator").notNull(),
+    value: doublePrecision("value").notNull(),
+    year: integer("year").notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.iso3, t.indicator] })],
+);
+
+export const climateStations = pgTable(
+  "climate_stations",
+  {
+    // Brez samodejnega štetja, ker številke določi uvozna skripta in ostanejo enake ob razširitvi
+    id: integer("id").primaryKey(),
+    iso3: char("iso3", { length: 3 }).notNull(),
+    name: text("name").notNull(),
+    capital: boolean("capital").notNull().default(false),
+    lat: doublePrecision("lat").notNull(),
+    lng: doublePrecision("lng").notNull(),
+    elevation: integer("elevation").notNull(),
+    periodStart: integer("period_start").notNull(),
+    periodEnd: integer("period_end").notNull(),
+    temperature: doublePrecision("temperature").array().notNull(),
+    precipitation: doublePrecision("precipitation").array().notNull(),
+  },
+  (t) => [
+    index("climate_stations_iso3_idx").on(t.iso3),
+    check("climate_stations_temperature_months", sql`array_length(${t.temperature}, 1) = 12`),
+    check("climate_stations_precipitation_months", sql`array_length(${t.precipitation}, 1) = 12`),
+  ],
+);
+
 export type User = typeof users.$inferSelect;
 export type NewUser = typeof users.$inferInsert;
 export type Question = typeof questions.$inferSelect;
 export type NewQuestion = typeof questions.$inferInsert;
 export type NewGuessCountry = typeof guessCountries.$inferInsert;
+export type CountryStat = typeof countryStats.$inferSelect;
+export type NewCountryStat = typeof countryStats.$inferInsert;
+export type ClimateStation = typeof climateStations.$inferSelect;
+export type NewClimateStation = typeof climateStations.$inferInsert;
