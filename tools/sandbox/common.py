@@ -18,9 +18,19 @@ from typing import Any
 
 UA = {"User-Agent": "Meridiani/1.0 (+https://github.com/jan5er/CEJO-RV2)"}
 
+MAP_DIR = Path(__file__).resolve().parents[2] / "frontend" / "ui" / "api"
+
 
 def load_json(path: Path) -> Any:  # pyright: ignore[reportAny, reportExplicitAny]
     return json.loads(path.read_text(encoding="utf-8"))  # pyright: ignore[reportAny]
+
+
+def map_countries() -> set[str]:
+    codes: set[str] = set()
+    for path in MAP_DIR.glob("*.geo.json"):
+        for feature in load_json(path)["features"]:  # pyright: ignore[reportAny]
+            codes.add(feature["properties"]["ISO3166-1-Alpha-3"])  # pyright: ignore[reportAny]
+    return codes
 
 
 def save_json(path: Path, data: Any) -> None:  # pyright: ignore[reportAny, reportExplicitAny]

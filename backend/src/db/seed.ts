@@ -1,14 +1,22 @@
 import { readFileSync } from "node:fs";
 import { notInArray, sql } from "drizzle-orm";
 import { db, pool } from "./index.js";
-import { countryStats, guessCountries, questions, type NewCountryStat } from "./schema.js";
+import {
+  climateStations,
+  countryStats,
+  guessCountries,
+  questions,
+  type NewClimateStation,
+  type NewCountryStat,
+} from "./schema.js";
 import { seedGuessCountries } from "./seedGuessCountries.js";
 import { seedQuestions } from "./seedQuestions.js";
 
-// Ustvari tools/sandbox/build.py iz podatkov World Bank
-const seedCountryStats = JSON.parse(
-  readFileSync(new URL("../data/country-stats.json", import.meta.url), "utf8"),
-) as NewCountryStat[];
+// Obe datoteki ustvari tools/sandbox/build.py iz podatkov World Bank in Open-Meteo
+const readData = <T>(file: string): T =>
+  JSON.parse(readFileSync(new URL(`../data/${file}`, import.meta.url), "utf8")) as T;
+const seedCountryStats = readData<NewCountryStat[]>("country-stats.json");
+const seedClimateStations = readData<NewClimateStation[]>("climate-stations.json");
 
 // Ob ponovnem zagonu obstoječa vprašanja posodobi in odstrani tista, ki jih ni več v seznamu
 try {
@@ -57,13 +65,42 @@ try {
     // Nanje se nič ne sklicuje, zato jih je najlažje v celoti zamenjati
     await tx.delete(countryStats);
     await tx.insert(countryStats).values(seedCountryStats);
+
+    await tx.delete(climateStations).where(
+      notInArray(
+        climateStations.id,
+        seedClimateStations.map(({ id }) => id),
+      ),
+    );
+    // Pred prvim uvozom iz Open-Meteo je seznam prazen, values() pa zahteva vsaj eno vrstico
+    if (seedClimateStations.length > 0) {
+      await tx
+        .insert(climateStations)
+        .values(seedClimateStations)
+        .onConflictDoUpdate({
+          target: climateStations.id,
+          set: {
+            iso3: sql`excluded.iso3`,
+            name: sql`excluded.name`,
+            capital: sql`excluded.capital`,
+            lat: sql`excluded.lat`,
+            lng: sql`excluded.lng`,
+            elevation: sql`excluded.elevation`,
+            periodStart: sql`excluded.period_start`,
+            periodEnd: sql`excluded.period_end`,
+            temperature: sql`excluded.temperature`,
+            precipitation: sql`excluded.precipitation`,
+          },
+        });
+    }
   });
 
   const count = await db.$count(questions);
   const countryCount = await db.$count(guessCountries);
   const statCount = await db.$count(countryStats);
+  const stationCount = await db.$count(climateStations);
   console.log(
-    `Seed uspešen, vprašanj v bazi: ${count}, držav za ugibanje: ${countryCount}, kazalnikov držav: ${statCount}`,
+    `Seed uspešen, vprašanj v bazi: ${count}, držav za ugibanje: ${countryCount}, kazalnikov držav: ${statCount}, klimatskih postaj: ${stationCount}`,
   );
 } catch (error) {
   console.error("Seed ni uspel:", error instanceof Error ? error.message : error);
