@@ -43,15 +43,17 @@ npm run dev
 
 API je na voljo na `http://localhost:8080/api`.
 
+Vprašanja za zemljevid in igra Ugotovi državo uporabljajo mock podatke iz datotek in za te endpoint-e ne potrebujejo PostgreSQL. Stanje iger Ugotovi državo je v pomnilniku API-ja in se ob njegovem ponovnem zagonu izbriše.
+
 | Endpoint | Kaj naredi |
 | --- | --- |
 | `POST /api/auth/register` | Ustvari račun in vrne žeton ter uporabnika |
 | `POST /api/auth/login` | Preveri e-pošto in geslo ter vrne žeton in uporabnika |
 | `GET /api/auth/me` | Vrne prijavljenega uporabnika, potreben je žeton |
-| `GET /api/questions?type=cities\|countries` | Vrne 10 naključnih vprašanj brez pravilnega odgovora |
-| `POST /api/questions/check` | Preveri odgovor ter vrne pravilni odgovor in točke |
+| `GET /api/questions?type=cities\|countries&continent=<continent>` | Vrne do 10 naključnih vprašanj za izbrano celino brez pravilnega odgovora |
+| `POST /api/questions/check` | Preveri odgovor (vključno s celino) ter vrne pravilni odgovor in točke |
 | `GET /api/leaderboard?gameModeId=1` | Za zdaj vrne prazen seznam, ker rezultatov še ne shranjujemo |
-| `POST /api/country-guess/games` | Ustvari igro Ugotovi državo z 10 naključnimi državami |
+| `POST /api/country-guess/games` | S telesom `{"continent":"Europe"}` ustvari igro z 10 naključnimi državami s te celine |
 | `POST /api/country-guess/games/:id/guess` | Preveri odgovor za trenutno državo, ime razkrije šele pri pravilnem odgovoru |
 | `POST /api/country-guess/games/:id/skip` | Preskoči trenutno državo in razkrije njeno ime |
 | `POST /api/country-guess/games/:id/pause`, `/resume` | Ustavi in nadaljuje merjenje časa |

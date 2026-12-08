@@ -2,14 +2,14 @@
 @accessToken = replace-with-access-token
 
 ### Get city questions
-GET {{baseUrl}}/questions?type=cities
+GET {{baseUrl}}/questions?type=cities&continent=Europe
 Accept: application/json
 # Authorization: Bearer {{accessToken}}
 
 # Expected response:
 # [
 #   {
-#     "id": 101,
+#     "id": 100001,
 #     "prompt": "Which city is the capital of France?",
 #     "hint": "Look in northern France, near the Seine.",
 #     "fact": "Paris is home to the Eiffel Tower and the Louvre."
@@ -23,7 +23,8 @@ Accept: application/json
 # Authorization: Bearer {{accessToken}}
 
 {
-  "questionId": 101,
+  "questionId": 100001,
+  "continent": "Europe",
   "answer": {
     "lng": 2.3522,
     "lat": 48.8566
@@ -57,7 +58,7 @@ POST {{baseUrl}}/country-guess/games
 Content-Type: application/json
 Accept: application/json
 
-{}
+{ "continent": "Europe" }
 
 # Expected response:
 # {

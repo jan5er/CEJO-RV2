@@ -746,7 +746,6 @@ const distanceInKilometers = (first: LngLat, second: LngLat) => {
   return 6371 * 2 * Math.atan2(Math.sqrt(haversine), Math.sqrt(1 - haversine));
 };
 
-//TODO: Razširi da še je v backendu
 export const getMockQuestionsForType = async (
   type: QuestionType,
   continent: GameContinents

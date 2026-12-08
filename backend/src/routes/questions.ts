@@ -1,12 +1,10 @@
-import { eq, sql } from "drizzle-orm";
 import { Router } from "express";
-import { db } from "../db/index.js";
-import { questions } from "../db/schema.js";
+import { mockQuestions } from "../data/mockGameData.js";
+import { isGameContinent } from "../gameContinents.js";
 import { scoreAnswer, scoreCountryAnswer, type LngLat } from "../scoring.js";
 
 const QUESTIONS_PER_GAME = 10;
 
-// Način igre na frontendu in kategorija vprašanj, ki jo uporablja
 const gameModeCategories = {
   cities: "capitals",
   countries: "countries",
@@ -25,52 +23,65 @@ const isLngLat = (value: unknown): value is LngLat => {
   );
 };
 
+const shuffled = <T,>(items: readonly T[]): T[] => {
+  const result = [...items];
+  for (let i = result.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [result[i], result[j]] = [result[j], result[i]];
+  }
+  return result;
+};
+
 export const questionsRouter = Router();
 
-questionsRouter.get("/", async (req, res) => {
-  const { type } = req.query;
-  if (!isGameMode(type)) {
-    res.status(400).json({ error: `Parameter type mora biti eden od: ${Object.keys(gameModeCategories).join(", ")}` });
+questionsRouter.get("/", (req, res) => {
+  const { type, continent } = req.query;
+  if (!isGameMode(type) || !isGameContinent(continent)) {
+    res.status(400).json({ error: "Parameterja type in continent morata biti veljavna" });
     return;
   }
 
-  // Brez lng in lat, da pravilni odgovor ni viden pred oddajo
-  const rows = await db
-    .select({
-      id: questions.id,
-      prompt: questions.prompt,
-      hint: questions.hint,
-      fact: questions.fact,
-    })
-    .from(questions)
-    .where(eq(questions.category, gameModeCategories[type]))
-    .orderBy(sql`random()`)
-    .limit(QUESTIONS_PER_GAME);
+  const rows = shuffled(
+    mockQuestions.filter(
+      (question) =>
+        question.category === gameModeCategories[type] &&
+        question.continent === continent,
+    ),
+  )
+    .slice(0, QUESTIONS_PER_GAME)
+    .map(({ id, prompt, hint, fact, locationName }) => ({
+      id,
+      prompt,
+      hint,
+      fact,
+      ...(locationName === null ? {} : { locationName }),
+    }));
 
   res.json(rows);
 });
 
-questionsRouter.post("/check", async (req, res) => {
-  const { questionId, answer } = (req.body ?? {}) as Record<string, unknown>;
-  if (!Number.isInteger(questionId) || !isLngLat(answer)) {
-    res.status(400).json({ error: "Telo zahteve mora vsebovati questionId in answer z lng in lat" });
+questionsRouter.post("/check", (req, res) => {
+  const { questionId, answer, continent } = (req.body ?? {}) as Record<string, unknown>;
+  if (!Number.isInteger(questionId) || !isLngLat(answer) || !isGameContinent(continent)) {
+    res.status(400).json({ error: "Telo zahteve mora vsebovati questionId, continent in answer z lng in lat" });
     return;
   }
 
-  const [question] = await db
-    .select({ lng: questions.lng, lat: questions.lat, country: questions.country })
-    .from(questions)
-    .where(eq(questions.id, questionId as number));
-
+  const question = mockQuestions.find(
+    ({ id, continent: questionContinent }) =>
+      id === questionId && questionContinent === continent,
+  );
   if (!question) {
     res.status(404).json({ error: `Vprašanje ${questionId} ne obstaja` });
     return;
   }
 
-  const { country, ...correctAnswer } = question;
-  const score = country
-    ? scoreCountryAnswer(answer, correctAnswer, country)
-    : scoreAnswer(answer, correctAnswer);
+  const score = question.country
+    ? scoreCountryAnswer(answer, { lng: question.lng, lat: question.lat }, question.country, continent)
+    : scoreAnswer(answer, { lng: question.lng, lat: question.lat });
 
-  res.json({ correctAnswer, ...score });
+  res.json({
+    correctAnswer: { lng: question.lng, lat: question.lat },
+    ...score,
+  });
 });

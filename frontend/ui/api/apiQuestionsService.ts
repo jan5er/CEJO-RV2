@@ -7,6 +7,7 @@ import type {
   QuestionAnswerFeedback,
   QuestionType,
 } from './types';
+import type { GameContinents } from '@/app/useGame';
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null;
@@ -68,8 +69,11 @@ export const checkQuestionAnswer = async (
   };
 };
 
-export const getQuestionsForType = async (type: QuestionType): Promise<Question[]> => {
-  const query = new URLSearchParams({ type });
+export const getQuestionsForType = async (
+  type: QuestionType,
+  continent: GameContinents,
+): Promise<Question[]> => {
+  const query = new URLSearchParams({ type, continent });
   const data = await requestJson(`/questions?${query}`);
 
   if (!Array.isArray(data) || !data.every(isQuestion)) {

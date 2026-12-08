@@ -301,7 +301,6 @@ const currentCountry = (game: MockGame, questionId: number): MockCountry => {
 export const createMockCountryGuessGame = async (continent: GameContinents): Promise<CountryGuessGame> => {
   const id = String(++lastMockGameId);
 
-  //TODO: Tole mora iti še na backend zato da je lahka pol NEXT_PUBLIC_USE_MOCK_QUESTIONS=false
   let mockCountries: readonly MockCountry[] = [];
   switch (continent) {
     case "Africa":

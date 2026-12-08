@@ -1,4 +1,5 @@
 import { requestJson } from './api';
+import type { GameContinents } from '@/app/useGame';
 import type {
   CheckCountryGuess,
   CountryGuessFeedback,
@@ -42,8 +43,8 @@ const postJson = (path: string, body?: unknown) =>
     body: JSON.stringify(body ?? {}),
   });
 
-export const createCountryGuessGame = async (): Promise<CountryGuessGame> => {
-  const data = await postJson('/country-guess/games');
+export const createCountryGuessGame = async (continent: GameContinents): Promise<CountryGuessGame> => {
+  const data = await postJson('/country-guess/games', { continent });
 
   if (
     !isRecord(data) ||

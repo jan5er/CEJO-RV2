@@ -1,4 +1,5 @@
 import { isInsideCountry, nearestCountryBoundaryDistance } from "./countryShapes.js";
+import type { GameContinent } from "./gameContinents.js";
 
 export interface LngLat {
   lng: number;
@@ -38,10 +39,15 @@ const resultForDistance = (distanceKm: number) => ({
 export const scoreAnswer = (answer: LngLat, correctAnswer: LngLat) =>
   resultForDistance(distanceInKilometers(answer, correctAnswer));
 
-export const scoreCountryAnswer = (answer: LngLat, _correctAnswer: LngLat, country: string) => {
-  if (isInsideCountry(answer, country)) {
+export const scoreCountryAnswer = (
+  answer: LngLat,
+  _correctAnswer: LngLat,
+  country: string,
+  continent: GameContinent,
+) => {
+  if (isInsideCountry(answer, country, continent)) {
     return { distanceKm: 0, correctness: "yes" as const, points: MAX_POINTS };
   }
 
-  return resultForDistance(nearestCountryBoundaryDistance(answer, country));
+  return resultForDistance(nearestCountryBoundaryDistance(answer, country, continent));
 };

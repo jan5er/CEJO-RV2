@@ -1041,7 +1041,11 @@ const WorldMap = ({ ref, ...props }: WorldMapProps) => {
         }
 
         if (!bounds.isEmpty()) {
-          centerToContinent(geojsonRef.current, map);
+          map.easeTo({
+            center: bounds.getCenter(),
+            zoom: Math.min(map.getZoom() + 0.65, 6),
+            duration: 600,
+          });
         }
       },
       addPopup: (lngLat, content) => {
