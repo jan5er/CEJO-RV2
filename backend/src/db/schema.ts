@@ -101,6 +101,42 @@ export const countryGuessRounds = pgTable(
   (t) => [primaryKey({ columns: [t.gameId, t.position] })],
 );
 
+// Končana vadba v načinu Matura (shranjena samo za prijavljene uporabnike)
+export const maturaSessions = pgTable("matura_sessions", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  userId: uuid("user_id")
+    .notNull()
+    .references(() => users.id, { onDelete: "cascade" }),
+  finishedAt: timestamp("finished_at", { withTimezone: true }).notNull().defaultNow(),
+  pointsEarned: integer("points_earned").notNull(),
+  pointsPossible: integer("points_possible").notNull(),
+  // Skupen čas vadbe v sekundah (vsota časov po nalogah)
+  durationSeconds: integer("duration_seconds").notNull().default(0),
+  // Izbrani filtri ob začetku vadbe; prazno pomeni brez filtra
+  topicFilter: text("topic_filter").array().notNull().default(sql`'{}'::text[]`),
+  regionFilter: text("region_filter").array().notNull().default(sql`'{}'::text[]`),
+});
+
+export const maturaResults = pgTable(
+  "matura_results",
+  {
+    sessionId: uuid("session_id")
+      .notNull()
+      .references(() => maturaSessions.id, { onDelete: "cascade" }),
+    position: integer("position").notNull(),
+    // Številka naloge iz matura.json, npr. M251-1-p1-n4
+    questionId: text("question_id").notNull(),
+    pointsEarned: integer("points_earned").notNull(),
+    pointsPossible: integer("points_possible").notNull(),
+    // Čas od prikaza naloge do razkritja rešitve
+    seconds: integer("seconds").notNull().default(0),
+    // Kopija kategorij ob oddaji, da statistika ostane enaka, če se pravila razvrščanja spremenijo
+    topics: text("topics").array().notNull(),
+    regions: text("regions").array().notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.sessionId, t.position] })],
+);
+
 export type User = typeof users.$inferSelect;
 export type NewUser = typeof users.$inferInsert;
 export type Question = typeof questions.$inferSelect;

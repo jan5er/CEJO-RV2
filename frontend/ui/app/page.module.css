@@ -94,6 +94,28 @@ button.account:hover {
   transform: translateY(-2px);
 }
 
+.accountProfile {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+}
+
+.accountProfile:hover {
+  color: var(--color-primary);
+}
+
+.accountProfile:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+  border-radius: 999px;
+}
+
 .accountName {
   max-width: 10rem;
   overflow: hidden;
