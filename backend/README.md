@@ -56,6 +56,10 @@ API je na voljo na `http://localhost:8080/api`.
 | `POST /api/country-guess/games/:id/skip` | Preskoči trenutno državo in razkrije njeno ime |
 | `POST /api/country-guess/games/:id/pause`, `/resume` | Ustavi in nadaljuje merjenje časa |
 | `POST /api/country-guess/games/:id/finish` | Konča igro, tudi predčasno, in vrne zadetke, čas in odigrane države |
+| `GET /api/countries/:code` | Vrne kazalnike in mesta s klimatogrami za državo s kodo ISO 3166-1 alpha-3 (npr. `SVN`) |
+| `GET /api/climate` | Vrne seznam mest s klimatogrami brez mesečnih podatkov, za prikaz na zemljevidu |
+| `GET /api/climate/:stationId` | Vrne mesto z mesečnimi povprečji temperature in padavin |
+| `GET /api/stats?indicator=population\|gdp_per_capita\|area\|population_density` | Vrne izbrani kazalnik za vse države, za tematske karte |
 
 Primeri zahtev so v `frontend/ui/api-examples.http`. Frontend lahko API kliče z naslova v `CORS_ORIGIN`, privzeto `http://localhost:3000`.
 
@@ -168,6 +172,17 @@ Strežnik vodi celotno igro: izbere države, preverja odgovore, šteje zadetke i
 | `country_guess_rounds` | Države posamezne igre po vrsti, njihov status (`pending`, `correct`, `skipped`) in zadnji odgovor |
 
 Pri preverjanju se ne upoštevajo velike črke, strešice in odvečni presledki. Igralec lahko odgovarja samo na trenutno državo, drugače API vrne 409.
+
+## Podatki za način Raziskuj
+
+| Tabela | Kaj hrani |
+| --- | --- |
+| `country_stats` | Kazalniki World Bank: koda države `iso3`, kazalnik `indicator`, vrednost `value` in leto `year`. Podatki so v `src/data/country-stats.json` |
+| `climate_stations` | Mesta s klimatogrami: država, ime, koordinate, nadmorska višina, obdobje ter 12 mesečnih povprečij temperature (°C) in padavin (mm). Podatki so v `src/data/climate-stations.json` |
+
+Obe datoteki ustvarijo skripte v `tools/sandbox`, seed pa ju ob vsakem zagonu prebere v bazo. Leto je shranjeno pri vsaki vrednosti, ker se zadnje leto s podatki med državami razlikuje.
+
+`GET /api/countries/:code` vrne `null` za kazalnik, ki ga država nima (npr. površina Kosova), in 404, če za državo ni nobenega podatka (npr. Vatikan).
 
 ## Ponastavitev baze
 

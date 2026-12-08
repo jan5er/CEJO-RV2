@@ -194,3 +194,57 @@ Content-Type: application/json
 ### Get the current user
 GET {{baseUrl}}/auth/me
 Authorization: Bearer {{accessToken}}
+
+### Get country data with climate charts
+GET {{baseUrl}}/countries/AFG
+Accept: application/json
+
+# Expected response (missing indicators are null, e.g. area for XKX):
+# {
+#   "iso3": "AFG",
+#   "stats": {
+#     "population": { "value": 43844111, "year": 2025 },
+#     "gdp_per_capita": { "value": 417, "year": 2024 },
+#     "area": { "value": 652870, "year": 2024 },
+#     "population_density": { "value": 65.4, "year": 2024 }
+#   },
+#   "stations": [
+#     {
+#       "id": 1,
+#       "iso3": "AFG",
+#       "name": "Kabul",
+#       "capital": true,
+#       "lat": 34.5228,
+#       "lng": 69.1761,
+#       "elevation": 1804,
+#       "periodStart": 2016,
+#       "periodEnd": 2025,
+#       "temperature": [-1.8, 0.5, 6.5, 12.8, 18, 23.3, 25.6, 24.3, 21.1, 14.3, 7.4, 2.8],
+#       "precipitation": [40.1, 47.9, 75.2, 69.7, 35.4, 7.7, 5.8, 13.8, 3.2, 8.9, 18.8, 9.4]
+#     }
+#   ]
+# }
+
+### List cities with climate charts
+GET {{baseUrl}}/climate
+Accept: application/json
+
+# Expected response:
+# [
+#   { "id": 1, "iso3": "AFG", "name": "Kabul", "capital": true, "lat": 34.5228, "lng": 69.1761 }
+# ]
+
+### Get a city's climate chart
+GET {{baseUrl}}/climate/1
+Accept: application/json
+
+# Expected response: the same object as in "stations" above
+
+### Get an indicator for all countries
+GET {{baseUrl}}/stats?indicator=population_density
+Accept: application/json
+
+# Expected response:
+# [
+#   { "iso3": "ABW", "value": 600, "year": 2024 }
+# ]
