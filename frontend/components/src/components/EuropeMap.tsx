@@ -135,7 +135,10 @@ export type EuropeMapClickEvent = {
 export type EuropeMapDisplay = {
   country?: boolean;
   city?: boolean;
+  // Zoom in kompas; se prikaže ali skrije tudi ob spremembi med delovanjem
   navigation?: boolean;
+  // Imena držav, mest in morij za prosto raziskovanje; kvizi jih skrijejo, ker bi izdala odgovore
+  labels?: boolean;
 };
 
 type MapProps = {
@@ -173,6 +176,51 @@ const updateSymbolVisibility = (map: MapGL, layer: LayerSpecification) => {
 
   if (shouldHide) {
     map.setLayoutProperty(id, 'visibility', 'none');
+  }
+};
+
+// Plasti s pomembnimi imeni na zemljevidu (države, mesta, morja); cest, točk zanimanja in vasi ne prikazujemo
+const LABEL_LAYERS = [
+  'label_country_1',
+  'label_country_2',
+  'label_country_3',
+  'label_state',
+  'label_city',
+  'label_city_capital',
+  'label_town',
+  'water_name_point_label',
+  'water_name_line_label',
+];
+// Pisave iz sloga zemljevida; prvotna koda za mesta in države je nastavila pisavo, ki je strežnik nima (404)
+const LABEL_FONTS: Record<string, string[]> = {
+  label_country_1: ['Noto Sans Bold'],
+  label_country_2: ['Noto Sans Bold'],
+  label_country_3: ['Noto Sans Bold'],
+  label_state: ['Noto Sans Italic'],
+  label_city: ['Noto Sans Regular'],
+  label_city_capital: ['Noto Sans Bold'],
+  label_town: ['Noto Sans Regular'],
+  water_name_point_label: ['Noto Sans Italic'],
+  water_name_line_label: ['Noto Sans Italic'],
+};
+// Slovenska imena, kjer obstajajo, sicer latinica ali domače ime
+const LABEL_TEXT: ExpressionSpecification = [
+  'coalesce',
+  ['get', 'name:sl'],
+  ['get', 'name:latin'],
+  ['get', 'name'],
+];
+
+const applyLabels = (map: MapGL, show: boolean) => {
+  for (const id of LABEL_LAYERS) {
+    if (!map.getLayer(id)) continue;
+    map.setLayoutProperty(id, 'visibility', show ? 'visible' : 'none');
+    if (show) {
+      map.setLayoutProperty(id, 'text-field', LABEL_TEXT);
+      map.setLayoutProperty(id, 'text-font', LABEL_FONTS[id]);
+      // Barvni sloj držav je dodan nad slogom, zato bi pokril imena; premik na vrh jih pokaže
+      map.moveLayer(id);
+    }
   }
 };
 
@@ -270,10 +318,6 @@ const createMap = (
     map.setProjection({ type: 'globe' });
   });
 
-  if (display?.navigation) {
-    map.addControl(new NavigationControl(), 'top-right');
-  }
-
   map.once('load', () => {
     map.getStyle().layers.forEach((layer) => {
       if (layer.type === 'symbol') {
@@ -287,6 +331,7 @@ const createMap = (
 
       updateSymbolVisibility(map, layer);
     });
+    applyLabels(map, Boolean(display?.labels));
 
     if (map.getLayer('water')) {
       map.setPaintProperty('water', 'fill-color', '#b9ddf0bf');
@@ -355,6 +400,7 @@ const EuropeMap = ({ ref, ...props }: EuropeMapProps) => {
   const handlersRef = useRef({ onClick, onLoaded });
   const geojsonRef = useRef(geojson);
   const answerColorRef = useRef('#daa208');
+  const navigationControl = useRef<NavigationControl | null>(null);
 
   const getAnswerColor = (lngLat: LngLat) => {
     const feature = geojsonRef.current.features.find((feature) =>
@@ -398,9 +444,36 @@ const EuropeMap = ({ ref, ...props }: EuropeMapProps) => {
       if (mapInstance.current) {
         mapInstance.current.remove();
         mapInstance.current = null;
+        navigationControl.current = null;
       }
     };
   }, []);
+
+  // Prikaz se lahko spremeni med delovanjem (npr. ob izbiri načina igre), zato ga uveljavljamo v efektih
+  useEffect(() => {
+    const map = mapInstance.current;
+    if (!map) return;
+    const apply = () => {
+      if (display?.navigation && !navigationControl.current) {
+        navigationControl.current = new NavigationControl();
+        map.addControl(navigationControl.current, 'top-right');
+      } else if (!display?.navigation && navigationControl.current) {
+        map.removeControl(navigationControl.current);
+        navigationControl.current = null;
+      }
+    };
+    apply();
+  }, [display?.navigation]);
+
+  const showLabels = Boolean(display?.labels);
+  useEffect(() => {
+    const map = mapInstance.current;
+    if (!map) return;
+    const apply = () => applyLabels(map, showLabels);
+    // Plasti obstajajo šele po nalaganju sloga in barvnega sloja držav; do takrat počakamo na 'load'
+    if (map.getLayer('data-layer')) apply();
+    else map.once('load', apply);
+  }, [showLabels]);
 
   useImperativeHandle(
     ref,

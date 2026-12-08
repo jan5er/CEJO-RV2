@@ -26,13 +26,26 @@ export const GAME_MODES = [
     ...gameText.modes.guessCountry,
     display: {},
   },
+  {
+    id: 5,
+    kind: "matura",
+    ...gameText.modes.matura,
+    // Zemljevid z imeni, da ga lahko uporabnik prosto raziskuje med nalogami
+    display: { labels: true, navigation: true },
+  },
+  {
+    id: 4,
+    kind: "sandbox",
+    ...gameText.modes.sandbox,
+    display: { labels: true, navigation: true },
+  },
 ] satisfies ({
   id: number;
   name: string;
   description: string;
   icon: string;
   display: EuropeMapDisplay;
-} & ({ kind: "map"; type: QuestionType } | { kind: "countryGuess" }))[];
+} & ({ kind: "map"; type: QuestionType } | { kind: "countryGuess" } | { kind: "sandbox" } | { kind: "matura" }))[];
 
 export type GameMode = (typeof GAME_MODES)[number];
 export type GamePhase = "ready" | "selecting" | "started" | "paused" | "completed";

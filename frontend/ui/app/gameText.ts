@@ -1,5 +1,14 @@
 import type { LngLat } from '@/api/types';
 
+// Slovenščina ima ednino, dvojino, množino (3 in 4) in drugo množino: 1 naloga, 2 nalogi, 3 naloge, 5 nalog
+const slovenianPlural = (n: number, one: string, two: string, few: string, many: string) => {
+  const last = n % 100;
+  if (last === 1) return one;
+  if (last === 2) return two;
+  if (last === 3 || last === 4) return few;
+  return many;
+};
+
 export const gameText = {
   metadata: {
     title: 'Meridiani | Razišči Evropo',
@@ -20,6 +29,16 @@ export const gameText = {
       name: 'Ugotovi državo',
       description: 'Na zemljevidu je označena država. Čim hitreje vpiši njeno ime.',
       icon: '⏱️',
+    },
+    matura: {
+      name: 'Matura',
+      description: 'Vadi uradne naloge iz geografije s splošne mature. Izberi teme in regije.',
+      icon: '🎓',
+    },
+    sandbox: {
+      name: 'Prosti način',
+      description: 'Brez vprašanj in točk. Prosto raziskuj zemljevid Sveta.',
+      icon: '🧭',
     },
     startAction: 'Začni igrati',
     loadingAction: 'Nalaganje vprašanj…',
@@ -66,6 +85,71 @@ export const gameText = {
     checkingAnswerLabel: 'Preverjanje odgovora…',
     submitLabel: 'Oddaj odgovor',
     nextLabel: 'Naslednje vprašanje',
+  },
+  matura: {
+    eyebrow: 'SPLOŠNA MATURA · GEOGRAFIJA',
+    setupTitle: 'Vadi maturitetne naloge',
+    setupDescription: (sessions: number) =>
+      `Uradne naloge iz izpitnih pol ${sessions} izpitnih rokov. Izberi teme in regije ali pusti vse izbrano.`,
+    topicsLabel: 'Teme',
+    regionsLabel: 'Regije',
+    countLabel: 'Število nalog',
+    availableLabel: (available: number) =>
+      available === 0 ? 'Za ta izbor ni nalog.' : `Na voljo: ${available} nalog`,
+    start: 'Začni vadbo',
+    loading: 'Nalaganje nalog…',
+    exit: 'X',
+    exitConfirmTitle: 'Zapustim maturo?',
+    exitConfirmDescription: 'Trenutna vadba in zbrane točke bodo izgubljene.',
+    exitConfirm: 'Da, zapusti',
+    exitCancel: 'Ne, nadaljuj',
+    save: {
+      saving: 'Shranjujem rezultat…',
+      saved: 'Rezultat je shranjen v tvoj napredek.',
+      error: (error: string) => `Rezultata ni bilo mogoče shraniti. ${error}`,
+      retry: 'Poskusi znova',
+      guestHint: 'Prijavi se, da se rezultati shranjujejo in vidiš svoj napredek.',
+      guestAction: 'Prijavi se in shrani ta rezultat',
+    },
+    map: {
+      open: 'Zemljevid',
+      close: 'Nazaj na nalogo',
+      barLabel: 'Zemljevid je odprt. Povleci ga in približaj, nalogo imaš shranjeno.',
+    },
+    learn: {
+      yourAnswer: 'Tvoj odgovor (neobvezno)',
+      yourAnswerPlaceholder: 'Najprej poskusi odgovoriti sam, nato primerjaj z uradno rešitvijo.',
+      yourAnswerShown: 'Tvoj odgovor',
+      timer: (elapsed: string) => `Čas: ${elapsed}`,
+      summaryTime: (total: string, average: string) => `Skupni čas ${total} · povprečno ${average} na nalogo`,
+      taskTime: (time: string) => `Čas ${time}`,
+      retryWrong: (n: number) => `Ponovi napačne naloge (${n})`,
+      allCorrect: 'Vse naloge so pravilne. Odlično!',
+      reviewHint: 'Odpri nalogo za ponovitev vprašanja, svojega odgovora in uradne rešitve.',
+    },
+    tally: (earned: number, max: number) => `Točke: ${earned} / ${max}`,
+    selectAll: 'Izberi vse',
+    clearAll: 'Počisti izbor',
+    questionLabel: (current: number, total: number) => `Naloga ${current} od ${total}`,
+    source: (season: string, year: number, pola: number, number: number) =>
+      `${season} rok ${year} · pola ${pola} · naloga ${number}`,
+    points: (points: number) => (points === 1 ? '1 točka' : points === 2 ? '2 točki' : `${points} točke`),
+    showAnswer: 'Pokaži rešitev',
+    officialAnswer: 'Uradna rešitev',
+    gradeQuestion: 'Koliko točk bi dobil po navodilih za ocenjevanje?',
+    gradePoints: (points: number, max: number) => `${points} od ${max}`,
+    next: 'Naprej',
+    finish: 'Zaključi vadbo',
+    sourceCredit: 'Vir: Državni izpitni center (RIC), splošna matura, geografija.',
+    summaryTitle: 'Vadba zaključena',
+    summaryScore: (points: number, max: number) => `${points} od ${max} točk`,
+    summaryPercent: (percent: number) => `To je ${percent} %.`,
+    again: 'Nova serija',
+    reviewHeading: 'Pregled nalog',
+    errors: {
+      categories: (error: string) => `Kategorij ni bilo mogoče naložiti. ${error}`,
+      questions: (error: string) => `Nalog ni bilo mogoče naložiti. ${error}`,
+    },
   },
   countryGuess: {
     label: (questionNumber: number, totalQuestions: number) => `Država ${questionNumber} od ${totalQuestions}`,
@@ -127,6 +211,7 @@ export const gameText = {
   controls: {
     pause: 'Začasno ustavi igro',
     stop: 'Končaj igro',
+    exitSandbox: 'Zapusti prosti način',
     back: 'Nazaj',
     pausedEyebrow: 'IGRA JE ZAČASNO USTAVLJENA',
     readyEyebrow: 'SI PRIPRAVLJEN NA RAZISKOVANJE?',
@@ -136,6 +221,22 @@ export const gameText = {
     chooseModeDescription: 'Izberi izziv in začni raziskovati Evropo.',
     resume: 'Nadaljuj igro',
     newGame: 'Začni novo igro',
+  },
+  profile: {
+    eyebrow: 'MOJ PROFIL',
+    ariaLabel: (name: string) => `Odpri profil: ${name}`,
+    maturaHeading: 'Matura · geografija',
+    loading: 'Nalaganje napredka…',
+    empty: 'Še nimaš shranjenih vadb. Reši eno serijo mature do konca in prikazal se bo tvoj napredek.',
+    totals: (sessions: number, earned: number, possible: number, percent: number) =>
+      `${sessions} ${slovenianPlural(sessions, 'vadba', 'vadbi', 'vadbe', 'vadb')} · ${earned} od ${possible} točk (${percent} %)`,
+    time: (total: string, average: string) => `Skupni čas ${total} · povprečno ${average} na nalogo`,
+    weakest: 'Uspešnost po temah',
+    regions: 'Uspešnost po regijah',
+    recent: 'Zadnje vadbe',
+    tasks: (n: number) => `${n} ${slovenianPlural(n, 'naloga', 'nalogi', 'naloge', 'nalog')}`,
+    avgPerTask: (time: string) => `${time} na nalogo`,
+    error: (error: string) => `Napredka ni bilo mogoče naložiti. ${error}`,
   },
   auth: {
     eyebrow: 'MERIDIANI',
@@ -180,6 +281,15 @@ export const formatTime = (milliseconds: number) => {
   const totalSeconds = Math.floor(milliseconds / 1000);
   const seconds = String(totalSeconds % 60).padStart(2, '0');
   return `${Math.floor(totalSeconds / 60)}:${seconds}`;
+};
+
+// Trajanje v sekundah: m:ss, od ene ure naprej h:mm:ss
+export const formatDuration = (totalSeconds: number) => {
+  const s = Math.max(0, Math.round(totalSeconds));
+  const hours = Math.floor(s / 3600);
+  const minutes = Math.floor((s % 3600) / 60);
+  const seconds = String(s % 60).padStart(2, '0');
+  return hours > 0 ? `${hours}:${String(minutes).padStart(2, '0')}:${seconds}` : `${minutes}:${seconds}`;
 };
 
 export const formatCoordinates = ({ lng, lat }: LngLat) => `${lat.toFixed(2)}, ${lng.toFixed(2)}`;

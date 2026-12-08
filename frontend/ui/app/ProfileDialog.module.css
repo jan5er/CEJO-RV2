@@ -1,0 +1,171 @@
+/* Dvojni razred, ker se mora preglasiti s privzetimi slogi komponente Modal */
+.dialog.dialog {
+  position: relative;
+  width: min(100%, 36rem);
+  padding: 2.25rem 2rem 1.75rem;
+  color: var(--color-text);
+  text-align: left;
+}
+
+.close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  display: grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-muted);
+  cursor: pointer;
+}
+
+.close:hover {
+  background: var(--color-card);
+  color: var(--color-text);
+}
+
+.close:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.close svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+.eyebrow {
+  margin: 0 0 0.5rem;
+  color: #526bc0;
+  font-size: 0.7rem;
+  font-weight: 850;
+  letter-spacing: 0.14em;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.85rem;
+  font-weight: 850;
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+}
+
+.sub {
+  margin: 0.4rem 0 0;
+  color: var(--color-muted);
+  font-size: 0.85rem;
+}
+
+.section {
+  margin: 1.75rem 0 0.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--color-border);
+  font-size: 1.05rem;
+}
+
+.subsection {
+  margin: 1.1rem 0 0.5rem;
+  font-size: 0.85rem;
+}
+
+.muted {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.error {
+  margin: 0;
+  padding: 0.6rem 0.8rem;
+  border-radius: 0.6rem;
+  background: #fff1f1;
+  color: #8a1f1f;
+  font-size: 0.85rem;
+}
+
+.summary {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.summary p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.big {
+  min-width: 5rem;
+  font-size: 2.2rem !important;
+  font-weight: 850;
+}
+
+.bars {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.barLabel {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.2rem;
+  font-size: 0.8rem;
+}
+
+.barLabel span:last-child {
+  flex: none;
+  color: var(--color-muted);
+}
+
+.barTrack {
+  height: 0.55rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--color-border);
+}
+
+.barFill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--color-primary);
+}
+
+.recent {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.recent li {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.5rem 0.7rem;
+  border-radius: 0.5rem;
+  background: var(--color-card);
+  font-size: 0.82rem;
+}
+
+.recent li > span:first-child {
+  flex: 1;
+}
+
+.recentTime {
+  color: var(--color-muted);
+  font-variant-numeric: tabular-nums;
+}

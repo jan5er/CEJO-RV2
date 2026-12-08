@@ -1,0 +1,86 @@
+{
+ "topics": [
+  {
+   "id": "klimogrami",
+   "name": "Klimogrami"
+  },
+  {
+   "id": "podnebje",
+   "name": "Podnebje in vreme"
+  },
+  {
+   "id": "relief",
+   "name": "Relief, kamnine in tektonika"
+  },
+  {
+   "id": "vode",
+   "name": "Vode in oceani"
+  },
+  {
+   "id": "prst-rastlinstvo",
+   "name": "Prst, rastlinstvo in biotska raznovrstnost"
+  },
+  {
+   "id": "prebivalstvo",
+   "name": "Prebivalstvo"
+  },
+  {
+   "id": "naselja",
+   "name": "Naselja in urbanizacija"
+  },
+  {
+   "id": "gospodarstvo",
+   "name": "Gospodarstvo (kmetijstvo, industrija, promet, turizem)"
+  },
+  {
+   "id": "okolje",
+   "name": "Okolje in naravne nesreče"
+  },
+  {
+   "id": "karte",
+   "name": "Zemljevidi, orientacija in izračuni"
+  },
+  {
+   "id": "drugo",
+   "name": "Drugo"
+  }
+ ],
+ "regions": [
+  {
+   "id": "slovenija",
+   "name": "Slovenija"
+  },
+  {
+   "id": "evropa",
+   "name": "Evropa"
+  },
+  {
+   "id": "azija",
+   "name": "Azija"
+  },
+  {
+   "id": "afrika",
+   "name": "Afrika"
+  },
+  {
+   "id": "severna-amerika",
+   "name": "Severna Amerika"
+  },
+  {
+   "id": "latinska-amerika",
+   "name": "Latinska Amerika"
+  },
+  {
+   "id": "avstralija-oceanija",
+   "name": "Avstralija in Oceanija"
+  },
+  {
+   "id": "polarna",
+   "name": "Polarna območja"
+  },
+  {
+   "id": "splosno",
+   "name": "Splošno / svet"
+  }
+ ]
+}

@@ -44,6 +44,8 @@ import { useAuth } from './useAuth';
 import AccountControls from './AccountControls';
 import AppLoadingSpinner from './AppLoadingSpinner';
 import AuthDialog from './AuthDialog';
+import MaturaMode from './MaturaMode';
+import ProfileDialog from './ProfileDialog';
 import PointsAward from './PointsAward';
 import styles from './page.module.css';
 
@@ -90,6 +92,7 @@ function Game() {
   const [isMapLoaded, setIsMapLoaded] = useState(false);
   const [isHelpOpen, setIsHelpOpen] = useState(false);
   const [isAuthOpen, setIsAuthOpen] = useState(false);
+  const [isProfileOpen, setIsProfileOpen] = useState(false);
   const [leaderboardData, setLeaderboardData] = useState<{
     modeId: number;
     entries: ComponentLeaderboardEntry[];
@@ -118,6 +121,9 @@ function Game() {
   const isPaused = game.phase === 'paused';
   const isModalOpen = game.phase === 'selecting' || isPaused;
   const isCountryGuess = game.activeMode?.kind === 'countryGuess';
+  const isMatura = game.activeMode?.kind === 'matura';
+  // Prosti način in matura nimata vprašanj na zemljevidu, točk ali premora
+  const isSandbox = game.activeMode?.kind === 'sandbox' || isMatura;
   const isCountryGuessRunning = isCountryGuess && game.phase === 'started';
   const highlightedCountries =
     (isCountryGuessRunning || (isCountryGuess && isPaused)) && currentQuestion && 'mapCountries' in currentQuestion
@@ -182,6 +188,11 @@ function Game() {
 
   const selectMode = async (mode: GameMode) => {
     resetGame('selecting');
+    if (mode.kind === 'sandbox' || mode.kind === 'matura') {
+      // Ta načina vprašanj ne nalagata skupaj z igro (matura jih naloži sama)
+      dispatch({ type: 'modeLoaded', mode, questions: [] });
+      return;
+    }
     const requestId = ++modeRequestId.current;
     dispatch({ type: 'loading', modeId: mode.id });
     try {
@@ -208,7 +219,7 @@ function Game() {
   };
 
   const selectMapLocation = (data: EuropeMapClickEvent) => {
-    if (game.phase !== 'started' || isCountryGuess || isAnswerSubmitted || checkingAnswer.current) {
+    if (game.phase !== 'started' || isCountryGuess || isSandbox || isAnswerSubmitted || checkingAnswer.current) {
       return;
     }
     const coordinates = { lng: data.lngLat.lng, lat: data.lngLat.lat };
@@ -572,10 +583,21 @@ function Game() {
             hover
             onClick={() => setIsHelpOpen(true)}
           />
-          <AccountControls user={auth.user} onLogin={() => setIsAuthOpen(true)} onLogout={auth.logout} />
+          <AccountControls
+            user={auth.user}
+            onLogin={() => setIsAuthOpen(true)}
+            onLogout={() => {
+              setIsProfileOpen(false);
+              auth.logout();
+            }}
+            onProfile={() => setIsProfileOpen(true)}
+          />
         </FloatingPanel>
       )}
-      {gameState === 'started' && (
+      {gameState === 'started' && isMatura && (
+        <MaturaMode onExit={back} user={auth.user} onLoginRequest={() => setIsAuthOpen(true)} />
+      )}
+      {gameState === 'started' && !isMatura && (
         <FloatingPanel position="top-left" priority="high" className={styles.gameControls}>
           <span className={styles.activeMode}>{game.activeMode?.name}</span>
           {isCountryGuess && (
@@ -583,13 +605,20 @@ function Game() {
               {formatTime(game.elapsedMs)}
             </span>
           )}
-          <GameButton type="pause" label={gameText.controls.pause} hover onClick={() => void pause()} />
-          <GameButton type="stop" label={gameText.controls.stop} hover onClick={stop} />
+          {!isSandbox && (
+            <GameButton type="pause" label={gameText.controls.pause} hover onClick={() => void pause()} />
+          )}
+          <GameButton
+            type="stop"
+            label={isSandbox ? gameText.controls.exitSandbox : gameText.controls.stop}
+            hover
+            onClick={stop}
+          />
         </FloatingPanel>
       )}
       {game.activeMode && (
         <>
-          {!isQuizComplete && (
+          {!isQuizComplete && !isSandbox && (
             <PlayerScore
               name={currentPlayer}
               points={game.points}
@@ -623,7 +652,7 @@ function Game() {
               />
             </FloatingPanel>
           )}
-          {gameState === 'started' && !isCountryGuess && (
+          {gameState === 'started' && !isCountryGuess && !isSandbox && (
             <FloatingPanel position="left-center" mobilePosition="bottom-center">
               <QuestionPanel
                 question={currentQuestion}
@@ -684,6 +713,7 @@ function Game() {
             </Card>
           ))}
       </CardsModal>
+      {isProfileOpen && auth.user && <ProfileDialog user={auth.user} onClose={() => setIsProfileOpen(false)} />}
       {isAuthOpen && (
         <AuthDialog onClose={() => setIsAuthOpen(false)} onLogin={auth.login} onRegister={auth.register} />
       )}
