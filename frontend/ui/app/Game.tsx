@@ -197,12 +197,9 @@ function Game() {
     }
     const requestId = ++modeRequestId.current;
     dispatch({ type: 'loading', modeId: mode.id });
-    console.log(continent);
-    console.log(mode);
     try {
       const countryGuessGame = mode.kind === 'countryGuess' ? await createCountryGuessGame(continent) : null;
-      console.log(countryGuessGame);
-      const questions = mode.kind === 'countryGuess' ? (countryGuessGame?.questions ?? []) : await getQuestionsForType(mode.type);
+      const questions = mode.kind === 'countryGuess' ? (countryGuessGame?.questions ?? []) : await getQuestionsForType(mode.type, continent);
       if (requestId !== modeRequestId.current) return;
       if (questions.length === 0) {
         dispatch({ type: 'error', message: gameText.errors.noQuestions });
@@ -255,6 +252,7 @@ function Game() {
       const result = await checkQuestionAnswer({
         questionId: currentQuestion.id,
         answer: game.selectedCoordinates,
+        continent: selectedContinent
       });
     if (requestId !== answerRequestId.current) return;
 
@@ -457,12 +455,9 @@ function Game() {
 
   useEffect(() => {
     const controller = new AbortController();
-    console.log('in selectedContitent getjson');
-    console.log(selectedContinent);
     void getMapGeoData(selectedContinent, controller.signal)
       .then((mapData) => {
         setGeojson(mapData);
-        console.log(mapData);
         if (gameStateRef.current !== 'ready') {
           return;
         }
@@ -473,7 +468,6 @@ function Game() {
         if (!controller.signal.aborted) {
           setMapError(gameText.errors.mapApiFallback(errorMessage(error)));
         }
-        console.log('in error');
       });
 
     return () => controller.abort();

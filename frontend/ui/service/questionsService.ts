@@ -1,3 +1,4 @@
+import { GameContinents } from "@/app/useGame";
 import {
   checkQuestionAnswer as checkApiQuestionAnswer,
   getLeaderboard as getApiLeaderboard,
@@ -15,8 +16,6 @@ import type {
   QuestionAnswerFeedback,
   QuestionType,
 } from "../api/types";
-
-console.log('mock', process.env.NEXT_PUBLIC_USE_MOCK_QUESTIONS);
 
 const service = process.env.NEXT_PUBLIC_USE_MOCK_QUESTIONS === "true"
   ? {
@@ -39,4 +38,5 @@ export const getLeaderboard = (gameModeId: number): Promise<LeaderboardEntry[]> 
 
 export const getQuestionsForType = (
   type: QuestionType,
-): Promise<Question[]> => service.getQuestionsForType(type);
+  continent: GameContinents
+): Promise<Question[]> => service.getQuestionsForType(type, continent);
