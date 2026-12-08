@@ -1,3 +1,4 @@
+import { GameContinents } from '@/app/useGame';
 import type {
   Feature,
   FeatureCollection,
@@ -49,6 +50,7 @@ export interface Question {
 export interface CheckQuestionAnswer {
   questionId: number;
   answer: LngLat;
+  continent: GameContinents;
 }
 
 export interface QuestionAnswerFeedback {

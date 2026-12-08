@@ -113,7 +113,7 @@ const MOCK_COUNTRIES_NORTH_AMERICA: readonly MockCountry[] = [
   { id: 20, name: "Saint Lucia", mapCountries: ["Saint Lucia"] },
   { id: 21, name: "Saint Vincent in Grenadini", mapCountries: ["Saint Vincent and the Grenadines"] },
   { id: 22, name: "Trinidad in Tobago", mapCountries: ["Trinidad and Tobago"] },
-  { id: 23, name: "Združene države Amerike", mapCountries: ["United States"], aliases: ["ZDA", "USA", "US"] },
+  { id: 23, name: "Združene države Amerike", mapCountries: ["United States of America"], aliases: ["ZDA", "USA", "US"] },
 ];
 
 // Majhne azijske države (Maldivi) so na zemljevidu premajhne za označevanje.

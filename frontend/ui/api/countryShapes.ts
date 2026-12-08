@@ -1,17 +1,26 @@
 
 import type { Geometry, Position } from "geojson";
-import europeGeoData from "./europe.geo.json";
+import europeGeoData from './europe.geo.json';
+import oceaniaGeoData from './oceania.geo.json';
+import northamericaGeoData from './northamerica.geo.json';
+import southamericaGeoData from './southamerica.geo.json';
+import asiaGeoData from './asia.geo.json';
+import africaGeoData from './africa.geo.json';
 import type { LngLat } from "./types";
+import { GameContinents } from "@/app/useGame";
+import { getBundledMapGeoData } from "./apiGeoService";
 
 type Ring = Position[];
 type Polygon = Ring[];
 
-const countryPolygons = (country: string): Polygon[] => {
+const countryPolygons = (country: string, continent: GameContinents): Polygon[] => {
   const normalizedCountry = country.includes("Cyprus") ? "Cyprus" : country;
 
   const polygons: Polygon[] = [];
 
-  for (const feature of europeGeoData.features) {
+  let geoData = getBundledMapGeoData(continent);
+
+  for (const feature of geoData.features) {
     const featureCountry = feature.properties?.country;
 
     if (
@@ -56,8 +65,8 @@ const isInsideRing = (point: LngLat, ring: Ring): boolean => {
   return inside;
 };
 
-export const isInsideCountry = (point: LngLat, country: string): boolean =>
-  countryPolygons(country).some(([outer, ...holes]) =>
+export const isInsideCountry = (point: LngLat, country: string, continent: GameContinents): boolean =>
+  countryPolygons(country, continent).some(([outer, ...holes]) =>
     isInsideRing(point, outer) &&
     !holes.some((hole) => isInsideRing(point, hole))
   );
@@ -78,11 +87,12 @@ const distanceInKilometers = (a: LngLat, b: LngLat): number => {
 
 export const nearestCountryBoundaryDistance = (
   point: LngLat,
-  country: string
+  country: string,
+  continent: GameContinents
 ): number => {
   let nearest = Infinity;
 
-  for (const polygon of countryPolygons(country)) {
+  for (const polygon of countryPolygons(country, continent)) {
     for (const ring of polygon) {
       for (let i = 1; i < ring.length; i++) {
         const [lngA, latA] = ring[i - 1];

@@ -155,7 +155,7 @@ const COUNTRY_FILL_COLOR: ExpressionSpecification = [
     'Zambia', 'Zimbabwe',
   ],
   '#d89206',
-  
+
   '#daa208',
 ];
 const COUNTRY_OUTLINE_COLOR = '#f5f5f5';
@@ -695,6 +695,52 @@ const createMap = (
   return map;
 };
 
+const centerToContinent = (geojson:  FeatureCollection<Geometry, GeoJsonProperties>, mapInstance: MapGL) => {
+  let center: [number, number] = [0, 0];
+      geojson.features.find((feature) => {
+        switch (feature.properties?.country) {
+          // Asia
+          case 'China':
+            center = [81, 32];
+            return true;
+
+          // Europe
+          case 'Germany':
+            center = [10, 51];
+            return true;
+
+          // Africa
+          case 'Nigeria':
+            center = [8, 9];
+            return true;
+
+          // North America
+          case 'Canada':
+            center = [-98, 39];
+            return true;
+
+          // South America
+          case 'Brazil':
+            center = [-55, -10];
+            return true;
+
+          // Oceania
+          case 'Australia':
+            center = [135, -25];
+            return true;
+
+          default:
+            return false;
+        }
+      });
+
+      mapInstance.easeTo({
+        center: center,
+        zoom: INITIAL_VIEW.zoom,
+        duration: 650,
+      });
+}
+
 const WorldMap = ({ ref, ...props }: WorldMapProps) => {
   const { display, geojson, onClick, onLoaded, ...rest } = props;
 
@@ -764,16 +810,17 @@ const WorldMap = ({ ref, ...props }: WorldMapProps) => {
         mapInstance.current.addSource('data', { type: 'geojson', data: geojson });
       }
 
-      console.log('za layer');
-      console.log(mapInstance.current.getLayer('data-layer'));
+      geojsonRef.current = geojson;
 
       // Update paint properties
       mapInstance.current.setPaintProperty('data-layer', 'fill-color', COUNTRY_FILL_COLOR);
       mapInstance.current.setPaintProperty('country-outlines', 'line-color', COUNTRY_OUTLINE_COLOR);
       mapInstance.current.setPaintProperty('highlight-fill', 'fill-color', COUNTRY_FILL_COLOR);
       mapInstance.current.setPaintProperty('highlight-line', 'line-color', COUNTRY_OUTLINE_COLOR);
+
+      centerToContinent(geojson, mapInstance.current);
     }
-  }, [geojson, COUNTRY_FILL_COLOR, COUNTRY_OUTLINE_COLOR]);
+  }, [geojson]);
 
   // Prikaz se lahko spremeni med delovanjem (npr. ob izbiri načina igre), zato ga uveljavljamo v efektih
   useEffect(() => {
@@ -832,11 +879,7 @@ const WorldMap = ({ ref, ...props }: WorldMapProps) => {
           map.setFilter('highlight-line', NOTHING_FILTER);
         }
 
-        map?.easeTo({
-          center: INITIAL_VIEW.center,
-          zoom: INITIAL_VIEW.zoom,
-          duration: 650,
-        });
+        centerToContinent(geojsonRef.current, map!);        
       },
       showAnswerLocation: (lngLat: LngLat) => {
         const map = mapInstance.current;
@@ -857,11 +900,7 @@ const WorldMap = ({ ref, ...props }: WorldMapProps) => {
         map.setFilter('highlight-fill', filter);
         map.setFilter('highlight-line', filter);
 
-        map.easeTo({
-          center: lngLat,
-          zoom: Math.min(map.getZoom() + 0.45, 6),
-          duration: 650,
-        });
+        centerToContinent(geojsonRef.current, map!);
       },
       addDottedLine: (start, end) => {
         const map = mapInstance.current;
@@ -1002,11 +1041,7 @@ const WorldMap = ({ ref, ...props }: WorldMapProps) => {
         }
 
         if (!bounds.isEmpty()) {
-          map.easeTo({
-            center: bounds.getCenter(),
-            zoom: Math.min(map.getZoom() + 0.65, 6),
-            duration: 600,
-          });
+          centerToContinent(geojsonRef.current, map);
         }
       },
       addPopup: (lngLat, content) => {
