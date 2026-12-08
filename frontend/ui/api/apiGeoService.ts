@@ -1,6 +1,10 @@
 import type { Feature, FeatureCollection, GeoJsonProperties, Geometry, Position } from 'geojson';
 import europeGeoData from './europe.geo.json';
 import oceaniaGeoData from './oceania.geo.json';
+import northamericaGeoData from './northamerica.geo.json';
+import southamericaGeoData from './southamerica.geo.json';
+import asiaGeoData from './asia.geo.json';
+import africaGeoData from './africa.geo.json';
 import { requestJson } from './api';
 import type { MapGeoData } from './types';
 import { GameContinents } from '@/app/useGame';
@@ -74,11 +78,15 @@ const parseMapGeoData = (value: unknown): MapGeoData => {
 export const getBundledMapGeoData = (continent: GameContinents): MapGeoData => {
   switch (continent){
     case 'Africa':
+      return africaGeoData as FeatureCollection;
     case 'Asia':
+      return asiaGeoData as FeatureCollection;
     case 'Europe':
       return europeGeoData as FeatureCollection;
     case 'North America':
+      return northamericaGeoData as FeatureCollection;
     case 'South America':
+      return southamericaGeoData as FeatureCollection;
     case 'Oceania':
       return oceaniaGeoData as FeatureCollection
   }

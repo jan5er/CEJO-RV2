@@ -40,7 +40,7 @@ const COUNTRY_FILL_COLOR: ExpressionSpecification = [
 
   ['Andorra', 'Belarus', 'Bosnia and Herzegovina', 'Bulgaria', 'Germany', 'Ireland', 'Liechtenstein', 'Slovakia', 'Slovenia'],
   '#d89206',
-  
+
   ['Australia', 'Fiji', 'Kiribati', 'Marshall Islands', 'Micronesia'],
   '#4bd472',
 
@@ -56,7 +56,106 @@ const COUNTRY_FILL_COLOR: ExpressionSpecification = [
   ['French Polynesia', 'New Caledonia', 'Niue', 'Tokelau', 'Wallis and Futuna'],
   '#d89206',
 
+  ['Antigua and Barbuda', 'Bahamas', 'Barbados', 'Belize', 'Dominica'],
+  '#4bd472',
 
+  ['Dominican Republic', 'Grenada', 'Guatemala', 'Haiti', 'Honduras'],
+  '#da0468',
+
+  ['Jamaica', 'Canada', 'Costa Rica', 'Cuba', 'Mexico'],
+  '#d22a04',
+
+  ['Nicaragua', 'Panama', 'El Salvador', 'Saint Kitts and Nevis'],
+  '#3807dc',
+
+  ['Saint Lucia', 'Saint Vincent and the Grenadines', 'Trinidad and Tobago', 'United States'],
+  '#d89206',
+
+  [
+    'Afghanistan', 'Armenia', 'Azerbaijan', 'Bahrain',
+    'Bangladesh', 'Bhutan', 'Brunei', 'Cambodia',
+    'China'
+  ],
+  '#4bd472',
+
+  [
+    'Georgia', 'India', 'Indonesia', 'Iran', 'Iraq',
+    'Israel', 'Japan', 'Jordan', 'Kazakhstan', 'Kuwait'
+  ],
+  '#da0468',
+
+  [
+    'Kyrgyzstan', 'Laos', 'Lebanon', 'Malaysia', 'Maldives',
+    'Mongolia', 'Myanmar', 'Nepal', 'North Korea', 'Oman'
+  ],
+  '#d22a04',
+
+  [
+    'Pakistan', 'Palestine', 'Philippines', 'Qatar',
+    'Saudi Arabia', 'Singapore', 'South Korea', 'Sri Lanka', 'Syria'
+  ],
+  '#3807dc',
+
+  [
+    'Tajikistan', 'Thailand', 'Timor-Leste',
+    'Turkmenistan', 'United Arab Emirates', 'Uzbekistan',
+    'Vietnam', 'Yemen'
+  ],
+  '#d89206',
+
+  ['Argentina', 'Bolivia', 'Brazil'],
+  '#4bd472',
+
+  ['Chile', 'Ecuador', 'Guyana'],
+  '#da0468',
+
+  ['Colombia', 'Paraguay'],
+  '#d22a04',
+
+  ['Peru', 'Suriname'],
+  '#3807dc',
+
+  ['Uruguay', 'Venezuela'],
+  '#d89206',
+
+  [
+    'Algeria', 'Angola', 'Benin', 'Botswana',
+    'Burkina Faso', 'Burundi', 'Cameroon',
+    'Cape Verde', 'Central African Republic',
+    'Chad', 'Comoros',
+  ],
+  '#4bd472',
+
+  [
+    'Democratic Republic of the Congo', 'Djibouti',
+    'Egypt', 'Equatorial Guinea', 'Eritrea',
+    'Eswatini', 'Ethiopia', 'Gabon', 'Gambia',
+    'Ghana', 'Guinea',
+  ],
+  '#da0468',
+
+  [
+    'Guinea-Bissau', 'Ivory Coast', 'Kenya',
+    'Lesotho', 'Liberia', 'Libya', 'Madagascar',
+    'Malawi', 'Mali', 'Mauritania', 'Mauritius',
+  ],
+  '#d22a04',
+
+  [
+    'Morocco', 'Mozambique', 'Namibia', 'Niger',
+    'Nigeria', 'Republic of the Congo', 'Rwanda',
+    'São Tomé and Príncipe', 'Senegal', 'Seychelles',
+    'Sierra Leone',
+  ],
+  '#3807dc',
+
+  [
+    'Somalia', 'South Africa', 'South Sudan', 'Sudan',
+    'Tanzania', 'Togo', 'Uganda', 'Tunisia',
+    'Zambia', 'Zimbabwe',
+  ],
+  '#d89206',
+  
   '#daa208',
 ];
 const COUNTRY_OUTLINE_COLOR = '#f5f5f5';
@@ -144,7 +243,166 @@ const COUNTRY_COLORS: Record<string, string> = {
   Niue: '#d89206',
   Tokelau: '#d89206',
   'Wallis and Futuna': '#d89206',
-  
+
+  // North America
+  'Antigua and Barbuda': '#4bd472',
+  Bahamas: '#4bd472',
+  Barbados: '#4bd472',
+  Belize: '#4bd472',
+  Dominica: '#4bd472',
+
+  'Dominican Republic': '#da0468',
+  Grenada: '#da0468',
+  Guatemala: '#da0468',
+  Haiti: '#da0468',
+  Honduras: '#da0468',
+
+  Jamaica: '#d22a04',
+  Canada: '#d22a04',
+  'Costa Rica': '#d22a04',
+  Cuba: '#d22a04',
+  Mexico: '#d22a04',
+
+  Nicaragua: '#3807dc',
+  Panama: '#3807dc',
+  'El Salvador': '#3807dc',
+  'Saint Kitts and Nevis': '#3807dc',
+
+  'Saint Lucia': '#d89206',
+  'Saint Vincent and the Grenadines': '#d89206',
+  'Trinidad and Tobago': '#d89206',
+  'United States': '#d89206',
+
+  // Asia
+  Afghanistan: '#4bd472',
+  Armenia: '#4bd472',
+  Azerbaijan: '#4bd472',
+  Bahrain: '#4bd472',
+  Bangladesh: '#4bd472',
+  Bhutan: '#4bd472',
+  Brunei: '#4bd472',
+  Cambodia: '#4bd472',
+  China: '#4bd472',
+
+  Georgia: '#da0468',
+  India: '#da0468',
+  Indonesia: '#da0468',
+  Iran: '#da0468',
+  Iraq: '#da0468',
+  Israel: '#da0468',
+  Japan: '#da0468',
+  Jordan: '#da0468',
+  Kazakhstan: '#da0468',
+  Kuwait: '#da0468',
+
+  Kyrgyzstan: '#d22a04',
+  Laos: '#d22a04',
+  Lebanon: '#d22a04',
+  Malaysia: '#d22a04',
+  Maldives: '#d22a04',
+  Mongolia: '#d22a04',
+  Myanmar: '#d22a04',
+  Nepal: '#d22a04',
+  'North Korea': '#d22a04',
+  Oman: '#d22a04',
+
+  Pakistan: '#3807dc',
+  Palestine: '#3807dc',
+  Philippines: '#3807dc',
+  Qatar: '#3807dc',
+  'Saudi Arabia': '#3807dc',
+  Singapore: '#3807dc',
+  'South Korea': '#3807dc',
+  'Sri Lanka': '#3807dc',
+  Syria: '#3807dc',
+
+  Tajikistan: '#d89206',
+  Thailand: '#d89206',
+  'Timor-Leste': '#d89206',
+  Turkmenistan: '#d89206',
+  'United Arab Emirates': '#d89206',
+  Uzbekistan: '#d89206',
+  Vietnam: '#d89206',
+  Yemen: '#d89206',
+
+  // South America
+  Argentina: '#4bd472',
+  Bolivia: '#4bd472',
+  Brazil: '#4bd472',
+
+  Chile: '#da0468',
+  Ecuador: '#da0468',
+  Guyana: '#da0468',
+
+  Colombia: '#d22a04',
+  Paraguay: '#d22a04',
+
+  Peru: '#3807dc',
+  Suriname: '#3807dc',
+
+  Uruguay: '#d89206',
+  Venezuela: '#d89206',
+
+  // Africa
+  Algeria: '#4bd472',
+  Angola: '#4bd472',
+  Benin: '#4bd472',
+  Botswana: '#4bd472',
+  'Burkina Faso': '#4bd472',
+  Burundi: '#4bd472',
+  Cameroon: '#4bd472',
+  'Cape Verde': '#4bd472',
+  'Central African Republic': '#4bd472',
+  Chad: '#4bd472',
+  Comoros: '#4bd472',
+
+  'Democratic Republic of the Congo': '#da0468',
+  Djibouti: '#da0468',
+  Egypt: '#da0468',
+  'Equatorial Guinea': '#da0468',
+  Eritrea: '#da0468',
+  Eswatini: '#da0468',
+  Ethiopia: '#da0468',
+  Gabon: '#da0468',
+  Gambia: '#da0468',
+  Ghana: '#da0468',
+  Guinea: '#da0468',
+
+  'Guinea-Bissau': '#d22a04',
+  'Ivory Coast': '#d22a04',
+  Kenya: '#d22a04',
+  Lesotho: '#d22a04',
+  Liberia: '#d22a04',
+  Libya: '#d22a04',
+  Madagascar: '#d22a04',
+  Malawi: '#d22a04',
+  Mali: '#d22a04',
+  Mauritania: '#d22a04',
+  Mauritius: '#d22a04',
+
+  Morocco: '#3807dc',
+  Mozambique: '#3807dc',
+  Namibia: '#3807dc',
+  Niger: '#3807dc',
+  Nigeria: '#3807dc',
+  'Republic of the Congo': '#3807dc',
+  Rwanda: '#3807dc',
+  'São Tomé and Príncipe': '#3807dc',
+  Senegal: '#3807dc',
+  Seychelles: '#3807dc',
+  'Sierra Leone': '#3807dc',
+
+  Somalia: '#d89206',
+  'South Africa': '#d89206',
+  'South Sudan': '#d89206',
+  Sudan: '#d89206',
+  Tanzania: '#d89206',
+  Togo: '#d89206',
+  Tunisia: '#d89206',
+  Uganda: '#d89206',
+  Zambia: '#d89206',
+  Zimbabwe: '#d89206',
+
 };
 
 const getCountryColor = (country: unknown) =>
