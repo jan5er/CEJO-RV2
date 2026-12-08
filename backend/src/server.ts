@@ -2,10 +2,13 @@ import "dotenv/config";
 import cors from "cors";
 import express, { type ErrorRequestHandler } from "express";
 import { authRouter } from "./routes/auth.js";
+import { climateRouter } from "./routes/climate.js";
+import { countriesRouter } from "./routes/countries.js";
 import { countryGuessRouter } from "./routes/countryGuess.js";
 import { leaderboardRouter } from "./routes/leaderboard.js";
 import { maturaRouter } from "./routes/matura.js";
 import { questionsRouter } from "./routes/questions.js";
+import { statsRouter } from "./routes/stats.js";
 
 const port = Number(process.env.PORT ?? 8080);
 
@@ -19,6 +22,9 @@ app.use("/api/questions", questionsRouter);
 app.use("/api/leaderboard", leaderboardRouter);
 app.use("/api/country-guess", countryGuessRouter);
 app.use("/api/matura", maturaRouter);
+app.use("/api/countries", countriesRouter);
+app.use("/api/climate", climateRouter);
+app.use("/api/stats", statsRouter);
 
 const handleError: ErrorRequestHandler = (error, _req, res, _next) => {
   // Napake odjemalca, npr. neveljaven JSON, imajo status že nastavljen

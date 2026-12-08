@@ -7,6 +7,10 @@ CLAUDE*.md
 AGENTS.md
 
 node_modules/
+__pycache__/
 
 # Prenesene izpitne pole za tools/matura
 .matura-pdf/
+
+# Predpomnilnik za tools/sandbox
+.sandbox-cache/

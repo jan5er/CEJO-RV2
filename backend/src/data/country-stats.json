@@ -1,0 +1,5180 @@
+[
+ {
+  "iso3": "ABW",
+  "indicator": "population",
+  "value": 108785,
+  "year": 2025
+ },
+ {
+  "iso3": "ABW",
+  "indicator": "gdp_per_capita",
+  "value": 38591,
+  "year": 2024
+ },
+ {
+  "iso3": "ABW",
+  "indicator": "area",
+  "value": 180,
+  "year": 2024
+ },
+ {
+  "iso3": "ABW",
+  "indicator": "population_density",
+  "value": 600.0,
+  "year": 2024
+ },
+ {
+  "iso3": "AFG",
+  "indicator": "population",
+  "value": 43844111,
+  "year": 2025
+ },
+ {
+  "iso3": "AFG",
+  "indicator": "gdp_per_capita",
+  "value": 417,
+  "year": 2024
+ },
+ {
+  "iso3": "AFG",
+  "indicator": "area",
+  "value": 652870,
+  "year": 2024
+ },
+ {
+  "iso3": "AFG",
+  "indicator": "population_density",
+  "value": 65.4,
+  "year": 2024
+ },
+ {
+  "iso3": "AGO",
+  "indicator": "population",
+  "value": 39040039,
+  "year": 2025
+ },
+ {
+  "iso3": "AGO",
+  "indicator": "gdp_per_capita",
+  "value": 3129,
+  "year": 2025
+ },
+ {
+  "iso3": "AGO",
+  "indicator": "area",
+  "value": 1246700,
+  "year": 2024
+ },
+ {
+  "iso3": "AGO",
+  "indicator": "population_density",
+  "value": 30.4,
+  "year": 2024
+ },
+ {
+  "iso3": "ALB",
+  "indicator": "population",
+  "value": 2349580,
+  "year": 2025
+ },
+ {
+  "iso3": "ALB",
+  "indicator": "gdp_per_capita",
+  "value": 12998,
+  "year": 2025
+ },
+ {
+  "iso3": "ALB",
+  "indicator": "area",
+  "value": 28750,
+  "year": 2024
+ },
+ {
+  "iso3": "ALB",
+  "indicator": "population_density",
+  "value": 86.8,
+  "year": 2024
+ },
+ {
+  "iso3": "AND",
+  "indicator": "population",
+  "value": 82904,
+  "year": 2025
+ },
+ {
+  "iso3": "AND",
+  "indicator": "gdp_per_capita",
+  "value": 54292,
+  "year": 2025
+ },
+ {
+  "iso3": "AND",
+  "indicator": "area",
+  "value": 468,
+  "year": 2024
+ },
+ {
+  "iso3": "AND",
+  "indicator": "population_density",
+  "value": 175.1,
+  "year": 2024
+ },
+ {
+  "iso3": "ARE",
+  "indicator": "population",
+  "value": 11513149,
+  "year": 2025
+ },
+ {
+  "iso3": "ARE",
+  "indicator": "gdp_per_capita",
+  "value": 50274,
+  "year": 2024
+ },
+ {
+  "iso3": "ARE",
+  "indicator": "area",
+  "value": 98647.9,
+  "year": 2024
+ },
+ {
+  "iso3": "ARE",
+  "indicator": "population_density",
+  "value": 154.7,
+  "year": 2024
+ },
+ {
+  "iso3": "ARG",
+  "indicator": "population",
+  "value": 45851378,
+  "year": 2025
+ },
+ {
+  "iso3": "ARG",
+  "indicator": "gdp_per_capita",
+  "value": 14898,
+  "year": 2025
+ },
+ {
+  "iso3": "ARG",
+  "indicator": "area",
+  "value": 2780400,
+  "year": 2024
+ },
+ {
+  "iso3": "ARG",
+  "indicator": "population_density",
+  "value": 16.7,
+  "year": 2024
+ },
+ {
+  "iso3": "ARM",
+  "indicator": "population",
+  "value": 3086700,
+  "year": 2025
+ },
+ {
+  "iso3": "ARM",
+  "indicator": "gdp_per_capita",
+  "value": 9474,
+  "year": 2025
+ },
+ {
+  "iso3": "ARM",
+  "indicator": "area",
+  "value": 29740,
+  "year": 2024
+ },
+ {
+  "iso3": "ARM",
+  "indicator": "population_density",
+  "value": 107.6,
+  "year": 2024
+ },
+ {
+  "iso3": "ASM",
+  "indicator": "population",
+  "value": 46029,
+  "year": 2025
+ },
+ {
+  "iso3": "ASM",
+  "indicator": "gdp_per_capita",
+  "value": 18017,
+  "year": 2022
+ },
+ {
+  "iso3": "ASM",
+  "indicator": "area",
+  "value": 199,
+  "year": 2024
+ },
+ {
+  "iso3": "ASM",
+  "indicator": "population_density",
+  "value": 235,
+  "year": 2024
+ },
+ {
+  "iso3": "ATG",
+  "indicator": "population",
+  "value": 94209,
+  "year": 2025
+ },
+ {
+  "iso3": "ATG",
+  "indicator": "gdp_per_capita",
+  "value": 24819,
+  "year": 2025
+ },
+ {
+  "iso3": "ATG",
+  "indicator": "area",
+  "value": 440.3,
+  "year": 2024
+ },
+ {
+  "iso3": "ATG",
+  "indicator": "population_density",
+  "value": 213.0,
+  "year": 2024
+ },
+ {
+  "iso3": "AUS",
+  "indicator": "population",
+  "value": 27614411,
+  "year": 2025
+ },
+ {
+  "iso3": "AUS",
+  "indicator": "gdp_per_capita",
+  "value": 65130,
+  "year": 2025
+ },
+ {
+  "iso3": "AUS",
+  "indicator": "area",
+  "value": 7741220,
+  "year": 2024
+ },
+ {
+  "iso3": "AUS",
+  "indicator": "population_density",
+  "value": 3.5,
+  "year": 2024
+ },
+ {
+  "iso3": "AUT",
+  "indicator": "population",
+  "value": 9208163,
+  "year": 2025
+ },
+ {
+  "iso3": "AUT",
+  "indicator": "gdp_per_capita",
+  "value": 62930,
+  "year": 2025
+ },
+ {
+  "iso3": "AUT",
+  "indicator": "area",
+  "value": 83879,
+  "year": 2024
+ },
+ {
+  "iso3": "AUT",
+  "indicator": "population_density",
+  "value": 111.2,
+  "year": 2024
+ },
+ {
+  "iso3": "AZE",
+  "indicator": "population",
+  "value": 10246996,
+  "year": 2025
+ },
+ {
+  "iso3": "AZE",
+  "indicator": "gdp_per_capita",
+  "value": 7411,
+  "year": 2025
+ },
+ {
+  "iso3": "AZE",
+  "indicator": "area",
+  "value": 86600,
+  "year": 2024
+ },
+ {
+  "iso3": "AZE",
+  "indicator": "population_density",
+  "value": 123.4,
+  "year": 2024
+ },
+ {
+  "iso3": "BDI",
+  "indicator": "population",
+  "value": 14390003,
+  "year": 2025
+ },
+ {
+  "iso3": "BDI",
+  "indicator": "gdp_per_capita",
+  "value": 234,
+  "year": 2025
+ },
+ {
+  "iso3": "BDI",
+  "indicator": "area",
+  "value": 27834,
+  "year": 2024
+ },
+ {
+  "iso3": "BDI",
+  "indicator": "population_density",
+  "value": 547.0,
+  "year": 2024
+ },
+ {
+  "iso3": "BEL",
+  "indicator": "population",
+  "value": 11941781,
+  "year": 2025
+ },
+ {
+  "iso3": "BEL",
+  "indicator": "gdp_per_capita",
+  "value": 60750,
+  "year": 2025
+ },
+ {
+  "iso3": "BEL",
+  "indicator": "area",
+  "value": 30689.2,
+  "year": 2024
+ },
+ {
+  "iso3": "BEL",
+  "indicator": "population_density",
+  "value": 388.9,
+  "year": 2024
+ },
+ {
+  "iso3": "BEN",
+  "indicator": "population",
+  "value": 14814460,
+  "year": 2025
+ },
+ {
+  "iso3": "BEN",
+  "indicator": "gdp_per_capita",
+  "value": 1658,
+  "year": 2025
+ },
+ {
+  "iso3": "BEN",
+  "indicator": "area",
+  "value": 114760,
+  "year": 2024
+ },
+ {
+  "iso3": "BEN",
+  "indicator": "population_density",
+  "value": 128.3,
+  "year": 2024
+ },
+ {
+  "iso3": "BFA",
+  "indicator": "population",
+  "value": 24074580,
+  "year": 2025
+ },
+ {
+  "iso3": "BFA",
+  "indicator": "gdp_per_capita",
+  "value": 1148,
+  "year": 2025
+ },
+ {
+  "iso3": "BFA",
+  "indicator": "area",
+  "value": 274200,
+  "year": 2024
+ },
+ {
+  "iso3": "BFA",
+  "indicator": "population_density",
+  "value": 86.1,
+  "year": 2024
+ },
+ {
+  "iso3": "BGD",
+  "indicator": "population",
+  "value": 175686899,
+  "year": 2025
+ },
+ {
+  "iso3": "BGD",
+  "indicator": "gdp_per_capita",
+  "value": 2597,
+  "year": 2025
+ },
+ {
+  "iso3": "BGD",
+  "indicator": "area",
+  "value": 147570,
+  "year": 2024
+ },
+ {
+  "iso3": "BGD",
+  "indicator": "population_density",
+  "value": 1333.4,
+  "year": 2024
+ },
+ {
+  "iso3": "BGR",
+  "indicator": "population",
+  "value": 6433302,
+  "year": 2025
+ },
+ {
+  "iso3": "BGR",
+  "indicator": "gdp_per_capita",
+  "value": 20328,
+  "year": 2025
+ },
+ {
+  "iso3": "BGR",
+  "indicator": "area",
+  "value": 111000,
+  "year": 2024
+ },
+ {
+  "iso3": "BGR",
+  "indicator": "population_density",
+  "value": 59.3,
+  "year": 2024
+ },
+ {
+  "iso3": "BHR",
+  "indicator": "population",
+  "value": 1600366,
+  "year": 2025
+ },
+ {
+  "iso3": "BHR",
+  "indicator": "gdp_per_capita",
+  "value": 30597,
+  "year": 2025
+ },
+ {
+  "iso3": "BHR",
+  "indicator": "area",
+  "value": 800,
+  "year": 2024
+ },
+ {
+  "iso3": "BHR",
+  "indicator": "population_density",
+  "value": 1985.8,
+  "year": 2024
+ },
+ {
+  "iso3": "BHS",
+  "indicator": "population",
+  "value": 403033,
+  "year": 2025
+ },
+ {
+  "iso3": "BHS",
+  "indicator": "gdp_per_capita",
+  "value": 39455,
+  "year": 2024
+ },
+ {
+  "iso3": "BHS",
+  "indicator": "area",
+  "value": 13878,
+  "year": 2024
+ },
+ {
+  "iso3": "BHS",
+  "indicator": "population_density",
+  "value": 40.1,
+  "year": 2024
+ },
+ {
+  "iso3": "BIH",
+  "indicator": "population",
+  "value": 3140095,
+  "year": 2025
+ },
+ {
+  "iso3": "BIH",
+  "indicator": "gdp_per_capita",
+  "value": 10382,
+  "year": 2025
+ },
+ {
+  "iso3": "BIH",
+  "indicator": "area",
+  "value": 51210,
+  "year": 2023
+ },
+ {
+  "iso3": "BIH",
+  "indicator": "population_density",
+  "value": 61.8,
+  "year": 2024
+ },
+ {
+  "iso3": "BLR",
+  "indicator": "population",
+  "value": 9085991,
+  "year": 2025
+ },
+ {
+  "iso3": "BLR",
+  "indicator": "gdp_per_capita",
+  "value": 10279,
+  "year": 2025
+ },
+ {
+  "iso3": "BLR",
+  "indicator": "area",
+  "value": 207629,
+  "year": 2024
+ },
+ {
+  "iso3": "BLR",
+  "indicator": "population_density",
+  "value": 45.0,
+  "year": 2024
+ },
+ {
+  "iso3": "BLZ",
+  "indicator": "population",
+  "value": 422924,
+  "year": 2025
+ },
+ {
+  "iso3": "BLZ",
+  "indicator": "gdp_per_capita",
+  "value": 7865,
+  "year": 2025
+ },
+ {
+  "iso3": "BLZ",
+  "indicator": "area",
+  "value": 22966,
+  "year": 2024
+ },
+ {
+  "iso3": "BLZ",
+  "indicator": "population_density",
+  "value": 18.3,
+  "year": 2024
+ },
+ {
+  "iso3": "BMU",
+  "indicator": "population",
+  "value": 64555,
+  "year": 2025
+ },
+ {
+  "iso3": "BMU",
+  "indicator": "gdp_per_capita",
+  "value": 142250,
+  "year": 2024
+ },
+ {
+  "iso3": "BMU",
+  "indicator": "area",
+  "value": 4290,
+  "year": 2024
+ },
+ {
+  "iso3": "BMU",
+  "indicator": "population_density",
+  "value": 1197.0,
+  "year": 2024
+ },
+ {
+  "iso3": "BOL",
+  "indicator": "population",
+  "value": 12581843,
+  "year": 2025
+ },
+ {
+  "iso3": "BOL",
+  "indicator": "gdp_per_capita",
+  "value": 5148,
+  "year": 2025
+ },
+ {
+  "iso3": "BOL",
+  "indicator": "area",
+  "value": 1098580,
+  "year": 2024
+ },
+ {
+  "iso3": "BOL",
+  "indicator": "population_density",
+  "value": 11.4,
+  "year": 2024
+ },
+ {
+  "iso3": "BRA",
+  "indicator": "population",
+  "value": 212812405,
+  "year": 2025
+ },
+ {
+  "iso3": "BRA",
+  "indicator": "gdp_per_capita",
+  "value": 10713,
+  "year": 2025
+ },
+ {
+  "iso3": "BRA",
+  "indicator": "area",
+  "value": 8510420,
+  "year": 2024
+ },
+ {
+  "iso3": "BRA",
+  "indicator": "population_density",
+  "value": 25.4,
+  "year": 2024
+ },
+ {
+  "iso3": "BRB",
+  "indicator": "population",
+  "value": 282623,
+  "year": 2025
+ },
+ {
+  "iso3": "BRB",
+  "indicator": "gdp_per_capita",
+  "value": 28365,
+  "year": 2025
+ },
+ {
+  "iso3": "BRB",
+  "indicator": "area",
+  "value": 431,
+  "year": 2024
+ },
+ {
+  "iso3": "BRB",
+  "indicator": "population_density",
+  "value": 655.4,
+  "year": 2024
+ },
+ {
+  "iso3": "BRN",
+  "indicator": "population",
+  "value": 466330,
+  "year": 2025
+ },
+ {
+  "iso3": "BRN",
+  "indicator": "gdp_per_capita",
+  "value": 32235,
+  "year": 2025
+ },
+ {
+  "iso3": "BRN",
+  "indicator": "area",
+  "value": 5770,
+  "year": 2024
+ },
+ {
+  "iso3": "BRN",
+  "indicator": "population_density",
+  "value": 87.8,
+  "year": 2024
+ },
+ {
+  "iso3": "BTN",
+  "indicator": "population",
+  "value": 796682,
+  "year": 2025
+ },
+ {
+  "iso3": "BTN",
+  "indicator": "gdp_per_capita",
+  "value": 4493,
+  "year": 2025
+ },
+ {
+  "iso3": "BTN",
+  "indicator": "area",
+  "value": 38390,
+  "year": 2024
+ },
+ {
+  "iso3": "BTN",
+  "indicator": "population_density",
+  "value": 20.8,
+  "year": 2024
+ },
+ {
+  "iso3": "BWA",
+  "indicator": "population",
+  "value": 2562122,
+  "year": 2025
+ },
+ {
+  "iso3": "BWA",
+  "indicator": "gdp_per_capita",
+  "value": 7778,
+  "year": 2025
+ },
+ {
+  "iso3": "BWA",
+  "indicator": "area",
+  "value": 581730,
+  "year": 2024
+ },
+ {
+  "iso3": "BWA",
+  "indicator": "population_density",
+  "value": 4.4,
+  "year": 2024
+ },
+ {
+  "iso3": "CAF",
+  "indicator": "population",
+  "value": 5513282,
+  "year": 2025
+ },
+ {
+  "iso3": "CAF",
+  "indicator": "gdp_per_capita",
+  "value": 556,
+  "year": 2025
+ },
+ {
+  "iso3": "CAF",
+  "indicator": "area",
+  "value": 622980,
+  "year": 2024
+ },
+ {
+  "iso3": "CAF",
+  "indicator": "population_density",
+  "value": 8.6,
+  "year": 2024
+ },
+ {
+  "iso3": "CAN",
+  "indicator": "population",
+  "value": 41651653,
+  "year": 2025
+ },
+ {
+  "iso3": "CAN",
+  "indicator": "gdp_per_capita",
+  "value": 55698,
+  "year": 2025
+ },
+ {
+  "iso3": "CAN",
+  "indicator": "area",
+  "value": 15634410,
+  "year": 2024
+ },
+ {
+  "iso3": "CAN",
+  "indicator": "population_density",
+  "value": 4.7,
+  "year": 2024
+ },
+ {
+  "iso3": "CHE",
+  "indicator": "population",
+  "value": 9092436,
+  "year": 2025
+ },
+ {
+  "iso3": "CHE",
+  "indicator": "gdp_per_capita",
+  "value": 114769,
+  "year": 2025
+ },
+ {
+  "iso3": "CHE",
+  "indicator": "area",
+  "value": 41290.7,
+  "year": 2024
+ },
+ {
+  "iso3": "CHE",
+  "indicator": "population_density",
+  "value": 227.9,
+  "year": 2024
+ },
+ {
+  "iso3": "CHI",
+  "indicator": "population",
+  "value": 168466,
+  "year": 2025
+ },
+ {
+  "iso3": "CHI",
+  "indicator": "gdp_per_capita",
+  "value": 74586,
+  "year": 2023
+ },
+ {
+  "iso3": "CHI",
+  "indicator": "area",
+  "value": 198,
+  "year": 2021
+ },
+ {
+  "iso3": "CHI",
+  "indicator": "population_density",
+  "value": 842.1,
+  "year": 2021
+ },
+ {
+  "iso3": "CHL",
+  "indicator": "population",
+  "value": 19859921,
+  "year": 2025
+ },
+ {
+  "iso3": "CHL",
+  "indicator": "gdp_per_capita",
+  "value": 17995,
+  "year": 2025
+ },
+ {
+  "iso3": "CHL",
+  "indicator": "area",
+  "value": 756556.4,
+  "year": 2024
+ },
+ {
+  "iso3": "CHL",
+  "indicator": "population_density",
+  "value": 26.6,
+  "year": 2024
+ },
+ {
+  "iso3": "CHN",
+  "indicator": "population",
+  "value": 1406585000,
+  "year": 2025
+ },
+ {
+  "iso3": "CHN",
+  "indicator": "gdp_per_capita",
+  "value": 13862,
+  "year": 2025
+ },
+ {
+  "iso3": "CHN",
+  "indicator": "area",
+  "value": 9562910,
+  "year": 2024
+ },
+ {
+  "iso3": "CHN",
+  "indicator": "population_density",
+  "value": 150.1,
+  "year": 2024
+ },
+ {
+  "iso3": "CIV",
+  "indicator": "population",
+  "value": 32711547,
+  "year": 2025
+ },
+ {
+  "iso3": "CIV",
+  "indicator": "gdp_per_capita",
+  "value": 3050,
+  "year": 2025
+ },
+ {
+  "iso3": "CIV",
+  "indicator": "area",
+  "value": 322460,
+  "year": 2024
+ },
+ {
+  "iso3": "CIV",
+  "indicator": "population_density",
+  "value": 100.4,
+  "year": 2024
+ },
+ {
+  "iso3": "CMR",
+  "indicator": "population",
+  "value": 29879337,
+  "year": 2025
+ },
+ {
+  "iso3": "CMR",
+  "indicator": "gdp_per_capita",
+  "value": 1972,
+  "year": 2025
+ },
+ {
+  "iso3": "CMR",
+  "indicator": "area",
+  "value": 475442,
+  "year": 2024
+ },
+ {
+  "iso3": "CMR",
+  "indicator": "population_density",
+  "value": 61.6,
+  "year": 2024
+ },
+ {
+  "iso3": "COD",
+  "indicator": "population",
+  "value": 112832473,
+  "year": 2025
+ },
+ {
+  "iso3": "COD",
+  "indicator": "gdp_per_capita",
+  "value": 807,
+  "year": 2025
+ },
+ {
+  "iso3": "COD",
+  "indicator": "area",
+  "value": 2345410,
+  "year": 2024
+ },
+ {
+  "iso3": "COD",
+  "indicator": "population_density",
+  "value": 48.2,
+  "year": 2024
+ },
+ {
+  "iso3": "COG",
+  "indicator": "population",
+  "value": 6484437,
+  "year": 2025
+ },
+ {
+  "iso3": "COG",
+  "indicator": "gdp_per_capita",
+  "value": 2515,
+  "year": 2025
+ },
+ {
+  "iso3": "COG",
+  "indicator": "area",
+  "value": 342000,
+  "year": 2024
+ },
+ {
+  "iso3": "COG",
+  "indicator": "population_density",
+  "value": 18.5,
+  "year": 2024
+ },
+ {
+  "iso3": "COL",
+  "indicator": "population",
+  "value": 53425635,
+  "year": 2025
+ },
+ {
+  "iso3": "COL",
+  "indicator": "gdp_per_capita",
+  "value": 8562,
+  "year": 2025
+ },
+ {
+  "iso3": "COL",
+  "indicator": "area",
+  "value": 1140619.1,
+  "year": 2024
+ },
+ {
+  "iso3": "COL",
+  "indicator": "population_density",
+  "value": 47.7,
+  "year": 2024
+ },
+ {
+  "iso3": "COM",
+  "indicator": "population",
+  "value": 882847,
+  "year": 2025
+ },
+ {
+  "iso3": "COM",
+  "indicator": "gdp_per_capita",
+  "value": 2056,
+  "year": 2025
+ },
+ {
+  "iso3": "COM",
+  "indicator": "area",
+  "value": 1869.7,
+  "year": 2024
+ },
+ {
+  "iso3": "COM",
+  "indicator": "population_density",
+  "value": 463.5,
+  "year": 2024
+ },
+ {
+  "iso3": "CPV",
+  "indicator": "population",
+  "value": 527326,
+  "year": 2025
+ },
+ {
+  "iso3": "CPV",
+  "indicator": "gdp_per_capita",
+  "value": 5796,
+  "year": 2025
+ },
+ {
+  "iso3": "CPV",
+  "indicator": "area",
+  "value": 4030,
+  "year": 2024
+ },
+ {
+  "iso3": "CPV",
+  "indicator": "population_density",
+  "value": 130.2,
+  "year": 2024
+ },
+ {
+  "iso3": "CRI",
+  "indicator": "population",
+  "value": 5152950,
+  "year": 2025
+ },
+ {
+  "iso3": "CRI",
+  "indicator": "gdp_per_capita",
+  "value": 19970,
+  "year": 2025
+ },
+ {
+  "iso3": "CRI",
+  "indicator": "area",
+  "value": 51100,
+  "year": 2024
+ },
+ {
+  "iso3": "CRI",
+  "indicator": "population_density",
+  "value": 101.5,
+  "year": 2024
+ },
+ {
+  "iso3": "CUB",
+  "indicator": "population",
+  "value": 10937203,
+  "year": 2025
+ },
+ {
+  "iso3": "CUB",
+  "indicator": "gdp_per_capita",
+  "value": 9605,
+  "year": 2020
+ },
+ {
+  "iso3": "CUB",
+  "indicator": "area",
+  "value": 109884.0,
+  "year": 2024
+ },
+ {
+  "iso3": "CUB",
+  "indicator": "population_density",
+  "value": 105.8,
+  "year": 2024
+ },
+ {
+  "iso3": "CUW",
+  "indicator": "population",
+  "value": 156263,
+  "year": 2025
+ },
+ {
+  "iso3": "CUW",
+  "indicator": "gdp_per_capita",
+  "value": 22833,
+  "year": 2024
+ },
+ {
+  "iso3": "CUW",
+  "indicator": "area",
+  "value": 444,
+  "year": 2024
+ },
+ {
+  "iso3": "CUW",
+  "indicator": "population_density",
+  "value": 351.3,
+  "year": 2024
+ },
+ {
+  "iso3": "CYM",
+  "indicator": "population",
+  "value": 75844,
+  "year": 2025
+ },
+ {
+  "iso3": "CYM",
+  "indicator": "gdp_per_capita",
+  "value": 104293,
+  "year": 2024
+ },
+ {
+  "iso3": "CYM",
+  "indicator": "area",
+  "value": 264,
+  "year": 2024
+ },
+ {
+  "iso3": "CYM",
+  "indicator": "population_density",
+  "value": 310.2,
+  "year": 2024
+ },
+ {
+  "iso3": "CYP",
+  "indicator": "population",
+  "value": 1370754,
+  "year": 2025
+ },
+ {
+  "iso3": "CYP",
+  "indicator": "gdp_per_capita",
+  "value": 41783,
+  "year": 2025
+ },
+ {
+  "iso3": "CYP",
+  "indicator": "area",
+  "value": 9250,
+  "year": 2024
+ },
+ {
+  "iso3": "CYP",
+  "indicator": "population_density",
+  "value": 147.0,
+  "year": 2024
+ },
+ {
+  "iso3": "CZE",
+  "indicator": "population",
+  "value": 10886878,
+  "year": 2025
+ },
+ {
+  "iso3": "CZE",
+  "indicator": "gdp_per_capita",
+  "value": 35917,
+  "year": 2025
+ },
+ {
+  "iso3": "CZE",
+  "indicator": "area",
+  "value": 78871.4,
+  "year": 2024
+ },
+ {
+  "iso3": "CZE",
+  "indicator": "population_density",
+  "value": 141.3,
+  "year": 2024
+ },
+ {
+  "iso3": "DEU",
+  "indicator": "population",
+  "value": 83491249,
+  "year": 2025
+ },
+ {
+  "iso3": "DEU",
+  "indicator": "gdp_per_capita",
+  "value": 60496,
+  "year": 2025
+ },
+ {
+  "iso3": "DEU",
+  "indicator": "area",
+  "value": 357680,
+  "year": 2024
+ },
+ {
+  "iso3": "DEU",
+  "indicator": "population_density",
+  "value": 239.0,
+  "year": 2024
+ },
+ {
+  "iso3": "DJI",
+  "indicator": "population",
+  "value": 1184076,
+  "year": 2025
+ },
+ {
+  "iso3": "DJI",
+  "indicator": "gdp_per_capita",
+  "value": 3906,
+  "year": 2025
+ },
+ {
+  "iso3": "DJI",
+  "indicator": "area",
+  "value": 23200,
+  "year": 2024
+ },
+ {
+  "iso3": "DJI",
+  "indicator": "population_density",
+  "value": 50.4,
+  "year": 2024
+ },
+ {
+  "iso3": "DMA",
+  "indicator": "population",
+  "value": 65871,
+  "year": 2025
+ },
+ {
+  "iso3": "DMA",
+  "indicator": "gdp_per_capita",
+  "value": 10989,
+  "year": 2025
+ },
+ {
+  "iso3": "DMA",
+  "indicator": "area",
+  "value": 751,
+  "year": 2024
+ },
+ {
+  "iso3": "DMA",
+  "indicator": "population_density",
+  "value": 88.2,
+  "year": 2024
+ },
+ {
+  "iso3": "DNK",
+  "indicator": "population",
+  "value": 6009169,
+  "year": 2025
+ },
+ {
+  "iso3": "DNK",
+  "indicator": "gdp_per_capita",
+  "value": 76970,
+  "year": 2025
+ },
+ {
+  "iso3": "DNK",
+  "indicator": "area",
+  "value": 42920,
+  "year": 2024
+ },
+ {
+  "iso3": "DNK",
+  "indicator": "population_density",
+  "value": 149.4,
+  "year": 2024
+ },
+ {
+  "iso3": "DOM",
+  "indicator": "population",
+  "value": 11520487,
+  "year": 2025
+ },
+ {
+  "iso3": "DOM",
+  "indicator": "gdp_per_capita",
+  "value": 11059,
+  "year": 2025
+ },
+ {
+  "iso3": "DOM",
+  "indicator": "area",
+  "value": 146839.5,
+  "year": 2024
+ },
+ {
+  "iso3": "DOM",
+  "indicator": "population_density",
+  "value": 237.1,
+  "year": 2024
+ },
+ {
+  "iso3": "DZA",
+  "indicator": "population",
+  "value": 47435312,
+  "year": 2025
+ },
+ {
+  "iso3": "DZA",
+  "indicator": "gdp_per_capita",
+  "value": 6051,
+  "year": 2025
+ },
+ {
+  "iso3": "DZA",
+  "indicator": "area",
+  "value": 2381740,
+  "year": 2024
+ },
+ {
+  "iso3": "DZA",
+  "indicator": "population_density",
+  "value": 19.7,
+  "year": 2024
+ },
+ {
+  "iso3": "ECU",
+  "indicator": "population",
+  "value": 18289896,
+  "year": 2025
+ },
+ {
+  "iso3": "ECU",
+  "indicator": "gdp_per_capita",
+  "value": 7125,
+  "year": 2025
+ },
+ {
+  "iso3": "ECU",
+  "indicator": "area",
+  "value": 256370,
+  "year": 2024
+ },
+ {
+  "iso3": "ECU",
+  "indicator": "population_density",
+  "value": 73.0,
+  "year": 2024
+ },
+ {
+  "iso3": "EGY",
+  "indicator": "population",
+  "value": 118365995,
+  "year": 2025
+ },
+ {
+  "iso3": "EGY",
+  "indicator": "gdp_per_capita",
+  "value": 3086,
+  "year": 2025
+ },
+ {
+  "iso3": "EGY",
+  "indicator": "area",
+  "value": 1001450,
+  "year": 2024
+ },
+ {
+  "iso3": "EGY",
+  "indicator": "population_density",
+  "value": 117.1,
+  "year": 2024
+ },
+ {
+  "iso3": "ERI",
+  "indicator": "population",
+  "value": 3607003,
+  "year": 2025
+ },
+ {
+  "iso3": "ERI",
+  "indicator": "gdp_per_capita",
+  "value": 689,
+  "year": 2011
+ },
+ {
+  "iso3": "ERI",
+  "indicator": "area",
+  "value": 121630,
+  "year": 2024
+ },
+ {
+  "iso3": "ERI",
+  "indicator": "population_density",
+  "value": 29.3,
+  "year": 2024
+ },
+ {
+  "iso3": "ESP",
+  "indicator": "population",
+  "value": 49355143,
+  "year": 2025
+ },
+ {
+  "iso3": "ESP",
+  "indicator": "gdp_per_capita",
+  "value": 38627,
+  "year": 2025
+ },
+ {
+  "iso3": "ESP",
+  "indicator": "area",
+  "value": 505981.2,
+  "year": 2024
+ },
+ {
+  "iso3": "ESP",
+  "indicator": "population_density",
+  "value": 97.8,
+  "year": 2024
+ },
+ {
+  "iso3": "EST",
+  "indicator": "population",
+  "value": 1366475,
+  "year": 2025
+ },
+ {
+  "iso3": "EST",
+  "indicator": "gdp_per_capita",
+  "value": 34418,
+  "year": 2025
+ },
+ {
+  "iso3": "EST",
+  "indicator": "area",
+  "value": 45340,
+  "year": 2024
+ },
+ {
+  "iso3": "EST",
+  "indicator": "population_density",
+  "value": 32.1,
+  "year": 2024
+ },
+ {
+  "iso3": "ETH",
+  "indicator": "population",
+  "value": 135472051,
+  "year": 2025
+ },
+ {
+  "iso3": "ETH",
+  "indicator": "gdp_per_capita",
+  "value": 933,
+  "year": 2025
+ },
+ {
+  "iso3": "ETH",
+  "indicator": "area",
+  "value": 1129818.8,
+  "year": 2024
+ },
+ {
+  "iso3": "ETH",
+  "indicator": "population_density",
+  "value": 117.7,
+  "year": 2024
+ },
+ {
+  "iso3": "FIN",
+  "indicator": "population",
+  "value": 5646436,
+  "year": 2025
+ },
+ {
+  "iso3": "FIN",
+  "indicator": "gdp_per_capita",
+  "value": 56149,
+  "year": 2025
+ },
+ {
+  "iso3": "FIN",
+  "indicator": "area",
+  "value": 338485,
+  "year": 2024
+ },
+ {
+  "iso3": "FIN",
+  "indicator": "population_density",
+  "value": 18.5,
+  "year": 2024
+ },
+ {
+  "iso3": "FJI",
+  "indicator": "population",
+  "value": 933154,
+  "year": 2025
+ },
+ {
+  "iso3": "FJI",
+  "indicator": "gdp_per_capita",
+  "value": 6642,
+  "year": 2025
+ },
+ {
+  "iso3": "FJI",
+  "indicator": "area",
+  "value": 18333,
+  "year": 2024
+ },
+ {
+  "iso3": "FJI",
+  "indicator": "population_density",
+  "value": 50.7,
+  "year": 2024
+ },
+ {
+  "iso3": "FRA",
+  "indicator": "population",
+  "value": 68720337,
+  "year": 2025
+ },
+ {
+  "iso3": "FRA",
+  "indicator": "gdp_per_capita",
+  "value": 48986,
+  "year": 2025
+ },
+ {
+  "iso3": "FRA",
+  "indicator": "area",
+  "value": 606410,
+  "year": 2024
+ },
+ {
+  "iso3": "FRA",
+  "indicator": "population_density",
+  "value": 127.2,
+  "year": 2024
+ },
+ {
+  "iso3": "FRO",
+  "indicator": "population",
+  "value": 54900,
+  "year": 2025
+ },
+ {
+  "iso3": "FRO",
+  "indicator": "gdp_per_capita",
+  "value": 74175,
+  "year": 2024
+ },
+ {
+  "iso3": "FRO",
+  "indicator": "area",
+  "value": 12960,
+  "year": 2024
+ },
+ {
+  "iso3": "FRO",
+  "indicator": "population_density",
+  "value": 39.9,
+  "year": 2024
+ },
+ {
+  "iso3": "FSM",
+  "indicator": "population",
+  "value": 113683,
+  "year": 2025
+ },
+ {
+  "iso3": "FSM",
+  "indicator": "gdp_per_capita",
+  "value": 4414,
+  "year": 2025
+ },
+ {
+  "iso3": "FSM",
+  "indicator": "area",
+  "value": 701,
+  "year": 2024
+ },
+ {
+  "iso3": "FSM",
+  "indicator": "population_density",
+  "value": 161.4,
+  "year": 2024
+ },
+ {
+  "iso3": "GAB",
+  "indicator": "population",
+  "value": 2593130,
+  "year": 2025
+ },
+ {
+  "iso3": "GAB",
+  "indicator": "gdp_per_capita",
+  "value": 8263,
+  "year": 2025
+ },
+ {
+  "iso3": "GAB",
+  "indicator": "area",
+  "value": 267670,
+  "year": 2024
+ },
+ {
+  "iso3": "GAB",
+  "indicator": "population_density",
+  "value": 9.9,
+  "year": 2024
+ },
+ {
+  "iso3": "GBR",
+  "indicator": "population",
+  "value": 69487000,
+  "year": 2025
+ },
+ {
+  "iso3": "GBR",
+  "indicator": "gdp_per_capita",
+  "value": 57602,
+  "year": 2025
+ },
+ {
+  "iso3": "GBR",
+  "indicator": "area",
+  "value": 243610,
+  "year": 2024
+ },
+ {
+  "iso3": "GBR",
+  "indicator": "population_density",
+  "value": 286.4,
+  "year": 2024
+ },
+ {
+  "iso3": "GEO",
+  "indicator": "population",
+  "value": 3935766,
+  "year": 2025
+ },
+ {
+  "iso3": "GEO",
+  "indicator": "gdp_per_capita",
+  "value": 9692,
+  "year": 2025
+ },
+ {
+  "iso3": "GEO",
+  "indicator": "area",
+  "value": 69700,
+  "year": 2024
+ },
+ {
+  "iso3": "GEO",
+  "indicator": "population_density",
+  "value": 66.7,
+  "year": 2024
+ },
+ {
+  "iso3": "GHA",
+  "indicator": "population",
+  "value": 35064272,
+  "year": 2025
+ },
+ {
+  "iso3": "GHA",
+  "indicator": "gdp_per_capita",
+  "value": 3257,
+  "year": 2025
+ },
+ {
+  "iso3": "GHA",
+  "indicator": "area",
+  "value": 238539,
+  "year": 2024
+ },
+ {
+  "iso3": "GHA",
+  "indicator": "population_density",
+  "value": 151.3,
+  "year": 2024
+ },
+ {
+  "iso3": "GIB",
+  "indicator": "population",
+  "value": 40126,
+  "year": 2025
+ },
+ {
+  "iso3": "GIB",
+  "indicator": "area",
+  "value": 10,
+  "year": 2024
+ },
+ {
+  "iso3": "GIB",
+  "indicator": "population_density",
+  "value": 3932.9,
+  "year": 2024
+ },
+ {
+  "iso3": "GIN",
+  "indicator": "population",
+  "value": 15099727,
+  "year": 2025
+ },
+ {
+  "iso3": "GIN",
+  "indicator": "gdp_per_capita",
+  "value": 1877,
+  "year": 2025
+ },
+ {
+  "iso3": "GIN",
+  "indicator": "area",
+  "value": 245857,
+  "year": 2024
+ },
+ {
+  "iso3": "GIN",
+  "indicator": "population_density",
+  "value": 60.0,
+  "year": 2024
+ },
+ {
+  "iso3": "GMB",
+  "indicator": "population",
+  "value": 2822093,
+  "year": 2025
+ },
+ {
+  "iso3": "GMB",
+  "indicator": "gdp_per_capita",
+  "value": 919,
+  "year": 2025
+ },
+ {
+  "iso3": "GMB",
+  "indicator": "area",
+  "value": 11295,
+  "year": 2024
+ },
+ {
+  "iso3": "GMB",
+  "indicator": "population_density",
+  "value": 272.7,
+  "year": 2024
+ },
+ {
+  "iso3": "GNB",
+  "indicator": "population",
+  "value": 2249515,
+  "year": 2025
+ },
+ {
+  "iso3": "GNB",
+  "indicator": "gdp_per_capita",
+  "value": 1124,
+  "year": 2025
+ },
+ {
+  "iso3": "GNB",
+  "indicator": "area",
+  "value": 36125,
+  "year": 2024
+ },
+ {
+  "iso3": "GNB",
+  "indicator": "population_density",
+  "value": 78.3,
+  "year": 2024
+ },
+ {
+  "iso3": "GNQ",
+  "indicator": "population",
+  "value": 1938431,
+  "year": 2025
+ },
+ {
+  "iso3": "GNQ",
+  "indicator": "gdp_per_capita",
+  "value": 6615,
+  "year": 2025
+ },
+ {
+  "iso3": "GNQ",
+  "indicator": "area",
+  "value": 28051.5,
+  "year": 2024
+ },
+ {
+  "iso3": "GNQ",
+  "indicator": "population_density",
+  "value": 67.5,
+  "year": 2024
+ },
+ {
+  "iso3": "GRC",
+  "indicator": "population",
+  "value": 10413962,
+  "year": 2025
+ },
+ {
+  "iso3": "GRC",
+  "indicator": "gdp_per_capita",
+  "value": 26948,
+  "year": 2025
+ },
+ {
+  "iso3": "GRC",
+  "indicator": "area",
+  "value": 131960,
+  "year": 2024
+ },
+ {
+  "iso3": "GRC",
+  "indicator": "population_density",
+  "value": 80.7,
+  "year": 2024
+ },
+ {
+  "iso3": "GRD",
+  "indicator": "population",
+  "value": 117303,
+  "year": 2025
+ },
+ {
+  "iso3": "GRD",
+  "indicator": "gdp_per_capita",
+  "value": 12107,
+  "year": 2025
+ },
+ {
+  "iso3": "GRD",
+  "indicator": "area",
+  "value": 344,
+  "year": 2024
+ },
+ {
+  "iso3": "GRD",
+  "indicator": "population_density",
+  "value": 340.7,
+  "year": 2024
+ },
+ {
+  "iso3": "GRL",
+  "indicator": "population",
+  "value": 56831,
+  "year": 2025
+ },
+ {
+  "iso3": "GRL",
+  "indicator": "gdp_per_capita",
+  "value": 58499,
+  "year": 2023
+ },
+ {
+  "iso3": "GRL",
+  "indicator": "area",
+  "value": 410449,
+  "year": 2024
+ },
+ {
+  "iso3": "GRL",
+  "indicator": "population_density",
+  "value": 0.1,
+  "year": 2024
+ },
+ {
+  "iso3": "GTM",
+  "indicator": "population",
+  "value": 18687881,
+  "year": 2025
+ },
+ {
+  "iso3": "GTM",
+  "indicator": "gdp_per_capita",
+  "value": 6598,
+  "year": 2025
+ },
+ {
+  "iso3": "GTM",
+  "indicator": "area",
+  "value": 108889,
+  "year": 2024
+ },
+ {
+  "iso3": "GTM",
+  "indicator": "population_density",
+  "value": 171.8,
+  "year": 2024
+ },
+ {
+  "iso3": "GUM",
+  "indicator": "population",
+  "value": 168999,
+  "year": 2025
+ },
+ {
+  "iso3": "GUM",
+  "indicator": "gdp_per_capita",
+  "value": 41833,
+  "year": 2022
+ },
+ {
+  "iso3": "GUM",
+  "indicator": "area",
+  "value": 541,
+  "year": 2024
+ },
+ {
+  "iso3": "GUM",
+  "indicator": "population_density",
+  "value": 310.1,
+  "year": 2024
+ },
+ {
+  "iso3": "GUY",
+  "indicator": "population",
+  "value": 835986,
+  "year": 2025
+ },
+ {
+  "iso3": "GUY",
+  "indicator": "gdp_per_capita",
+  "value": 32414,
+  "year": 2025
+ },
+ {
+  "iso3": "GUY",
+  "indicator": "area",
+  "value": 214970,
+  "year": 2024
+ },
+ {
+  "iso3": "GUY",
+  "indicator": "population_density",
+  "value": 3.9,
+  "year": 2024
+ },
+ {
+  "iso3": "HKG",
+  "indicator": "population",
+  "value": 7498900,
+  "year": 2025
+ },
+ {
+  "iso3": "HKG",
+  "indicator": "gdp_per_capita",
+  "value": 56983,
+  "year": 2025
+ },
+ {
+  "iso3": "HKG",
+  "indicator": "area",
+  "value": 1110,
+  "year": 2024
+ },
+ {
+  "iso3": "HKG",
+  "indicator": "population_density",
+  "value": 7165.8,
+  "year": 2024
+ },
+ {
+  "iso3": "HND",
+  "indicator": "population",
+  "value": 11005850,
+  "year": 2025
+ },
+ {
+  "iso3": "HND",
+  "indicator": "gdp_per_capita",
+  "value": 3598,
+  "year": 2025
+ },
+ {
+  "iso3": "HND",
+  "indicator": "area",
+  "value": 112492,
+  "year": 2024
+ },
+ {
+  "iso3": "HND",
+  "indicator": "population_density",
+  "value": 96.8,
+  "year": 2024
+ },
+ {
+  "iso3": "HRV",
+  "indicator": "population",
+  "value": 3876200,
+  "year": 2025
+ },
+ {
+  "iso3": "HRV",
+  "indicator": "gdp_per_capita",
+  "value": 27104,
+  "year": 2025
+ },
+ {
+  "iso3": "HRV",
+  "indicator": "area",
+  "value": 88070,
+  "year": 2024
+ },
+ {
+  "iso3": "HRV",
+  "indicator": "population_density",
+  "value": 69.1,
+  "year": 2024
+ },
+ {
+  "iso3": "HTI",
+  "indicator": "population",
+  "value": 11906095,
+  "year": 2025
+ },
+ {
+  "iso3": "HTI",
+  "indicator": "gdp_per_capita",
+  "value": 2694,
+  "year": 2025
+ },
+ {
+  "iso3": "HTI",
+  "indicator": "area",
+  "value": 27750,
+  "year": 2024
+ },
+ {
+  "iso3": "HTI",
+  "indicator": "population_density",
+  "value": 427.2,
+  "year": 2024
+ },
+ {
+  "iso3": "HUN",
+  "indicator": "population",
+  "value": 9514251,
+  "year": 2025
+ },
+ {
+  "iso3": "HUN",
+  "indicator": "gdp_per_capita",
+  "value": 25907,
+  "year": 2025
+ },
+ {
+  "iso3": "HUN",
+  "indicator": "area",
+  "value": 93030,
+  "year": 2024
+ },
+ {
+  "iso3": "HUN",
+  "indicator": "population_density",
+  "value": 104.8,
+  "year": 2024
+ },
+ {
+  "iso3": "IDN",
+  "indicator": "population",
+  "value": 285721236,
+  "year": 2025
+ },
+ {
+  "iso3": "IDN",
+  "indicator": "gdp_per_capita",
+  "value": 5060,
+  "year": 2025
+ },
+ {
+  "iso3": "IDN",
+  "indicator": "area",
+  "value": 1916906.8,
+  "year": 2024
+ },
+ {
+  "iso3": "IDN",
+  "indicator": "population_density",
+  "value": 149.8,
+  "year": 2024
+ },
+ {
+  "iso3": "IMN",
+  "indicator": "population",
+  "value": 84118,
+  "year": 2025
+ },
+ {
+  "iso3": "IMN",
+  "indicator": "gdp_per_capita",
+  "value": 90015,
+  "year": 2023
+ },
+ {
+  "iso3": "IMN",
+  "indicator": "area",
+  "value": 572.4,
+  "year": 2024
+ },
+ {
+  "iso3": "IMN",
+  "indicator": "population_density",
+  "value": 147.0,
+  "year": 2024
+ },
+ {
+  "iso3": "IND",
+  "indicator": "population",
+  "value": 1463865525,
+  "year": 2025
+ },
+ {
+  "iso3": "IND",
+  "indicator": "gdp_per_capita",
+  "value": 2702,
+  "year": 2025
+ },
+ {
+  "iso3": "IND",
+  "indicator": "area",
+  "value": 3287263,
+  "year": 2024
+ },
+ {
+  "iso3": "IND",
+  "indicator": "population_density",
+  "value": 488.0,
+  "year": 2024
+ },
+ {
+  "iso3": "IRL",
+  "indicator": "population",
+  "value": 5484367,
+  "year": 2025
+ },
+ {
+  "iso3": "IRL",
+  "indicator": "gdp_per_capita",
+  "value": 131592,
+  "year": 2025
+ },
+ {
+  "iso3": "IRL",
+  "indicator": "area",
+  "value": 70280,
+  "year": 2024
+ },
+ {
+  "iso3": "IRL",
+  "indicator": "population_density",
+  "value": 78.3,
+  "year": 2024
+ },
+ {
+  "iso3": "IRN",
+  "indicator": "population",
+  "value": 92417681,
+  "year": 2025
+ },
+ {
+  "iso3": "IRN",
+  "indicator": "gdp_per_capita",
+  "value": 3924,
+  "year": 2025
+ },
+ {
+  "iso3": "IRN",
+  "indicator": "area",
+  "value": 1745150,
+  "year": 2024
+ },
+ {
+  "iso3": "IRN",
+  "indicator": "population_density",
+  "value": 56.4,
+  "year": 2024
+ },
+ {
+  "iso3": "IRQ",
+  "indicator": "population",
+  "value": 47020774,
+  "year": 2025
+ },
+ {
+  "iso3": "IRQ",
+  "indicator": "gdp_per_capita",
+  "value": 5410,
+  "year": 2025
+ },
+ {
+  "iso3": "IRQ",
+  "indicator": "area",
+  "value": 435050,
+  "year": 2024
+ },
+ {
+  "iso3": "IRQ",
+  "indicator": "population_density",
+  "value": 106.1,
+  "year": 2024
+ },
+ {
+  "iso3": "ISL",
+  "indicator": "population",
+  "value": 392404,
+  "year": 2025
+ },
+ {
+  "iso3": "ISL",
+  "indicator": "gdp_per_capita",
+  "value": 98323,
+  "year": 2025
+ },
+ {
+  "iso3": "ISL",
+  "indicator": "area",
+  "value": 103000,
+  "year": 2024
+ },
+ {
+  "iso3": "ISL",
+  "indicator": "population_density",
+  "value": 3.8,
+  "year": 2024
+ },
+ {
+  "iso3": "ISR",
+  "indicator": "population",
+  "value": 10122800,
+  "year": 2025
+ },
+ {
+  "iso3": "ISR",
+  "indicator": "gdp_per_capita",
+  "value": 60337,
+  "year": 2025
+ },
+ {
+  "iso3": "ISR",
+  "indicator": "area",
+  "value": 22070,
+  "year": 2024
+ },
+ {
+  "iso3": "ISR",
+  "indicator": "population_density",
+  "value": 462.2,
+  "year": 2024
+ },
+ {
+  "iso3": "ITA",
+  "indicator": "population",
+  "value": 58915656,
+  "year": 2025
+ },
+ {
+  "iso3": "ITA",
+  "indicator": "gdp_per_capita",
+  "value": 43309,
+  "year": 2025
+ },
+ {
+  "iso3": "ITA",
+  "indicator": "area",
+  "value": 302070,
+  "year": 2024
+ },
+ {
+  "iso3": "ITA",
+  "indicator": "population_density",
+  "value": 199.4,
+  "year": 2024
+ },
+ {
+  "iso3": "JAM",
+  "indicator": "population",
+  "value": 2837077,
+  "year": 2025
+ },
+ {
+  "iso3": "JAM",
+  "indicator": "gdp_per_capita",
+  "value": 8003,
+  "year": 2025
+ },
+ {
+  "iso3": "JAM",
+  "indicator": "area",
+  "value": 10991,
+  "year": 2024
+ },
+ {
+  "iso3": "JAM",
+  "indicator": "population_density",
+  "value": 262.2,
+  "year": 2024
+ },
+ {
+  "iso3": "JOR",
+  "indicator": "population",
+  "value": 11520684,
+  "year": 2025
+ },
+ {
+  "iso3": "JOR",
+  "indicator": "gdp_per_capita",
+  "value": 5348,
+  "year": 2025
+ },
+ {
+  "iso3": "JOR",
+  "indicator": "area",
+  "value": 89318,
+  "year": 2024
+ },
+ {
+  "iso3": "JOR",
+  "indicator": "population_density",
+  "value": 130.1,
+  "year": 2024
+ },
+ {
+  "iso3": "JPN",
+  "indicator": "population",
+  "value": 123366734,
+  "year": 2025
+ },
+ {
+  "iso3": "JPN",
+  "indicator": "gdp_per_capita",
+  "value": 35951,
+  "year": 2025
+ },
+ {
+  "iso3": "JPN",
+  "indicator": "area",
+  "value": 377974.7,
+  "year": 2024
+ },
+ {
+  "iso3": "JPN",
+  "indicator": "population_density",
+  "value": 340.1,
+  "year": 2024
+ },
+ {
+  "iso3": "KAZ",
+  "indicator": "population",
+  "value": 20843754,
+  "year": 2025
+ },
+ {
+  "iso3": "KAZ",
+  "indicator": "gdp_per_capita",
+  "value": 14692,
+  "year": 2025
+ },
+ {
+  "iso3": "KAZ",
+  "indicator": "area",
+  "value": 2724902,
+  "year": 2024
+ },
+ {
+  "iso3": "KAZ",
+  "indicator": "population_density",
+  "value": 7.6,
+  "year": 2024
+ },
+ {
+  "iso3": "KEN",
+  "indicator": "population",
+  "value": 57532493,
+  "year": 2025
+ },
+ {
+  "iso3": "KEN",
+  "indicator": "gdp_per_capita",
+  "value": 2363,
+  "year": 2025
+ },
+ {
+  "iso3": "KEN",
+  "indicator": "area",
+  "value": 591970,
+  "year": 2024
+ },
+ {
+  "iso3": "KEN",
+  "indicator": "population_density",
+  "value": 97.2,
+  "year": 2024
+ },
+ {
+  "iso3": "KGZ",
+  "indicator": "population",
+  "value": 7343064,
+  "year": 2025
+ },
+ {
+  "iso3": "KGZ",
+  "indicator": "gdp_per_capita",
+  "value": 3081,
+  "year": 2025
+ },
+ {
+  "iso3": "KGZ",
+  "indicator": "area",
+  "value": 199950,
+  "year": 2024
+ },
+ {
+  "iso3": "KGZ",
+  "indicator": "population_density",
+  "value": 37.7,
+  "year": 2024
+ },
+ {
+  "iso3": "KHM",
+  "indicator": "population",
+  "value": 17847982,
+  "year": 2025
+ },
+ {
+  "iso3": "KHM",
+  "indicator": "gdp_per_capita",
+  "value": 2872,
+  "year": 2025
+ },
+ {
+  "iso3": "KHM",
+  "indicator": "area",
+  "value": 181035,
+  "year": 2024
+ },
+ {
+  "iso3": "KHM",
+  "indicator": "population_density",
+  "value": 99.9,
+  "year": 2024
+ },
+ {
+  "iso3": "KIR",
+  "indicator": "population",
+  "value": 136488,
+  "year": 2025
+ },
+ {
+  "iso3": "KIR",
+  "indicator": "gdp_per_capita",
+  "value": 2559,
+  "year": 2025
+ },
+ {
+  "iso3": "KIR",
+  "indicator": "area",
+  "value": 811,
+  "year": 2024
+ },
+ {
+  "iso3": "KIR",
+  "indicator": "population_density",
+  "value": 165.9,
+  "year": 2024
+ },
+ {
+  "iso3": "KNA",
+  "indicator": "population",
+  "value": 46922,
+  "year": 2025
+ },
+ {
+  "iso3": "KNA",
+  "indicator": "gdp_per_capita",
+  "value": 25223,
+  "year": 2025
+ },
+ {
+  "iso3": "KNA",
+  "indicator": "area",
+  "value": 261,
+  "year": 2024
+ },
+ {
+  "iso3": "KNA",
+  "indicator": "population_density",
+  "value": 179.5,
+  "year": 2024
+ },
+ {
+  "iso3": "KOR",
+  "indicator": "population",
+  "value": 51684564,
+  "year": 2025
+ },
+ {
+  "iso3": "KOR",
+  "indicator": "gdp_per_capita",
+  "value": 36227,
+  "year": 2025
+ },
+ {
+  "iso3": "KOR",
+  "indicator": "area",
+  "value": 100460,
+  "year": 2024
+ },
+ {
+  "iso3": "KOR",
+  "indicator": "population_density",
+  "value": 530.2,
+  "year": 2024
+ },
+ {
+  "iso3": "KWT",
+  "indicator": "population",
+  "value": 4865298,
+  "year": 2025
+ },
+ {
+  "iso3": "KWT",
+  "indicator": "gdp_per_capita",
+  "value": 32312,
+  "year": 2025
+ },
+ {
+  "iso3": "KWT",
+  "indicator": "area",
+  "value": 17820,
+  "year": 2024
+ },
+ {
+  "iso3": "KWT",
+  "indicator": "population_density",
+  "value": 274.8,
+  "year": 2024
+ },
+ {
+  "iso3": "LAO",
+  "indicator": "population",
+  "value": 7873046,
+  "year": 2025
+ },
+ {
+  "iso3": "LAO",
+  "indicator": "gdp_per_capita",
+  "value": 2325,
+  "year": 2025
+ },
+ {
+  "iso3": "LAO",
+  "indicator": "area",
+  "value": 236800,
+  "year": 2024
+ },
+ {
+  "iso3": "LAO",
+  "indicator": "population_density",
+  "value": 33.7,
+  "year": 2024
+ },
+ {
+  "iso3": "LBN",
+  "indicator": "population",
+  "value": 5849421,
+  "year": 2025
+ },
+ {
+  "iso3": "LBN",
+  "indicator": "gdp_per_capita",
+  "value": 4473,
+  "year": 2024
+ },
+ {
+  "iso3": "LBN",
+  "indicator": "area",
+  "value": 10452,
+  "year": 2024
+ },
+ {
+  "iso3": "LBN",
+  "indicator": "population_density",
+  "value": 567.5,
+  "year": 2024
+ },
+ {
+  "iso3": "LBR",
+  "indicator": "population",
+  "value": 5731206,
+  "year": 2025
+ },
+ {
+  "iso3": "LBR",
+  "indicator": "gdp_per_capita",
+  "value": 915,
+  "year": 2025
+ },
+ {
+  "iso3": "LBR",
+  "indicator": "area",
+  "value": 111370,
+  "year": 2024
+ },
+ {
+  "iso3": "LBR",
+  "indicator": "population_density",
+  "value": 58.3,
+  "year": 2024
+ },
+ {
+  "iso3": "LBY",
+  "indicator": "population",
+  "value": 7458555,
+  "year": 2025
+ },
+ {
+  "iso3": "LBY",
+  "indicator": "gdp_per_capita",
+  "value": 6449,
+  "year": 2025
+ },
+ {
+  "iso3": "LBY",
+  "indicator": "area",
+  "value": 1759540,
+  "year": 2024
+ },
+ {
+  "iso3": "LBY",
+  "indicator": "population_density",
+  "value": 4.2,
+  "year": 2024
+ },
+ {
+  "iso3": "LCA",
+  "indicator": "population",
+  "value": 180149,
+  "year": 2025
+ },
+ {
+  "iso3": "LCA",
+  "indicator": "gdp_per_capita",
+  "value": 14746,
+  "year": 2025
+ },
+ {
+  "iso3": "LCA",
+  "indicator": "area",
+  "value": 616,
+  "year": 2024
+ },
+ {
+  "iso3": "LCA",
+  "indicator": "population_density",
+  "value": 294.7,
+  "year": 2024
+ },
+ {
+  "iso3": "LIE",
+  "indicator": "population",
+  "value": 41024,
+  "year": 2025
+ },
+ {
+  "iso3": "LIE",
+  "indicator": "gdp_per_capita",
+  "value": 220167,
+  "year": 2024
+ },
+ {
+  "iso3": "LIE",
+  "indicator": "area",
+  "value": 160,
+  "year": 2024
+ },
+ {
+  "iso3": "LIE",
+  "indicator": "population_density",
+  "value": 252.8,
+  "year": 2024
+ },
+ {
+  "iso3": "LKA",
+  "indicator": "population",
+  "value": 21756000,
+  "year": 2025
+ },
+ {
+  "iso3": "LKA",
+  "indicator": "gdp_per_capita",
+  "value": 5002,
+  "year": 2025
+ },
+ {
+  "iso3": "LKA",
+  "indicator": "area",
+  "value": 65610,
+  "year": 2024
+ },
+ {
+  "iso3": "LKA",
+  "indicator": "population_density",
+  "value": 354.3,
+  "year": 2024
+ },
+ {
+  "iso3": "LSO",
+  "indicator": "population",
+  "value": 2363325,
+  "year": 2025
+ },
+ {
+  "iso3": "LSO",
+  "indicator": "gdp_per_capita",
+  "value": 1089,
+  "year": 2025
+ },
+ {
+  "iso3": "LSO",
+  "indicator": "area",
+  "value": 30360,
+  "year": 2024
+ },
+ {
+  "iso3": "LSO",
+  "indicator": "population_density",
+  "value": 77.0,
+  "year": 2024
+ },
+ {
+  "iso3": "LTU",
+  "indicator": "population",
+  "value": 2888774,
+  "year": 2025
+ },
+ {
+  "iso3": "LTU",
+  "indicator": "gdp_per_capita",
+  "value": 32959,
+  "year": 2025
+ },
+ {
+  "iso3": "LTU",
+  "indicator": "area",
+  "value": 65290,
+  "year": 2024
+ },
+ {
+  "iso3": "LTU",
+  "indicator": "population_density",
+  "value": 46.1,
+  "year": 2024
+ },
+ {
+  "iso3": "LUX",
+  "indicator": "population",
+  "value": 686970,
+  "year": 2025
+ },
+ {
+  "iso3": "LUX",
+  "indicator": "gdp_per_capita",
+  "value": 147252,
+  "year": 2025
+ },
+ {
+  "iso3": "LUX",
+  "indicator": "area",
+  "value": 2590,
+  "year": 2024
+ },
+ {
+  "iso3": "LUX",
+  "indicator": "population_density",
+  "value": 263.0,
+  "year": 2024
+ },
+ {
+  "iso3": "LVA",
+  "indicator": "population",
+  "value": 1847785,
+  "year": 2025
+ },
+ {
+  "iso3": "LVA",
+  "indicator": "gdp_per_capita",
+  "value": 26312,
+  "year": 2025
+ },
+ {
+  "iso3": "LVA",
+  "indicator": "area",
+  "value": 64590,
+  "year": 2024
+ },
+ {
+  "iso3": "LVA",
+  "indicator": "population_density",
+  "value": 30.0,
+  "year": 2024
+ },
+ {
+  "iso3": "MAC",
+  "indicator": "population",
+  "value": 685900,
+  "year": 2025
+ },
+ {
+  "iso3": "MAC",
+  "indicator": "gdp_per_capita",
+  "value": 75902,
+  "year": 2025
+ },
+ {
+  "iso3": "MAC",
+  "indicator": "area",
+  "value": 33.3,
+  "year": 2024
+ },
+ {
+  "iso3": "MAC",
+  "indicator": "population_density",
+  "value": 20630.6,
+  "year": 2024
+ },
+ {
+  "iso3": "MAF",
+  "indicator": "population",
+  "value": 24941,
+  "year": 2025
+ },
+ {
+  "iso3": "MAF",
+  "indicator": "gdp_per_capita",
+  "value": 21668,
+  "year": 2021
+ },
+ {
+  "iso3": "MAF",
+  "indicator": "area",
+  "value": 53,
+  "year": 2024
+ },
+ {
+  "iso3": "MAF",
+  "indicator": "population_density",
+  "value": 493,
+  "year": 2024
+ },
+ {
+  "iso3": "MAR",
+  "indicator": "population",
+  "value": 38430770,
+  "year": 2025
+ },
+ {
+  "iso3": "MAR",
+  "indicator": "gdp_per_capita",
+  "value": 4672,
+  "year": 2025
+ },
+ {
+  "iso3": "MAR",
+  "indicator": "area",
+  "value": 446550,
+  "year": 2024
+ },
+ {
+  "iso3": "MAR",
+  "indicator": "population_density",
+  "value": 85.3,
+  "year": 2024
+ },
+ {
+  "iso3": "MCO",
+  "indicator": "population",
+  "value": 38341,
+  "year": 2025
+ },
+ {
+  "iso3": "MCO",
+  "indicator": "gdp_per_capita",
+  "value": 288002,
+  "year": 2024
+ },
+ {
+  "iso3": "MCO",
+  "indicator": "area",
+  "value": 74.9,
+  "year": 2024
+ },
+ {
+  "iso3": "MCO",
+  "indicator": "population_density",
+  "value": 18536.9,
+  "year": 2024
+ },
+ {
+  "iso3": "MDA",
+  "indicator": "population",
+  "value": 2360527,
+  "year": 2025
+ },
+ {
+  "iso3": "MDA",
+  "indicator": "gdp_per_capita",
+  "value": 8622,
+  "year": 2025
+ },
+ {
+  "iso3": "MDA",
+  "indicator": "area",
+  "value": 33849,
+  "year": 2024
+ },
+ {
+  "iso3": "MDA",
+  "indicator": "population_density",
+  "value": 83.5,
+  "year": 2024
+ },
+ {
+  "iso3": "MDG",
+  "indicator": "population",
+  "value": 32740678,
+  "year": 2025
+ },
+ {
+  "iso3": "MDG",
+  "indicator": "gdp_per_capita",
+  "value": 599,
+  "year": 2025
+ },
+ {
+  "iso3": "MDG",
+  "indicator": "area",
+  "value": 591896,
+  "year": 2024
+ },
+ {
+  "iso3": "MDG",
+  "indicator": "population_density",
+  "value": 54.9,
+  "year": 2024
+ },
+ {
+  "iso3": "MDV",
+  "indicator": "population",
+  "value": 529676,
+  "year": 2025
+ },
+ {
+  "iso3": "MDV",
+  "indicator": "gdp_per_capita",
+  "value": 14615,
+  "year": 2025
+ },
+ {
+  "iso3": "MDV",
+  "indicator": "area",
+  "value": 300,
+  "year": 2024
+ },
+ {
+  "iso3": "MDV",
+  "indicator": "population_density",
+  "value": 1771.1,
+  "year": 2024
+ },
+ {
+  "iso3": "MEX",
+  "indicator": "population",
+  "value": 131946900,
+  "year": 2025
+ },
+ {
+  "iso3": "MEX",
+  "indicator": "gdp_per_capita",
+  "value": 13889,
+  "year": 2025
+ },
+ {
+  "iso3": "MEX",
+  "indicator": "area",
+  "value": 1957193.9,
+  "year": 2024
+ },
+ {
+  "iso3": "MEX",
+  "indicator": "population_density",
+  "value": 67.3,
+  "year": 2024
+ },
+ {
+  "iso3": "MHL",
+  "indicator": "population",
+  "value": 36282,
+  "year": 2025
+ },
+ {
+  "iso3": "MHL",
+  "indicator": "gdp_per_capita",
+  "value": 8489,
+  "year": 2025
+ },
+ {
+  "iso3": "MHL",
+  "indicator": "area",
+  "value": 181,
+  "year": 2024
+ },
+ {
+  "iso3": "MHL",
+  "indicator": "population_density",
+  "value": 207.4,
+  "year": 2024
+ },
+ {
+  "iso3": "MKD",
+  "indicator": "population",
+  "value": 1820909,
+  "year": 2025
+ },
+ {
+  "iso3": "MKD",
+  "indicator": "gdp_per_capita",
+  "value": 10490,
+  "year": 2025
+ },
+ {
+  "iso3": "MKD",
+  "indicator": "area",
+  "value": 25713,
+  "year": 2024
+ },
+ {
+  "iso3": "MKD",
+  "indicator": "population_density",
+  "value": 72.3,
+  "year": 2024
+ },
+ {
+  "iso3": "MLI",
+  "indicator": "population",
+  "value": 25198821,
+  "year": 2025
+ },
+ {
+  "iso3": "MLI",
+  "indicator": "gdp_per_capita",
+  "value": 1193,
+  "year": 2025
+ },
+ {
+  "iso3": "MLI",
+  "indicator": "area",
+  "value": 1241238,
+  "year": 2024
+ },
+ {
+  "iso3": "MLI",
+  "indicator": "population_density",
+  "value": 20.1,
+  "year": 2024
+ },
+ {
+  "iso3": "MLT",
+  "indicator": "population",
+  "value": 579704,
+  "year": 2025
+ },
+ {
+  "iso3": "MLT",
+  "indicator": "gdp_per_capita",
+  "value": 47907,
+  "year": 2025
+ },
+ {
+  "iso3": "MLT",
+  "indicator": "area",
+  "value": 315.1,
+  "year": 2024
+ },
+ {
+  "iso3": "MLT",
+  "indicator": "population_density",
+  "value": 1805.0,
+  "year": 2024
+ },
+ {
+  "iso3": "MMR",
+  "indicator": "population",
+  "value": 54850648,
+  "year": 2025
+ },
+ {
+  "iso3": "MMR",
+  "indicator": "gdp_per_capita",
+  "value": 1489,
+  "year": 2025
+ },
+ {
+  "iso3": "MMR",
+  "indicator": "area",
+  "value": 676578,
+  "year": 2024
+ },
+ {
+  "iso3": "MMR",
+  "indicator": "population_density",
+  "value": 83.5,
+  "year": 2024
+ },
+ {
+  "iso3": "MNE",
+  "indicator": "population",
+  "value": 623129,
+  "year": 2025
+ },
+ {
+  "iso3": "MNE",
+  "indicator": "gdp_per_capita",
+  "value": 14817,
+  "year": 2025
+ },
+ {
+  "iso3": "MNE",
+  "indicator": "area",
+  "value": 13883,
+  "year": 2024
+ },
+ {
+  "iso3": "MNE",
+  "indicator": "population_density",
+  "value": 46.4,
+  "year": 2024
+ },
+ {
+  "iso3": "MNG",
+  "indicator": "population",
+  "value": 3568978,
+  "year": 2025
+ },
+ {
+  "iso3": "MNG",
+  "indicator": "gdp_per_capita",
+  "value": 7108,
+  "year": 2025
+ },
+ {
+  "iso3": "MNG",
+  "indicator": "area",
+  "value": 1564115.7,
+  "year": 2024
+ },
+ {
+  "iso3": "MNG",
+  "indicator": "population_density",
+  "value": 2.3,
+  "year": 2024
+ },
+ {
+  "iso3": "MNP",
+  "indicator": "population",
+  "value": 43541,
+  "year": 2025
+ },
+ {
+  "iso3": "MNP",
+  "indicator": "gdp_per_capita",
+  "value": 23786,
+  "year": 2022
+ },
+ {
+  "iso3": "MNP",
+  "indicator": "area",
+  "value": 457,
+  "year": 2024
+ },
+ {
+  "iso3": "MNP",
+  "indicator": "population_density",
+  "value": 96.9,
+  "year": 2024
+ },
+ {
+  "iso3": "MOZ",
+  "indicator": "population",
+  "value": 35631653,
+  "year": 2025
+ },
+ {
+  "iso3": "MOZ",
+  "indicator": "gdp_per_capita",
+  "value": 627,
+  "year": 2025
+ },
+ {
+  "iso3": "MOZ",
+  "indicator": "area",
+  "value": 799380,
+  "year": 2024
+ },
+ {
+  "iso3": "MOZ",
+  "indicator": "population_density",
+  "value": 44.0,
+  "year": 2024
+ },
+ {
+  "iso3": "MRT",
+  "indicator": "population",
+  "value": 5315065,
+  "year": 2025
+ },
+ {
+  "iso3": "MRT",
+  "indicator": "gdp_per_capita",
+  "value": 2198,
+  "year": 2025
+ },
+ {
+  "iso3": "MRT",
+  "indicator": "area",
+  "value": 1030700,
+  "year": 2024
+ },
+ {
+  "iso3": "MRT",
+  "indicator": "population_density",
+  "value": 5.0,
+  "year": 2024
+ },
+ {
+  "iso3": "MUS",
+  "indicator": "population",
+  "value": 1243741,
+  "year": 2025
+ },
+ {
+  "iso3": "MUS",
+  "indicator": "gdp_per_capita",
+  "value": 12991,
+  "year": 2025
+ },
+ {
+  "iso3": "MUS",
+  "indicator": "area",
+  "value": 2010,
+  "year": 2024
+ },
+ {
+  "iso3": "MUS",
+  "indicator": "population_density",
+  "value": 622.9,
+  "year": 2024
+ },
+ {
+  "iso3": "MWI",
+  "indicator": "population",
+  "value": 22216120,
+  "year": 2025
+ },
+ {
+  "iso3": "MWI",
+  "indicator": "gdp_per_capita",
+  "value": 672,
+  "year": 2025
+ },
+ {
+  "iso3": "MWI",
+  "indicator": "area",
+  "value": 118484,
+  "year": 2024
+ },
+ {
+  "iso3": "MWI",
+  "indicator": "population_density",
+  "value": 229.7,
+  "year": 2024
+ },
+ {
+  "iso3": "MYS",
+  "indicator": "population",
+  "value": 35977838,
+  "year": 2025
+ },
+ {
+  "iso3": "MYS",
+  "indicator": "gdp_per_capita",
+  "value": 13125,
+  "year": 2025
+ },
+ {
+  "iso3": "MYS",
+  "indicator": "area",
+  "value": 330534,
+  "year": 2024
+ },
+ {
+  "iso3": "MYS",
+  "indicator": "population_density",
+  "value": 108.2,
+  "year": 2024
+ },
+ {
+  "iso3": "NAM",
+  "indicator": "population",
+  "value": 3092816,
+  "year": 2025
+ },
+ {
+  "iso3": "NAM",
+  "indicator": "gdp_per_capita",
+  "value": 4876,
+  "year": 2025
+ },
+ {
+  "iso3": "NAM",
+  "indicator": "area",
+  "value": 824292,
+  "year": 2024
+ },
+ {
+  "iso3": "NAM",
+  "indicator": "population_density",
+  "value": 3.7,
+  "year": 2024
+ },
+ {
+  "iso3": "NCL",
+  "indicator": "population",
+  "value": 295333,
+  "year": 2025
+ },
+ {
+  "iso3": "NCL",
+  "indicator": "gdp_per_capita",
+  "value": 29213,
+  "year": 2024
+ },
+ {
+  "iso3": "NCL",
+  "indicator": "area",
+  "value": 18576,
+  "year": 2024
+ },
+ {
+  "iso3": "NCL",
+  "indicator": "population_density",
+  "value": 15.8,
+  "year": 2024
+ },
+ {
+  "iso3": "NER",
+  "indicator": "population",
+  "value": 27917831,
+  "year": 2025
+ },
+ {
+  "iso3": "NER",
+  "indicator": "gdp_per_capita",
+  "value": 775,
+  "year": 2025
+ },
+ {
+  "iso3": "NER",
+  "indicator": "area",
+  "value": 1267000,
+  "year": 2024
+ },
+ {
+  "iso3": "NER",
+  "indicator": "population_density",
+  "value": 21.3,
+  "year": 2024
+ },
+ {
+  "iso3": "NGA",
+  "indicator": "population",
+  "value": 237527782,
+  "year": 2025
+ },
+ {
+  "iso3": "NGA",
+  "indicator": "gdp_per_capita",
+  "value": 1224,
+  "year": 2025
+ },
+ {
+  "iso3": "NGA",
+  "indicator": "area",
+  "value": 923768,
+  "year": 2024
+ },
+ {
+  "iso3": "NGA",
+  "indicator": "population_density",
+  "value": 255.5,
+  "year": 2024
+ },
+ {
+  "iso3": "NIC",
+  "indicator": "population",
+  "value": 7007502,
+  "year": 2025
+ },
+ {
+  "iso3": "NIC",
+  "indicator": "gdp_per_capita",
+  "value": 3173,
+  "year": 2025
+ },
+ {
+  "iso3": "NIC",
+  "indicator": "area",
+  "value": 130370,
+  "year": 2023
+ },
+ {
+  "iso3": "NIC",
+  "indicator": "population_density",
+  "value": 56.7,
+  "year": 2023
+ },
+ {
+  "iso3": "NLD",
+  "indicator": "population",
+  "value": 18087633,
+  "year": 2025
+ },
+ {
+  "iso3": "NLD",
+  "indicator": "gdp_per_capita",
+  "value": 73684,
+  "year": 2025
+ },
+ {
+  "iso3": "NLD",
+  "indicator": "area",
+  "value": 41540,
+  "year": 2024
+ },
+ {
+  "iso3": "NLD",
+  "indicator": "population_density",
+  "value": 534.4,
+  "year": 2024
+ },
+ {
+  "iso3": "NOR",
+  "indicator": "population",
+  "value": 5610870,
+  "year": 2025
+ },
+ {
+  "iso3": "NOR",
+  "indicator": "gdp_per_capita",
+  "value": 94594,
+  "year": 2025
+ },
+ {
+  "iso3": "NOR",
+  "indicator": "area",
+  "value": 624500,
+  "year": 2024
+ },
+ {
+  "iso3": "NOR",
+  "indicator": "population_density",
+  "value": 15.3,
+  "year": 2024
+ },
+ {
+  "iso3": "NPL",
+  "indicator": "population",
+  "value": 29618118,
+  "year": 2025
+ },
+ {
+  "iso3": "NPL",
+  "indicator": "gdp_per_capita",
+  "value": 1536,
+  "year": 2025
+ },
+ {
+  "iso3": "NPL",
+  "indicator": "area",
+  "value": 147181,
+  "year": 2024
+ },
+ {
+  "iso3": "NPL",
+  "indicator": "population_density",
+  "value": 206.8,
+  "year": 2024
+ },
+ {
+  "iso3": "NRU",
+  "indicator": "population",
+  "value": 12025,
+  "year": 2025
+ },
+ {
+  "iso3": "NRU",
+  "indicator": "gdp_per_capita",
+  "value": 14640,
+  "year": 2025
+ },
+ {
+  "iso3": "NRU",
+  "indicator": "area",
+  "value": 21,
+  "year": 2024
+ },
+ {
+  "iso3": "NRU",
+  "indicator": "population_density",
+  "value": 568.9,
+  "year": 2024
+ },
+ {
+  "iso3": "NZL",
+  "indicator": "population",
+  "value": 5324700,
+  "year": 2025
+ },
+ {
+  "iso3": "NZL",
+  "indicator": "gdp_per_capita",
+  "value": 49591,
+  "year": 2025
+ },
+ {
+  "iso3": "NZL",
+  "indicator": "area",
+  "value": 267710,
+  "year": 2024
+ },
+ {
+  "iso3": "NZL",
+  "indicator": "population_density",
+  "value": 20.1,
+  "year": 2024
+ },
+ {
+  "iso3": "OMN",
+  "indicator": "population",
+  "value": 5494691,
+  "year": 2025
+ },
+ {
+  "iso3": "OMN",
+  "indicator": "gdp_per_capita",
+  "value": 19947,
+  "year": 2025
+ },
+ {
+  "iso3": "OMN",
+  "indicator": "area",
+  "value": 309500,
+  "year": 2024
+ },
+ {
+  "iso3": "OMN",
+  "indicator": "population_density",
+  "value": 17.1,
+  "year": 2024
+ },
+ {
+  "iso3": "PAK",
+  "indicator": "population",
+  "value": 255219554,
+  "year": 2025
+ },
+ {
+  "iso3": "PAK",
+  "indicator": "gdp_per_capita",
+  "value": 1596,
+  "year": 2025
+ },
+ {
+  "iso3": "PAK",
+  "indicator": "area",
+  "value": 796100,
+  "year": 2024
+ },
+ {
+  "iso3": "PAK",
+  "indicator": "population_density",
+  "value": 326.0,
+  "year": 2024
+ },
+ {
+  "iso3": "PAN",
+  "indicator": "population",
+  "value": 4571189,
+  "year": 2025
+ },
+ {
+  "iso3": "PAN",
+  "indicator": "gdp_per_capita",
+  "value": 19790,
+  "year": 2025
+ },
+ {
+  "iso3": "PAN",
+  "indicator": "area",
+  "value": 75320,
+  "year": 2024
+ },
+ {
+  "iso3": "PAN",
+  "indicator": "population_density",
+  "value": 60.9,
+  "year": 2024
+ },
+ {
+  "iso3": "PER",
+  "indicator": "population",
+  "value": 34576665,
+  "year": 2025
+ },
+ {
+  "iso3": "PER",
+  "indicator": "gdp_per_capita",
+  "value": 9684,
+  "year": 2025
+ },
+ {
+  "iso3": "PER",
+  "indicator": "area",
+  "value": 1285215.6,
+  "year": 2024
+ },
+ {
+  "iso3": "PER",
+  "indicator": "population_density",
+  "value": 26.7,
+  "year": 2024
+ },
+ {
+  "iso3": "PHL",
+  "indicator": "population",
+  "value": 116786962,
+  "year": 2025
+ },
+ {
+  "iso3": "PHL",
+  "indicator": "gdp_per_capita",
+  "value": 4171,
+  "year": 2025
+ },
+ {
+  "iso3": "PHL",
+  "indicator": "area",
+  "value": 300000,
+  "year": 2024
+ },
+ {
+  "iso3": "PHL",
+  "indicator": "population_density",
+  "value": 388.5,
+  "year": 2024
+ },
+ {
+  "iso3": "PLW",
+  "indicator": "population",
+  "value": 17663,
+  "year": 2025
+ },
+ {
+  "iso3": "PLW",
+  "indicator": "gdp_per_capita",
+  "value": 19532,
+  "year": 2025
+ },
+ {
+  "iso3": "PLW",
+  "indicator": "area",
+  "value": 460,
+  "year": 2024
+ },
+ {
+  "iso3": "PLW",
+  "indicator": "population_density",
+  "value": 38.5,
+  "year": 2024
+ },
+ {
+  "iso3": "PNG",
+  "indicator": "population",
+  "value": 10762817,
+  "year": 2025
+ },
+ {
+  "iso3": "PNG",
+  "indicator": "gdp_per_capita",
+  "value": 3020,
+  "year": 2025
+ },
+ {
+  "iso3": "PNG",
+  "indicator": "area",
+  "value": 462840,
+  "year": 2024
+ },
+ {
+  "iso3": "PNG",
+  "indicator": "population_density",
+  "value": 23.4,
+  "year": 2024
+ },
+ {
+  "iso3": "POL",
+  "indicator": "population",
+  "value": 36435861,
+  "year": 2025
+ },
+ {
+  "iso3": "POL",
+  "indicator": "gdp_per_capita",
+  "value": 28420,
+  "year": 2025
+ },
+ {
+  "iso3": "POL",
+  "indicator": "area",
+  "value": 313940,
+  "year": 2024
+ },
+ {
+  "iso3": "POL",
+  "indicator": "population_density",
+  "value": 119.4,
+  "year": 2024
+ },
+ {
+  "iso3": "PRI",
+  "indicator": "population",
+  "value": 3184835,
+  "year": 2025
+ },
+ {
+  "iso3": "PRI",
+  "indicator": "gdp_per_capita",
+  "value": 40620,
+  "year": 2025
+ },
+ {
+  "iso3": "PRI",
+  "indicator": "area",
+  "value": 8870,
+  "year": 2024
+ },
+ {
+  "iso3": "PRI",
+  "indicator": "population_density",
+  "value": 361.1,
+  "year": 2024
+ },
+ {
+  "iso3": "PRK",
+  "indicator": "population",
+  "value": 26571036,
+  "year": 2025
+ },
+ {
+  "iso3": "PRK",
+  "indicator": "area",
+  "value": 120540,
+  "year": 2024
+ },
+ {
+  "iso3": "PRK",
+  "indicator": "population_density",
+  "value": 220.1,
+  "year": 2024
+ },
+ {
+  "iso3": "PRT",
+  "indicator": "population",
+  "value": 10804871,
+  "year": 2025
+ },
+ {
+  "iso3": "PRT",
+  "indicator": "gdp_per_capita",
+  "value": 32082,
+  "year": 2025
+ },
+ {
+  "iso3": "PRT",
+  "indicator": "area",
+  "value": 92230,
+  "year": 2024
+ },
+ {
+  "iso3": "PRT",
+  "indicator": "population_density",
+  "value": 116.7,
+  "year": 2024
+ },
+ {
+  "iso3": "PRY",
+  "indicator": "population",
+  "value": 7013078,
+  "year": 2025
+ },
+ {
+  "iso3": "PRY",
+  "indicator": "gdp_per_capita",
+  "value": 7027,
+  "year": 2025
+ },
+ {
+  "iso3": "PRY",
+  "indicator": "area",
+  "value": 406752,
+  "year": 2024
+ },
+ {
+  "iso3": "PRY",
+  "indicator": "population_density",
+  "value": 17.5,
+  "year": 2024
+ },
+ {
+  "iso3": "PSE",
+  "indicator": "population",
+  "value": 5413596,
+  "year": 2025
+ },
+ {
+  "iso3": "PSE",
+  "indicator": "gdp_per_capita",
+  "value": 3171,
+  "year": 2025
+ },
+ {
+  "iso3": "PSE",
+  "indicator": "area",
+  "value": 6025,
+  "year": 2024
+ },
+ {
+  "iso3": "PSE",
+  "indicator": "population_density",
+  "value": 877.9,
+  "year": 2024
+ },
+ {
+  "iso3": "PYF",
+  "indicator": "population",
+  "value": 282465,
+  "year": 2025
+ },
+ {
+  "iso3": "PYF",
+  "indicator": "gdp_per_capita",
+  "value": 22440,
+  "year": 2024
+ },
+ {
+  "iso3": "PYF",
+  "indicator": "area",
+  "value": 3521,
+  "year": 2024
+ },
+ {
+  "iso3": "PYF",
+  "indicator": "population_density",
+  "value": 80.0,
+  "year": 2024
+ },
+ {
+  "iso3": "QAT",
+  "indicator": "population",
+  "value": 2972215,
+  "year": 2025
+ },
+ {
+  "iso3": "QAT",
+  "indicator": "gdp_per_capita",
+  "value": 72525,
+  "year": 2025
+ },
+ {
+  "iso3": "QAT",
+  "indicator": "area",
+  "value": 11636.8,
+  "year": 2024
+ },
+ {
+  "iso3": "QAT",
+  "indicator": "population_density",
+  "value": 248.7,
+  "year": 2024
+ },
+ {
+  "iso3": "ROU",
+  "indicator": "population",
+  "value": 19020271,
+  "year": 2025
+ },
+ {
+  "iso3": "ROU",
+  "indicator": "gdp_per_capita",
+  "value": 22538,
+  "year": 2025
+ },
+ {
+  "iso3": "ROU",
+  "indicator": "area",
+  "value": 238397,
+  "year": 2024
+ },
+ {
+  "iso3": "ROU",
+  "indicator": "population_density",
+  "value": 82.8,
+  "year": 2024
+ },
+ {
+  "iso3": "RUS",
+  "indicator": "population",
+  "value": 143513328,
+  "year": 2025
+ },
+ {
+  "iso3": "RUS",
+  "indicator": "gdp_per_capita",
+  "value": 17547,
+  "year": 2025
+ },
+ {
+  "iso3": "RUS",
+  "indicator": "area",
+  "value": 17125190,
+  "year": 2024
+ },
+ {
+  "iso3": "RUS",
+  "indicator": "population_density",
+  "value": 8.8,
+  "year": 2024
+ },
+ {
+  "iso3": "RWA",
+  "indicator": "population",
+  "value": 14569341,
+  "year": 2025
+ },
+ {
+  "iso3": "RWA",
+  "indicator": "gdp_per_capita",
+  "value": 1124,
+  "year": 2025
+ },
+ {
+  "iso3": "RWA",
+  "indicator": "area",
+  "value": 26340,
+  "year": 2024
+ },
+ {
+  "iso3": "RWA",
+  "indicator": "population_density",
+  "value": 599.9,
+  "year": 2024
+ },
+ {
+  "iso3": "SAU",
+  "indicator": "population",
+  "value": 36973555,
+  "year": 2025
+ },
+ {
+  "iso3": "SAU",
+  "indicator": "gdp_per_capita",
+  "value": 34537,
+  "year": 2025
+ },
+ {
+  "iso3": "SAU",
+  "indicator": "area",
+  "value": 2149690,
+  "year": 2024
+ },
+ {
+  "iso3": "SAU",
+  "indicator": "population_density",
+  "value": 16.4,
+  "year": 2024
+ },
+ {
+  "iso3": "SDN",
+  "indicator": "population",
+  "value": 51662147,
+  "year": 2025
+ },
+ {
+  "iso3": "SDN",
+  "indicator": "gdp_per_capita",
+  "value": 1165,
+  "year": 2025
+ },
+ {
+  "iso3": "SDN",
+  "indicator": "area",
+  "value": 1878000,
+  "year": 2024
+ },
+ {
+  "iso3": "SDN",
+  "indicator": "population_density",
+  "value": 27.0,
+  "year": 2024
+ },
+ {
+  "iso3": "SEN",
+  "indicator": "population",
+  "value": 18931966,
+  "year": 2025
+ },
+ {
+  "iso3": "SEN",
+  "indicator": "gdp_per_capita",
+  "value": 1955,
+  "year": 2025
+ },
+ {
+  "iso3": "SEN",
+  "indicator": "area",
+  "value": 196710,
+  "year": 2024
+ },
+ {
+  "iso3": "SEN",
+  "indicator": "population_density",
+  "value": 96.1,
+  "year": 2024
+ },
+ {
+  "iso3": "SGP",
+  "indicator": "population",
+  "value": 6111175,
+  "year": 2025
+ },
+ {
+  "iso3": "SGP",
+  "indicator": "gdp_per_capita",
+  "value": 98814,
+  "year": 2025
+ },
+ {
+  "iso3": "SGP",
+  "indicator": "area",
+  "value": 735.6,
+  "year": 2024
+ },
+ {
+  "iso3": "SGP",
+  "indicator": "population_density",
+  "value": 8329.0,
+  "year": 2024
+ },
+ {
+  "iso3": "SLB",
+  "indicator": "population",
+  "value": 838645,
+  "year": 2025
+ },
+ {
+  "iso3": "SLB",
+  "indicator": "gdp_per_capita",
+  "value": 2086,
+  "year": 2025
+ },
+ {
+  "iso3": "SLB",
+  "indicator": "area",
+  "value": 28446,
+  "year": 2024
+ },
+ {
+  "iso3": "SLB",
+  "indicator": "population_density",
+  "value": 29.3,
+  "year": 2024
+ },
+ {
+  "iso3": "SLE",
+  "indicator": "population",
+  "value": 8819794,
+  "year": 2025
+ },
+ {
+  "iso3": "SLE",
+  "indicator": "gdp_per_capita",
+  "value": 846,
+  "year": 2025
+ },
+ {
+  "iso3": "SLE",
+  "indicator": "area",
+  "value": 72300,
+  "year": 2024
+ },
+ {
+  "iso3": "SLE",
+  "indicator": "population_density",
+  "value": 119.7,
+  "year": 2024
+ },
+ {
+  "iso3": "SLV",
+  "indicator": "population",
+  "value": 6365503,
+  "year": 2025
+ },
+ {
+  "iso3": "SLV",
+  "indicator": "gdp_per_capita",
+  "value": 5767,
+  "year": 2025
+ },
+ {
+  "iso3": "SLV",
+  "indicator": "area",
+  "value": 21040,
+  "year": 2024
+ },
+ {
+  "iso3": "SLV",
+  "indicator": "population_density",
+  "value": 305.9,
+  "year": 2024
+ },
+ {
+  "iso3": "SMR",
+  "indicator": "population",
+  "value": 34109,
+  "year": 2025
+ },
+ {
+  "iso3": "SMR",
+  "indicator": "gdp_per_capita",
+  "value": 59871,
+  "year": 2023
+ },
+ {
+  "iso3": "SMR",
+  "indicator": "area",
+  "value": 61.2,
+  "year": 2024
+ },
+ {
+  "iso3": "SMR",
+  "indicator": "population_density",
+  "value": 555.2,
+  "year": 2024
+ },
+ {
+  "iso3": "SOM",
+  "indicator": "population",
+  "value": 19654739,
+  "year": 2025
+ },
+ {
+  "iso3": "SOM",
+  "indicator": "gdp_per_capita",
+  "value": 661,
+  "year": 2025
+ },
+ {
+  "iso3": "SOM",
+  "indicator": "area",
+  "value": 637657,
+  "year": 2024
+ },
+ {
+  "iso3": "SOM",
+  "indicator": "population_density",
+  "value": 30.3,
+  "year": 2024
+ },
+ {
+  "iso3": "SRB",
+  "indicator": "population",
+  "value": 6549143,
+  "year": 2025
+ },
+ {
+  "iso3": "SRB",
+  "indicator": "gdp_per_capita",
+  "value": 15262,
+  "year": 2025
+ },
+ {
+  "iso3": "SRB",
+  "indicator": "area",
+  "value": 88490,
+  "year": 2024
+ },
+ {
+  "iso3": "SRB",
+  "indicator": "population_density",
+  "value": 75.2,
+  "year": 2024
+ },
+ {
+  "iso3": "SSD",
+  "indicator": "population",
+  "value": 12188788,
+  "year": 2025
+ },
+ {
+  "iso3": "SSD",
+  "indicator": "gdp_per_capita",
+  "value": 1080,
+  "year": 2015
+ },
+ {
+  "iso3": "SSD",
+  "indicator": "area",
+  "value": 646883,
+  "year": 2024
+ },
+ {
+  "iso3": "SSD",
+  "indicator": "population_density",
+  "value": 18.9,
+  "year": 2024
+ },
+ {
+  "iso3": "STP",
+  "indicator": "population",
+  "value": 240254,
+  "year": 2025
+ },
+ {
+  "iso3": "STP",
+  "indicator": "gdp_per_capita",
+  "value": 4084,
+  "year": 2025
+ },
+ {
+  "iso3": "STP",
+  "indicator": "area",
+  "value": 960,
+  "year": 2024
+ },
+ {
+  "iso3": "STP",
+  "indicator": "population_density",
+  "value": 245.3,
+  "year": 2024
+ },
+ {
+  "iso3": "SUR",
+  "indicator": "population",
+  "value": 639850,
+  "year": 2025
+ },
+ {
+  "iso3": "SUR",
+  "indicator": "gdp_per_capita",
+  "value": 7070,
+  "year": 2025
+ },
+ {
+  "iso3": "SUR",
+  "indicator": "area",
+  "value": 163820,
+  "year": 2024
+ },
+ {
+  "iso3": "SUR",
+  "indicator": "population_density",
+  "value": 4.0,
+  "year": 2024
+ },
+ {
+  "iso3": "SVK",
+  "indicator": "population",
+  "value": 5413813,
+  "year": 2025
+ },
+ {
+  "iso3": "SVK",
+  "indicator": "gdp_per_capita",
+  "value": 28544,
+  "year": 2025
+ },
+ {
+  "iso3": "SVK",
+  "indicator": "area",
+  "value": 49030,
+  "year": 2024
+ },
+ {
+  "iso3": "SVK",
+  "indicator": "population_density",
+  "value": 112.8,
+  "year": 2024
+ },
+ {
+  "iso3": "SVN",
+  "indicator": "population",
+  "value": 2130986,
+  "year": 2025
+ },
+ {
+  "iso3": "SVN",
+  "indicator": "gdp_per_capita",
+  "value": 37376,
+  "year": 2025
+ },
+ {
+  "iso3": "SVN",
+  "indicator": "area",
+  "value": 20480,
+  "year": 2024
+ },
+ {
+  "iso3": "SVN",
+  "indicator": "population_density",
+  "value": 105.7,
+  "year": 2024
+ },
+ {
+  "iso3": "SWE",
+  "indicator": "population",
+  "value": 10596620,
+  "year": 2025
+ },
+ {
+  "iso3": "SWE",
+  "indicator": "gdp_per_capita",
+  "value": 63133,
+  "year": 2025
+ },
+ {
+  "iso3": "SWE",
+  "indicator": "area",
+  "value": 528860,
+  "year": 2024
+ },
+ {
+  "iso3": "SWE",
+  "indicator": "population_density",
+  "value": 26.0,
+  "year": 2024
+ },
+ {
+  "iso3": "SWZ",
+  "indicator": "population",
+  "value": 1256174,
+  "year": 2025
+ },
+ {
+  "iso3": "SWZ",
+  "indicator": "gdp_per_capita",
+  "value": 4108,
+  "year": 2025
+ },
+ {
+  "iso3": "SWZ",
+  "indicator": "area",
+  "value": 17364,
+  "year": 2024
+ },
+ {
+  "iso3": "SWZ",
+  "indicator": "population_density",
+  "value": 72.3,
+  "year": 2024
+ },
+ {
+  "iso3": "SXM",
+  "indicator": "population",
+  "value": 43923,
+  "year": 2025
+ },
+ {
+  "iso3": "SXM",
+  "indicator": "gdp_per_capita",
+  "value": 42978,
+  "year": 2025
+ },
+ {
+  "iso3": "SXM",
+  "indicator": "area",
+  "value": 34,
+  "year": 2024
+ },
+ {
+  "iso3": "SXM",
+  "indicator": "population_density",
+  "value": 1275,
+  "year": 2024
+ },
+ {
+  "iso3": "SYC",
+  "indicator": "population",
+  "value": 122730,
+  "year": 2025
+ },
+ {
+  "iso3": "SYC",
+  "indicator": "gdp_per_capita",
+  "value": 19449,
+  "year": 2025
+ },
+ {
+  "iso3": "SYC",
+  "indicator": "area",
+  "value": 457,
+  "year": 2024
+ },
+ {
+  "iso3": "SYC",
+  "indicator": "population_density",
+  "value": 265.5,
+  "year": 2024
+ },
+ {
+  "iso3": "SYR",
+  "indicator": "population",
+  "value": 25620427,
+  "year": 2025
+ },
+ {
+  "iso3": "SYR",
+  "indicator": "gdp_per_capita",
+  "value": 1057,
+  "year": 2022
+ },
+ {
+  "iso3": "SYR",
+  "indicator": "area",
+  "value": 185180,
+  "year": 2024
+ },
+ {
+  "iso3": "SYR",
+  "indicator": "population_density",
+  "value": 134.4,
+  "year": 2024
+ },
+ {
+  "iso3": "TCA",
+  "indicator": "population",
+  "value": 46855,
+  "year": 2025
+ },
+ {
+  "iso3": "TCA",
+  "indicator": "gdp_per_capita",
+  "value": 37507,
+  "year": 2024
+ },
+ {
+  "iso3": "TCA",
+  "indicator": "area",
+  "value": 948.2,
+  "year": 2024
+ },
+ {
+  "iso3": "TCA",
+  "indicator": "population_density",
+  "value": 49.1,
+  "year": 2024
+ },
+ {
+  "iso3": "TCD",
+  "indicator": "population",
+  "value": 21003705,
+  "year": 2025
+ },
+ {
+  "iso3": "TCD",
+  "indicator": "gdp_per_capita",
+  "value": 1022,
+  "year": 2025
+ },
+ {
+  "iso3": "TCD",
+  "indicator": "area",
+  "value": 1284000,
+  "year": 2024
+ },
+ {
+  "iso3": "TCD",
+  "indicator": "population_density",
+  "value": 16.1,
+  "year": 2024
+ },
+ {
+  "iso3": "TGO",
+  "indicator": "population",
+  "value": 8591626,
+  "year": 2025
+ },
+ {
+  "iso3": "TGO",
+  "indicator": "gdp_per_capita",
+  "value": 1384,
+  "year": 2025
+ },
+ {
+  "iso3": "TGO",
+  "indicator": "area",
+  "value": 56785,
+  "year": 2024
+ },
+ {
+  "iso3": "TGO",
+  "indicator": "population_density",
+  "value": 154.6,
+  "year": 2024
+ },
+ {
+  "iso3": "THA",
+  "indicator": "population",
+  "value": 71619863,
+  "year": 2025
+ },
+ {
+  "iso3": "THA",
+  "indicator": "gdp_per_capita",
+  "value": 8057,
+  "year": 2025
+ },
+ {
+  "iso3": "THA",
+  "indicator": "area",
+  "value": 513115,
+  "year": 2024
+ },
+ {
+  "iso3": "THA",
+  "indicator": "population_density",
+  "value": 140.3,
+  "year": 2024
+ },
+ {
+  "iso3": "TJK",
+  "indicator": "population",
+  "value": 10786734,
+  "year": 2025
+ },
+ {
+  "iso3": "TJK",
+  "indicator": "gdp_per_capita",
+  "value": 1637,
+  "year": 2025
+ },
+ {
+  "iso3": "TJK",
+  "indicator": "area",
+  "value": 141379,
+  "year": 2024
+ },
+ {
+  "iso3": "TJK",
+  "indicator": "population_density",
+  "value": 76.3,
+  "year": 2024
+ },
+ {
+  "iso3": "TKM",
+  "indicator": "population",
+  "value": 7618847,
+  "year": 2025
+ },
+ {
+  "iso3": "TKM",
+  "indicator": "gdp_per_capita",
+  "value": 6540,
+  "year": 2025
+ },
+ {
+  "iso3": "TKM",
+  "indicator": "area",
+  "value": 491209,
+  "year": 2024
+ },
+ {
+  "iso3": "TKM",
+  "indicator": "population_density",
+  "value": 15.9,
+  "year": 2024
+ },
+ {
+  "iso3": "TLS",
+  "indicator": "population",
+  "value": 1418517,
+  "year": 2025
+ },
+ {
+  "iso3": "TLS",
+  "indicator": "gdp_per_capita",
+  "value": 1341,
+  "year": 2025
+ },
+ {
+  "iso3": "TLS",
+  "indicator": "area",
+  "value": 14870,
+  "year": 2024
+ },
+ {
+  "iso3": "TLS",
+  "indicator": "population_density",
+  "value": 94.2,
+  "year": 2024
+ },
+ {
+  "iso3": "TON",
+  "indicator": "population",
+  "value": 103742,
+  "year": 2025
+ },
+ {
+  "iso3": "TON",
+  "indicator": "gdp_per_capita",
+  "value": 6547,
+  "year": 2025
+ },
+ {
+  "iso3": "TON",
+  "indicator": "area",
+  "value": 749,
+  "year": 2024
+ },
+ {
+  "iso3": "TON",
+  "indicator": "population_density",
+  "value": 144.7,
+  "year": 2024
+ },
+ {
+  "iso3": "TTO",
+  "indicator": "population",
+  "value": 1367764,
+  "year": 2025
+ },
+ {
+  "iso3": "TTO",
+  "indicator": "gdp_per_capita",
+  "value": 18967,
+  "year": 2025
+ },
+ {
+  "iso3": "TTO",
+  "indicator": "area",
+  "value": 5128,
+  "year": 2024
+ },
+ {
+  "iso3": "TTO",
+  "indicator": "population_density",
+  "value": 266.8,
+  "year": 2024
+ },
+ {
+  "iso3": "TUN",
+  "indicator": "population",
+  "value": 12348573,
+  "year": 2025
+ },
+ {
+  "iso3": "TUN",
+  "indicator": "gdp_per_capita",
+  "value": 4657,
+  "year": 2025
+ },
+ {
+  "iso3": "TUN",
+  "indicator": "area",
+  "value": 163610,
+  "year": 2024
+ },
+ {
+  "iso3": "TUN",
+  "indicator": "population_density",
+  "value": 79.0,
+  "year": 2024
+ },
+ {
+  "iso3": "TUR",
+  "indicator": "population",
+  "value": 85878556,
+  "year": 2025
+ },
+ {
+  "iso3": "TUR",
+  "indicator": "gdp_per_capita",
+  "value": 18599,
+  "year": 2025
+ },
+ {
+  "iso3": "TUR",
+  "indicator": "area",
+  "value": 785350,
+  "year": 2024
+ },
+ {
+  "iso3": "TUR",
+  "indicator": "population_density",
+  "value": 111.1,
+  "year": 2024
+ },
+ {
+  "iso3": "TUV",
+  "indicator": "population",
+  "value": 9492,
+  "year": 2025
+ },
+ {
+  "iso3": "TUV",
+  "indicator": "gdp_per_capita",
+  "value": 6041,
+  "year": 2025
+ },
+ {
+  "iso3": "TUV",
+  "indicator": "area",
+  "value": 26,
+  "year": 2024
+ },
+ {
+  "iso3": "TUV",
+  "indicator": "population_density",
+  "value": 371,
+  "year": 2024
+ },
+ {
+  "iso3": "TZA",
+  "indicator": "population",
+  "value": 70545865,
+  "year": 2025
+ },
+ {
+  "iso3": "TZA",
+  "indicator": "gdp_per_capita",
+  "value": 1319,
+  "year": 2025
+ },
+ {
+  "iso3": "TZA",
+  "indicator": "area",
+  "value": 945500,
+  "year": 2024
+ },
+ {
+  "iso3": "TZA",
+  "indicator": "population_density",
+  "value": 77.6,
+  "year": 2024
+ },
+ {
+  "iso3": "UGA",
+  "indicator": "population",
+  "value": 51384894,
+  "year": 2025
+ },
+ {
+  "iso3": "UGA",
+  "indicator": "gdp_per_capita",
+  "value": 1206,
+  "year": 2025
+ },
+ {
+  "iso3": "UGA",
+  "indicator": "area",
+  "value": 241551,
+  "year": 2024
+ },
+ {
+  "iso3": "UGA",
+  "indicator": "population_density",
+  "value": 249.4,
+  "year": 2024
+ },
+ {
+  "iso3": "UKR",
+  "indicator": "population",
+  "value": 38980376,
+  "year": 2025
+ },
+ {
+  "iso3": "UKR",
+  "indicator": "gdp_per_capita",
+  "value": 5866,
+  "year": 2025
+ },
+ {
+  "iso3": "UKR",
+  "indicator": "area",
+  "value": 603550,
+  "year": 2024
+ },
+ {
+  "iso3": "UKR",
+  "indicator": "population_density",
+  "value": 65.3,
+  "year": 2024
+ },
+ {
+  "iso3": "URY",
+  "indicator": "population",
+  "value": 3384688,
+  "year": 2025
+ },
+ {
+  "iso3": "URY",
+  "indicator": "gdp_per_capita",
+  "value": 25216,
+  "year": 2025
+ },
+ {
+  "iso3": "URY",
+  "indicator": "area",
+  "value": 176215,
+  "year": 2024
+ },
+ {
+  "iso3": "URY",
+  "indicator": "population_density",
+  "value": 19.4,
+  "year": 2024
+ },
+ {
+  "iso3": "USA",
+  "indicator": "population",
+  "value": 341784857,
+  "year": 2025
+ },
+ {
+  "iso3": "USA",
+  "indicator": "gdp_per_capita",
+  "value": 90027,
+  "year": 2025
+ },
+ {
+  "iso3": "USA",
+  "indicator": "area",
+  "value": 9831510,
+  "year": 2024
+ },
+ {
+  "iso3": "USA",
+  "indicator": "population_density",
+  "value": 37.2,
+  "year": 2024
+ },
+ {
+  "iso3": "UZB",
+  "indicator": "population",
+  "value": 37053428,
+  "year": 2025
+ },
+ {
+  "iso3": "UZB",
+  "indicator": "gdp_per_capita",
+  "value": 3968,
+  "year": 2025
+ },
+ {
+  "iso3": "UZB",
+  "indicator": "area",
+  "value": 448923,
+  "year": 2024
+ },
+ {
+  "iso3": "UZB",
+  "indicator": "population_density",
+  "value": 82.9,
+  "year": 2024
+ },
+ {
+  "iso3": "VCT",
+  "indicator": "population",
+  "value": 99924,
+  "year": 2025
+ },
+ {
+  "iso3": "VCT",
+  "indicator": "gdp_per_capita",
+  "value": 12562,
+  "year": 2025
+ },
+ {
+  "iso3": "VCT",
+  "indicator": "area",
+  "value": 389,
+  "year": 2024
+ },
+ {
+  "iso3": "VCT",
+  "indicator": "population_density",
+  "value": 258.7,
+  "year": 2024
+ },
+ {
+  "iso3": "VEN",
+  "indicator": "population",
+  "value": 28516896,
+  "year": 2025
+ },
+ {
+  "iso3": "VEN",
+  "indicator": "gdp_per_capita",
+  "value": 3495,
+  "year": 2025
+ },
+ {
+  "iso3": "VEN",
+  "indicator": "area",
+  "value": 912050,
+  "year": 2024
+ },
+ {
+  "iso3": "VEN",
+  "indicator": "population_density",
+  "value": 32.2,
+  "year": 2024
+ },
+ {
+  "iso3": "VGB",
+  "indicator": "population",
+  "value": 39732,
+  "year": 2025
+ },
+ {
+  "iso3": "VGB",
+  "indicator": "area",
+  "value": 151,
+  "year": 2024
+ },
+ {
+  "iso3": "VGB",
+  "indicator": "population_density",
+  "value": 261.4,
+  "year": 2024
+ },
+ {
+  "iso3": "VIR",
+  "indicator": "population",
+  "value": 103792,
+  "year": 2025
+ },
+ {
+  "iso3": "VIR",
+  "indicator": "gdp_per_capita",
+  "value": 44321,
+  "year": 2022
+ },
+ {
+  "iso3": "VIR",
+  "indicator": "area",
+  "value": 348,
+  "year": 2024
+ },
+ {
+  "iso3": "VIR",
+  "indicator": "population_density",
+  "value": 299.9,
+  "year": 2024
+ },
+ {
+  "iso3": "VNM",
+  "indicator": "population",
+  "value": 101598527,
+  "year": 2025
+ },
+ {
+  "iso3": "VNM",
+  "indicator": "gdp_per_capita",
+  "value": 5066,
+  "year": 2025
+ },
+ {
+  "iso3": "VNM",
+  "indicator": "area",
+  "value": 331338.3,
+  "year": 2024
+ },
+ {
+  "iso3": "VNM",
+  "indicator": "population_density",
+  "value": 322.2,
+  "year": 2024
+ },
+ {
+  "iso3": "VUT",
+  "indicator": "population",
+  "value": 335169,
+  "year": 2025
+ },
+ {
+  "iso3": "VUT",
+  "indicator": "gdp_per_capita",
+  "value": 4039,
+  "year": 2025
+ },
+ {
+  "iso3": "VUT",
+  "indicator": "area",
+  "value": 12189,
+  "year": 2024
+ },
+ {
+  "iso3": "VUT",
+  "indicator": "population_density",
+  "value": 26.9,
+  "year": 2024
+ },
+ {
+  "iso3": "WSM",
+  "indicator": "population",
+  "value": 219306,
+  "year": 2025
+ },
+ {
+  "iso3": "WSM",
+  "indicator": "gdp_per_capita",
+  "value": 5873,
+  "year": 2025
+ },
+ {
+  "iso3": "WSM",
+  "indicator": "area",
+  "value": 2840,
+  "year": 2024
+ },
+ {
+  "iso3": "WSM",
+  "indicator": "population_density",
+  "value": 78.4,
+  "year": 2024
+ },
+ {
+  "iso3": "XKX",
+  "indicator": "population",
+  "value": 1576876,
+  "year": 2025
+ },
+ {
+  "iso3": "XKX",
+  "indicator": "gdp_per_capita",
+  "value": 7899,
+  "year": 2025
+ },
+ {
+  "iso3": "YEM",
+  "indicator": "population",
+  "value": 41773878,
+  "year": 2025
+ },
+ {
+  "iso3": "YEM",
+  "indicator": "gdp_per_capita",
+  "value": 634,
+  "year": 2018
+ },
+ {
+  "iso3": "YEM",
+  "indicator": "area",
+  "value": 527968,
+  "year": 2024
+ },
+ {
+  "iso3": "YEM",
+  "indicator": "population_density",
+  "value": 76.9,
+  "year": 2024
+ },
+ {
+  "iso3": "ZAF",
+  "indicator": "population",
+  "value": 64747319,
+  "year": 2025
+ },
+ {
+  "iso3": "ZAF",
+  "indicator": "gdp_per_capita",
+  "value": 6598,
+  "year": 2025
+ },
+ {
+  "iso3": "ZAF",
+  "indicator": "area",
+  "value": 1219602,
+  "year": 2024
+ },
+ {
+  "iso3": "ZAF",
+  "indicator": "population_density",
+  "value": 52.8,
+  "year": 2024
+ },
+ {
+  "iso3": "ZMB",
+  "indicator": "population",
+  "value": 21913874,
+  "year": 2025
+ },
+ {
+  "iso3": "ZMB",
+  "indicator": "gdp_per_capita",
+  "value": 1318,
+  "year": 2025
+ },
+ {
+  "iso3": "ZMB",
+  "indicator": "area",
+  "value": 752612,
+  "year": 2024
+ },
+ {
+  "iso3": "ZMB",
+  "indicator": "population_density",
+  "value": 28.7,
+  "year": 2024
+ },
+ {
+  "iso3": "ZWE",
+  "indicator": "population",
+  "value": 16950795,
+  "year": 2025
+ },
+ {
+  "iso3": "ZWE",
+  "indicator": "gdp_per_capita",
+  "value": 3021,
+  "year": 2025
+ },
+ {
+  "iso3": "ZWE",
+  "indicator": "area",
+  "value": 390760,
+  "year": 2024
+ },
+ {
+  "iso3": "ZWE",
+  "indicator": "population_density",
+  "value": 43.0,
+  "year": 2024
+ }
+]
