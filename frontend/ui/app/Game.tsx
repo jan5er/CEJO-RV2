@@ -44,6 +44,7 @@ import { useAuth } from './useAuth';
 import AccountControls from './AccountControls';
 import AppLoadingSpinner from './AppLoadingSpinner';
 import AuthDialog from './AuthDialog';
+import MaturaMode from './MaturaMode';
 import PointsAward from './PointsAward';
 import styles from './page.module.css';
 
@@ -118,7 +119,9 @@ function Game() {
   const isPaused = game.phase === 'paused';
   const isModalOpen = game.phase === 'selecting' || isPaused;
   const isCountryGuess = game.activeMode?.kind === 'countryGuess';
-  const isSandbox = game.activeMode?.kind === 'sandbox';
+  const isMatura = game.activeMode?.kind === 'matura';
+  // Prosti način in matura nimata vprašanj na zemljevidu, točk ali premora
+  const isSandbox = game.activeMode?.kind === 'sandbox' || isMatura;
   const isCountryGuessRunning = isCountryGuess && game.phase === 'started';
   const highlightedCountries =
     (isCountryGuessRunning || (isCountryGuess && isPaused)) && currentQuestion && 'mapCountries' in currentQuestion
@@ -183,8 +186,8 @@ function Game() {
 
   const selectMode = async (mode: GameMode) => {
     resetGame('selecting');
-    if (mode.kind === 'sandbox') {
-      // Prosti način nima vprašanj, zato API ni potreben
+    if (mode.kind === 'sandbox' || mode.kind === 'matura') {
+      // Ta načina vprašanj ne nalagata skupaj z igro (matura jih naloži sama)
       dispatch({ type: 'modeLoaded', mode, questions: [] });
       return;
     }
@@ -581,7 +584,8 @@ function Game() {
           <AccountControls user={auth.user} onLogin={() => setIsAuthOpen(true)} onLogout={auth.logout} />
         </FloatingPanel>
       )}
-      {gameState === 'started' && (
+      {gameState === 'started' && isMatura && <MaturaMode onExit={back} />}
+      {gameState === 'started' && !isMatura && (
         <FloatingPanel position="top-left" priority="high" className={styles.gameControls}>
           <span className={styles.activeMode}>{game.activeMode?.name}</span>
           {isCountryGuess && (

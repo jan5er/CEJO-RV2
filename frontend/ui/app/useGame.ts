@@ -27,6 +27,12 @@ export const GAME_MODES = [
     display: {},
   },
   {
+    id: 5,
+    kind: "matura",
+    ...gameText.modes.matura,
+    display: {},
+  },
+  {
     id: 4,
     kind: "sandbox",
     ...gameText.modes.sandbox,
@@ -38,7 +44,7 @@ export const GAME_MODES = [
   description: string;
   icon: string;
   display: EuropeMapDisplay;
-} & ({ kind: "map"; type: QuestionType } | { kind: "countryGuess" } | { kind: "sandbox" }))[];
+} & ({ kind: "map"; type: QuestionType } | { kind: "countryGuess" } | { kind: "sandbox" } | { kind: "matura" }))[];
 
 export type GameMode = (typeof GAME_MODES)[number];
 export type GamePhase = "ready" | "selecting" | "started" | "paused" | "completed";

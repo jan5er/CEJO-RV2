@@ -7,3 +7,6 @@ CLAUDE*.md
 AGENTS.md
 
 node_modules/
+
+# Prenesene izpitne pole za tools/matura
+.matura-pdf/

@@ -104,3 +104,50 @@ export type GeoJsonPosition = Position;
 export type GeoJsonGeometry = Geometry;
 export type GeoJsonFeature = Feature<Geometry, GeoJsonProperties>;
 export type MapGeoData = FeatureCollection<Geometry, GeoJsonProperties>;
+
+export interface MaturaAnswerItem {
+  points: number;
+  text: string;
+}
+
+export interface MaturaQuestion {
+  id: string;
+  year: number;
+  season: 'spomladanski' | 'jesenski';
+  term: number;
+  date: string | null;
+  pola: number;
+  number: number;
+  section: string;
+  points: number;
+  prompt: string;
+  images: string[];
+  sources: string[];
+  answer: MaturaAnswerItem[];
+  notes: string;
+  categories: { topics: string[]; regions: string[] };
+}
+
+export interface MaturaCategory {
+  id: string;
+  name: string;
+  count: number;
+}
+
+export interface MaturaCategories {
+  total: number;
+  sessions: number;
+  topics: MaturaCategory[];
+  regions: MaturaCategory[];
+}
+
+export interface MaturaQuestionsRequest {
+  count: number;
+  topics: string[];
+  regions: string[];
+}
+
+export interface MaturaQuestionsResponse {
+  available: number;
+  questions: MaturaQuestion[];
+}
