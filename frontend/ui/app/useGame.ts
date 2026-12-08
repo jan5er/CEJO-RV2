@@ -30,13 +30,14 @@ export const GAME_MODES = [
     id: 5,
     kind: "matura",
     ...gameText.modes.matura,
-    display: {},
+    // Zemljevid z imeni, da ga lahko uporabnik prosto raziskuje med nalogami
+    display: { labels: true, navigation: true },
   },
   {
     id: 4,
     kind: "sandbox",
     ...gameText.modes.sandbox,
-    display: { country: true, city: true, navigation: true },
+    display: { labels: true, navigation: true },
   },
 ] satisfies ({
   id: number;

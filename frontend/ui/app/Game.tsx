@@ -45,6 +45,7 @@ import AccountControls from './AccountControls';
 import AppLoadingSpinner from './AppLoadingSpinner';
 import AuthDialog from './AuthDialog';
 import MaturaMode from './MaturaMode';
+import ProfileDialog from './ProfileDialog';
 import PointsAward from './PointsAward';
 import styles from './page.module.css';
 
@@ -91,6 +92,7 @@ function Game() {
   const [isMapLoaded, setIsMapLoaded] = useState(false);
   const [isHelpOpen, setIsHelpOpen] = useState(false);
   const [isAuthOpen, setIsAuthOpen] = useState(false);
+  const [isProfileOpen, setIsProfileOpen] = useState(false);
   const [leaderboardData, setLeaderboardData] = useState<{
     modeId: number;
     entries: ComponentLeaderboardEntry[];
@@ -581,10 +583,20 @@ function Game() {
             hover
             onClick={() => setIsHelpOpen(true)}
           />
-          <AccountControls user={auth.user} onLogin={() => setIsAuthOpen(true)} onLogout={auth.logout} />
+          <AccountControls
+            user={auth.user}
+            onLogin={() => setIsAuthOpen(true)}
+            onLogout={() => {
+              setIsProfileOpen(false);
+              auth.logout();
+            }}
+            onProfile={() => setIsProfileOpen(true)}
+          />
         </FloatingPanel>
       )}
-      {gameState === 'started' && isMatura && <MaturaMode onExit={back} />}
+      {gameState === 'started' && isMatura && (
+        <MaturaMode onExit={back} user={auth.user} onLoginRequest={() => setIsAuthOpen(true)} />
+      )}
       {gameState === 'started' && !isMatura && (
         <FloatingPanel position="top-left" priority="high" className={styles.gameControls}>
           <span className={styles.activeMode}>{game.activeMode?.name}</span>
@@ -701,6 +713,7 @@ function Game() {
             </Card>
           ))}
       </CardsModal>
+      {isProfileOpen && auth.user && <ProfileDialog user={auth.user} onClose={() => setIsProfileOpen(false)} />}
       {isAuthOpen && (
         <AuthDialog onClose={() => setIsAuthOpen(false)} onLogin={auth.login} onRegister={auth.register} />
       )}

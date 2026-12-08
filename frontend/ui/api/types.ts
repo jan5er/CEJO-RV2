@@ -151,3 +151,38 @@ export interface MaturaQuestionsResponse {
   available: number;
   questions: MaturaQuestion[];
 }
+
+export interface MaturaResultInput {
+  questionId: string;
+  points: number;
+  // Sekunde od prikaza naloge do razkritja rešitve
+  seconds: number;
+}
+
+export interface MaturaSaveRequest {
+  topics: string[];
+  regions: string[];
+  results: MaturaResultInput[];
+}
+
+export interface MaturaBreakdownRow {
+  id: string;
+  name: string;
+  earned: number;
+  possible: number;
+  tasks: number;
+  seconds: number;
+}
+
+export interface MaturaStats {
+  totals: { sessions: number; earned: number; possible: number; seconds: number; tasks: number };
+  recent: {
+    id: string;
+    finishedAt: string;
+    pointsEarned: number;
+    pointsPossible: number;
+    durationSeconds: number;
+  }[];
+  topics: MaturaBreakdownRow[];
+  regions: MaturaBreakdownRow[];
+}

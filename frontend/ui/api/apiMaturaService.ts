@@ -5,6 +5,8 @@ import type {
   MaturaQuestion,
   MaturaQuestionsRequest,
   MaturaQuestionsResponse,
+  MaturaSaveRequest,
+  MaturaStats,
 } from './types';
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
@@ -62,4 +64,51 @@ export const getMaturaQuestions = async (
     throw new TypeError('API returned invalid matura questions');
   }
   return data as unknown as MaturaQuestionsResponse;
+};
+
+const isBreakdownRow = (value: unknown): boolean =>
+  isRecord(value) &&
+  typeof value.id === 'string' &&
+  typeof value.name === 'string' &&
+  typeof value.earned === 'number' &&
+  typeof value.possible === 'number' &&
+  typeof value.tasks === 'number' &&
+  typeof value.seconds === 'number';
+
+export const saveMaturaResult = async (request: MaturaSaveRequest): Promise<void> => {
+  await requestJson('/matura/results', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(request),
+  });
+};
+
+export const getMaturaStats = async (signal?: AbortSignal): Promise<MaturaStats> => {
+  const data = await requestJson('/matura/stats', { signal });
+  if (
+    !isRecord(data) ||
+    !isRecord(data.totals) ||
+    typeof data.totals.sessions !== 'number' ||
+    typeof data.totals.earned !== 'number' ||
+    typeof data.totals.possible !== 'number' ||
+    typeof data.totals.seconds !== 'number' ||
+    typeof data.totals.tasks !== 'number' ||
+    !Array.isArray(data.recent) ||
+    !data.recent.every(
+      (r) =>
+        isRecord(r) &&
+        typeof r.id === 'string' &&
+        typeof r.finishedAt === 'string' &&
+        typeof r.pointsEarned === 'number' &&
+        typeof r.pointsPossible === 'number' &&
+        typeof r.durationSeconds === 'number',
+    ) ||
+    !Array.isArray(data.topics) ||
+    !data.topics.every(isBreakdownRow) ||
+    !Array.isArray(data.regions) ||
+    !data.regions.every(isBreakdownRow)
+  ) {
+    throw new TypeError('API returned invalid matura stats');
+  }
+  return data as unknown as MaturaStats;
 };

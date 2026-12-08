@@ -1,5 +1,9 @@
 import { readFileSync } from "node:fs";
+import { desc, eq, sql } from "drizzle-orm";
 import { Router } from "express";
+import { requireAuth } from "../auth.js";
+import { db } from "../db/index.js";
+import { maturaResults, maturaSessions } from "../db/schema.js";
 
 // Uradne naloge splošne mature iz geografije (RIC), sestavi jih tools/matura/build.py
 type MaturaQuestion = {
@@ -105,4 +109,170 @@ maturaRouter.get("/questions", (req, res) => {
       (pola === null || q.pola === pola),
   );
   res.json({ available: pool.length, questions: sampleAcrossSessions(pool, countParam) });
+});
+
+const byId = new Map(allQuestions.map((q) => [q.id, q]));
+const RECENT_SESSIONS = 20;
+// Zgornja meja časa na nalogi (4 ure), da napačen odjemalec ne pokvari statistike
+const MAX_SECONDS_PER_TASK = 4 * 60 * 60;
+
+// POST /api/matura/results: shrani končano vadbo prijavljenega uporabnika
+// Telo: { topics: string[], regions: string[], results: [{ questionId, points, seconds }] }
+// Možne točke in kategorije vzamemo iz zbirke na strežniku, od odjemalca sprejmemo samo oceno in čas.
+maturaRouter.post("/results", requireAuth, async (req, res) => {
+  const body = (req.body ?? {}) as Record<string, unknown>;
+  const results = body.results;
+  if (!Array.isArray(results) || results.length < 1 || results.length > MAX_COUNT) {
+    res.status(400).json({ error: `Polje results mora vsebovati od 1 do ${MAX_COUNT} nalog` });
+    return;
+  }
+  const rows: {
+    questionId: string;
+    earned: number;
+    possible: number;
+    seconds: number;
+    topics: string[];
+    regions: string[];
+  }[] = [];
+  const seen = new Set<string>();
+  for (const item of results) {
+    const { questionId, points, seconds } = (item ?? {}) as Record<string, unknown>;
+    const question = typeof questionId === "string" ? byId.get(questionId) : undefined;
+    if (!question || seen.has(question.id)) {
+      res.status(400).json({ error: "Neznana ali podvojena naloga" });
+      return;
+    }
+    if (!Number.isInteger(points) || (points as number) < 0 || (points as number) > question.points) {
+      res.status(400).json({ error: `Točke za nalogo ${question.id} morajo biti celo število od 0 do ${question.points}` });
+      return;
+    }
+    // Čas ni obvezen (starejši odjemalci ga ne pošiljajo)
+    if (
+      seconds !== undefined &&
+      (!Number.isInteger(seconds) || (seconds as number) < 0 || (seconds as number) > MAX_SECONDS_PER_TASK)
+    ) {
+      res.status(400).json({ error: `Čas za nalogo ${question.id} mora biti celo število sekund od 0 do ${MAX_SECONDS_PER_TASK}` });
+      return;
+    }
+    seen.add(question.id);
+    rows.push({
+      questionId: question.id,
+      earned: points as number,
+      possible: question.points,
+      seconds: (seconds as number | undefined) ?? 0,
+      topics: question.categories.topics,
+      regions: question.categories.regions,
+    });
+  }
+  const topicFilter = parseFilter(body.topics, "topics");
+  const regionFilter = parseFilter(body.regions, "regions");
+  if (!topicFilter || !regionFilter) {
+    res.status(400).json({ error: "Neznana tema ali regija" });
+    return;
+  }
+
+  const earned = rows.reduce((sum, r) => sum + r.earned, 0);
+  const possible = rows.reduce((sum, r) => sum + r.possible, 0);
+  const duration = rows.reduce((sum, r) => sum + r.seconds, 0);
+  const session = await db.transaction(async (tx) => {
+    const [created] = await tx
+      .insert(maturaSessions)
+      .values({
+        userId: res.locals.userId,
+        pointsEarned: earned,
+        pointsPossible: possible,
+        durationSeconds: duration,
+        topicFilter,
+        regionFilter,
+      })
+      .returning({ id: maturaSessions.id, finishedAt: maturaSessions.finishedAt });
+    await tx.insert(maturaResults).values(
+      rows.map((r, position) => ({
+        sessionId: created.id,
+        position,
+        questionId: r.questionId,
+        pointsEarned: r.earned,
+        pointsPossible: r.possible,
+        seconds: r.seconds,
+        topics: r.topics,
+        regions: r.regions,
+      })),
+    );
+    return created;
+  });
+  res
+    .status(201)
+    .json({ id: session.id, finishedAt: session.finishedAt, pointsEarned: earned, pointsPossible: possible, durationSeconds: duration });
+});
+
+function parseFilter(value: unknown, kind: keyof Catalog): string[] | null {
+  if (value === undefined) return [];
+  if (!Array.isArray(value) || !value.every((v) => typeof v === "string")) return null;
+  return value.every((id) => catalog[kind].some((c) => c.id === id)) ? (value as string[]) : null;
+}
+
+// GET /api/matura/stats: zgodovina in uspešnost po temah ter regijah
+maturaRouter.get("/stats", requireAuth, async (_req, res) => {
+  const userId = res.locals.userId as string;
+  const recent = await db
+    .select({
+      id: maturaSessions.id,
+      finishedAt: maturaSessions.finishedAt,
+      pointsEarned: maturaSessions.pointsEarned,
+      pointsPossible: maturaSessions.pointsPossible,
+      durationSeconds: maturaSessions.durationSeconds,
+    })
+    .from(maturaSessions)
+    .where(eq(maturaSessions.userId, userId))
+    .orderBy(desc(maturaSessions.finishedAt))
+    .limit(RECENT_SESSIONS);
+
+  // Naloga z več temami se šteje pri vsaki od njih
+  const breakdown = async (column: "topics" | "regions") => {
+    const col = sql.raw(`r.${column}`);
+    const result = await db.execute<{ id: string; earned: string; possible: string; tasks: string; seconds: string }>(sql`
+      SELECT c AS id, SUM(r.points_earned) AS earned, SUM(r.points_possible) AS possible, COUNT(*) AS tasks,
+             SUM(r.seconds) AS seconds
+      FROM matura_results r
+      JOIN matura_sessions s ON s.id = r.session_id
+      CROSS JOIN LATERAL unnest(${col}) AS c
+      WHERE s.user_id = ${userId}
+      GROUP BY c
+    `);
+    return result.rows;
+  };
+  const named = async (kind: "topics" | "regions") =>
+    (await breakdown(kind))
+      .map((row) => ({
+        id: row.id,
+        name: catalog[kind].find((c) => c.id === row.id)?.name ?? row.id,
+        earned: Number(row.earned),
+        possible: Number(row.possible),
+        tasks: Number(row.tasks),
+        seconds: Number(row.seconds),
+      }))
+      .sort((a, b) => a.earned / a.possible - b.earned / b.possible);
+
+  const [totals] = await db
+    .select({
+      sessions: sql<number>`count(*)::int`,
+      earned: sql<number>`coalesce(sum(${maturaSessions.pointsEarned}), 0)::int`,
+      possible: sql<number>`coalesce(sum(${maturaSessions.pointsPossible}), 0)::int`,
+      seconds: sql<number>`coalesce(sum(${maturaSessions.durationSeconds}), 0)::int`,
+    })
+    .from(maturaSessions)
+    .where(eq(maturaSessions.userId, userId));
+
+  const [taskCount] = await db
+    .select({ tasks: sql<number>`count(*)::int` })
+    .from(maturaResults)
+    .innerJoin(maturaSessions, eq(maturaSessions.id, maturaResults.sessionId))
+    .where(eq(maturaSessions.userId, userId));
+
+  res.json({
+    totals: { ...totals, tasks: taskCount.tasks },
+    recent,
+    topics: await named("topics"),
+    regions: await named("regions"),
+  });
 });
