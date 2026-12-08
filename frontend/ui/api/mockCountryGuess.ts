@@ -1,3 +1,4 @@
+import { GameContinents } from "@/app/useGame";
 import type {
   CheckCountryGuess,
   CountryGuessFeedback,
@@ -17,7 +18,7 @@ type MockCountry = {
 };
 
 // Mikrodržave (Monako, Vatikan, San Marino, Lihtenštajn) so na zemljevidu premajhne za označevanje
-const MOCK_COUNTRIES: readonly MockCountry[] = [
+const MOCK_COUNTRIES_EUROPE: readonly MockCountry[] = [
   { id: 1, name: "Albanija", mapCountries: ["Albania"] },
   { id: 2, name: "Andora", mapCountries: ["Andorra"] },
   { id: 3, name: "Avstrija", mapCountries: ["Austria"] },
@@ -70,6 +71,24 @@ const MOCK_COUNTRIES: readonly MockCountry[] = [
     mapCountries: ["United Kingdom"],
     aliases: ["Velika Britanija", "VB"],
   },
+];
+
+// Mikrodržave (Monako, Vatikan, San Marino, Lihtenštajn) so na zemljevidu premajhne za označevanje
+const MOCK_COUNTRIES_OCEANIA: readonly MockCountry[] = [
+  { id: 1, name: "Avstralija", mapCountries: ["Australia"] },
+  { id: 2, name: "Fidži", mapCountries: ["Fiji"] },
+  { id: 3, name: "Kiribati", mapCountries: ["Kiribati"] },
+  { id: 4, name: "Marshallovi otoki", mapCountries: ["Marshall Islands"] },
+  { id: 5, name: "Mikronezija", mapCountries: ["Federated States of Micronesia"], aliases: ["FSM"] },
+  { id: 6, name: "Nauru", mapCountries: ["Nauru"] },
+  { id: 7, name: "Nova Zelandija", mapCountries: ["New Zealand"] },
+  { id: 8, name: "Palau", mapCountries: ["Palau"] },
+  { id: 9, name: "Papua Nova Gvineja", mapCountries: ["Papua New Guinea"], aliases: ["PNG"] },
+  { id: 10, name: "Samoa", mapCountries: ["Samoa"] },
+  { id: 11, name: "Salomonovi otoki", mapCountries: ["Solomon Islands"] },
+  { id: 12, name: "Tonga", mapCountries: ["Tonga"] },
+  { id: 13, name: "Tuvalu", mapCountries: ["Tuvalu"] },
+  { id: 14, name: "Vanuatu", mapCountries: ["Vanuatu"] }
 ];
 
 // Velike črke, strešice in odvečni presledki ne štejejo kot napaka
@@ -134,9 +153,34 @@ const currentCountry = (game: MockGame, questionId: number): MockCountry => {
   return country;
 };
 
-export const createMockCountryGuessGame = async (): Promise<CountryGuessGame> => {
+export const createMockCountryGuessGame = async (continent: GameContinents): Promise<CountryGuessGame> => {
   const id = String(++lastMockGameId);
-  const countries = shuffled(MOCK_COUNTRIES).slice(0, QUESTIONS_PER_GAME);
+
+  console.log('here');
+  console.log(continent);
+
+  //TODO: Tole mora iti še na backend zato da je lahka pol NEXT_PUBLIC_USE_MOCK_QUESTIONS=false
+  let mockCountries: readonly MockCountry[] = [];
+  switch (continent) {
+    case "Africa":
+      break;
+    case "Asia":
+      break;
+    case "Europe":
+      mockCountries = MOCK_COUNTRIES_EUROPE;
+      break;
+    case "North America":
+      break;
+    case "South America":
+      break;
+    case "Oceania":
+      mockCountries = MOCK_COUNTRIES_OCEANIA;
+      break;
+  }
+
+  console.log(mockCountries);
+
+  const countries = shuffled(mockCountries).slice(0, QUESTIONS_PER_GAME);
   mockGames.set(id, {
     countries,
     rounds: [],

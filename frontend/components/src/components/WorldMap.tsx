@@ -10,8 +10,9 @@ import {
   type LayerSpecification,
   type LngLat,
   type ExpressionSpecification,
+  GeoJSONSource,
 } from 'maplibre-gl';
-import styles from './EuropeMap.module.css';
+import styles from './WorldMap.module.css';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import type { Feature, FeatureCollection, GeoJsonProperties, Geometry, LineString, Position } from 'geojson';
 
@@ -39,12 +40,29 @@ const COUNTRY_FILL_COLOR: ExpressionSpecification = [
 
   ['Andorra', 'Belarus', 'Bosnia and Herzegovina', 'Bulgaria', 'Germany', 'Ireland', 'Liechtenstein', 'Slovakia', 'Slovenia'],
   '#d89206',
+  
+  ['Australia', 'Fiji', 'Kiribati', 'Marshall Islands', 'Micronesia'],
+  '#4bd472',
+
+  ['Nauru', 'New Zealand', 'Palau', 'Papua New Guinea', 'Samoa'],
+  '#da0468',
+
+  ['Solomon Islands', 'Tonga', 'Tuvalu', 'Vanuatu'],
+  '#d22a04',
+
+  ['American Samoa', 'Cook Islands', 'Guam'],
+  '#3807dc',
+
+  ['French Polynesia', 'New Caledonia', 'Niue', 'Tokelau', 'Wallis and Futuna'],
+  '#d89206',
+
 
   '#daa208',
 ];
 const COUNTRY_OUTLINE_COLOR = '#f5f5f5';
 
 const COUNTRY_COLORS: Record<string, string> = {
+  //Europe
   Albania: '#4bd472',
   'Cyprus No Mans Area': '#4bd472',
   Czechia: '#4bd472',
@@ -98,6 +116,35 @@ const COUNTRY_COLORS: Record<string, string> = {
   Liechtenstein: '#d89206',
   Slovakia: '#d89206',
   Slovenia: '#d89206',
+
+  //Oceania
+  Australia: '#4bd472',
+  Fiji: '#4bd472',
+  Kiribati: '#4bd472',
+  'Marshall Islands': '#4bd472',
+  Micronesia: '#4bd472',
+
+  Nauru: '#da0468',
+  'New Zealand': '#da0468',
+  Palau: '#da0468',
+  'Papua New Guinea': '#da0468',
+  Samoa: '#da0468',
+
+  'Solomon Islands': '#d22a04',
+  Tonga: '#d22a04',
+  Tuvalu: '#d22a04',
+  Vanuatu: '#d22a04',
+
+  'American Samoa': '#3807dc',
+  'Cook Islands': '#3807dc',
+  Guam: '#3807dc',
+
+  'French Polynesia': '#d89206',
+  'New Caledonia': '#d89206',
+  Niue: '#d89206',
+  Tokelau: '#d89206',
+  'Wallis and Futuna': '#d89206',
+  
 };
 
 const getCountryColor = (country: unknown) =>
@@ -106,7 +153,7 @@ const getCountryColor = (country: unknown) =>
 const ANSWER_LINE_SOURCE = 'answer-connector-source';
 const ANSWER_LINE_LAYER = 'answer-connector-layer';
 
-export interface EuropeMapRefHandle {
+export interface WorldMapRefHandle {
   remove: (r: Marker | Popup) => void;
   addMarker: (lngLat: LngLat) => Marker | null;
   addPopup: (lngLat: LngLat, content: string) => Popup | null;
@@ -125,30 +172,30 @@ export interface EuropeMapRefHandle {
   ) => Popup | null;
 }
 
-export type EuropeMapClickEvent = {
+export type WorldMapClickEvent = {
   country?: string;
   city?: string;
   point: Point;
   lngLat: LngLat;
 };
 
-export type EuropeMapDisplay = {
+export type WorldMapDisplay = {
   country?: boolean;
   city?: boolean;
   navigation?: boolean;
 };
 
 type MapProps = {
-  display?: EuropeMapDisplay;
+  display?: WorldMapDisplay;
   geojson: FeatureCollection<Geometry, GeoJsonProperties>;
 
   onLoaded?: () => void;
-  onClick?: (data: EuropeMapClickEvent) => void;
+  onClick?: (data: WorldMapClickEvent) => void;
 };
 
-export type EuropeMapProps = MapProps &
+export type WorldMapProps = MapProps &
   Omit<React.ComponentProps<'div'>, keyof MapProps | 'ref'> & {
-    ref?: React.Ref<EuropeMapRefHandle>;
+    ref?: React.Ref<WorldMapRefHandle>;
   };
 
 const updateSymbolVisibility = (map: MapGL, layer: LayerSpecification) => {
@@ -345,7 +392,7 @@ const createMap = (
   return map;
 };
 
-const EuropeMap = ({ ref, ...props }: EuropeMapProps) => {
+const WorldMap = ({ ref, ...props }: WorldMapProps) => {
   const { display, geojson, onClick, onLoaded, ...rest } = props;
 
   const mapContainer = useRef<HTMLDivElement>(null);
@@ -401,6 +448,27 @@ const EuropeMap = ({ ref, ...props }: EuropeMapProps) => {
       }
     };
   }, []);
+
+  useEffect(() => {
+    if (mapInstance.current && mapInstance.current!.isStyleLoaded()) {
+      //Update date on the map
+      const source = mapInstance.current.getSource('data') as GeoJSONSource | undefined;
+      if (source) {
+        source.setData(geojson);
+      } else {
+        mapInstance.current.addSource('data', { type: 'geojson', data: geojson });
+      }
+
+      console.log('za layer');
+      console.log(mapInstance.current.getLayer('data-layer'));
+
+      // Update paint properties
+      mapInstance.current.setPaintProperty('data-layer', 'fill-color', COUNTRY_FILL_COLOR);
+      mapInstance.current.setPaintProperty('country-outlines', 'line-color', COUNTRY_OUTLINE_COLOR);
+      mapInstance.current.setPaintProperty('highlight-fill', 'fill-color', COUNTRY_FILL_COLOR);
+      mapInstance.current.setPaintProperty('highlight-line', 'line-color', COUNTRY_OUTLINE_COLOR);
+    }
+  }, [geojson, COUNTRY_FILL_COLOR, COUNTRY_OUTLINE_COLOR]);
 
   useImperativeHandle(
     ref,
@@ -619,7 +687,7 @@ const EuropeMap = ({ ref, ...props }: EuropeMapProps) => {
           .setLngLat(lngLat)
           .setText(content)
           .addTo(mapInstance.current);
-          
+
         const popupElement = popup.getElement();
         popupElement.addEventListener('mouseenter', () => {
           popupElement.style.zIndex = '10';
@@ -647,4 +715,4 @@ const EuropeMap = ({ ref, ...props }: EuropeMapProps) => {
   return <div {...rest} ref={mapContainer} />;
 };
 
-export default EuropeMap;
+export default WorldMap;

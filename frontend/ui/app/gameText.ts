@@ -27,12 +27,12 @@ export const gameText = {
       icon: '🗺️',
       label: 'Kontinent',
       list: [
-        "Afrika",
-        "Azija",
-        "Evropa",
-        "Severna Amerika",
-        "Južna Amerika",
-        "Avstralija"
+        { game: "Africa", slo: "Afrika" },
+        { game: "Asia", slo: "Azija" },
+        { game: "Europe", slo: "Evropa" },
+        { game: "North America", slo: "Severna Amerika" },
+        { game: "South America", slo: "Južna Amerika" },
+        { game: "Oceania", slo: "Oceanija" }
       ]
     },
     startAction: 'Začni igrati',

@@ -2,16 +2,16 @@
 
 import { useEffect, useRef, useState } from 'react';
 import type {
-  EuropeMapClickEvent,
-  EuropeMapDisplay,
-  EuropeMapRefHandle,
+  WorldMapClickEvent,
+  WorldMapDisplay,
+  WorldMapRefHandle,
   QuestionFeedback,
 } from '@meridiani/components';
 import {
   Card,
   CardsModal,
   CountryGuessPanel,
-  EuropeMap,
+  WorldMap,
   FloatingPanel,
   GameButton,
   GameplayInstructions,
@@ -39,7 +39,7 @@ import {
 import { getMapGeoData } from '@/service/geoService';
 import { checkQuestionAnswer, getLeaderboard, getQuestionsForType } from '@/service/questionsService';
 import { formatCoordinates, formatPlaceName, formatTime, gameText } from './gameText';
-import { GAME_MODES, type GameMode, type GamePhase, type QuestionResult, useGame } from './useGame';
+import { GAME_MODES, GameContinents, type GameMode, type GamePhase, type QuestionResult, useGame } from './useGame';
 import { useAuth } from './useAuth';
 import AccountControls from './AccountControls';
 import AppLoadingSpinner from './AppLoadingSpinner';
@@ -71,7 +71,7 @@ const LEADERBOARD_TABS = GAME_MODES.filter((mode) => mode.kind === 'map').map(({
 const maxPointsPerQuestion = 1000;
 const pointsPerCountryHit = 1;
 const STOPWATCH_INTERVAL_MS = 100;
-const DEFAULT_DISPLAY: EuropeMapDisplay = { country: true };
+const DEFAULT_DISPLAY: WorldMapDisplay = { country: true };
 
 const errorMessage = (error: unknown) => (error instanceof Error ? error.message : gameText.errors.unknown);
 
@@ -79,13 +79,13 @@ function Game() {
   const [game, dispatch] = useGame();
   const auth = useAuth();
   const currentPlayer = auth.user?.username ?? gameText.playerName;
-  const mapRef = useRef<EuropeMapRefHandle>(null);
+  const mapRef = useRef<WorldMapRefHandle>(null);
   const gameStateRef = useRef(game.phase);
   const selectedMarker = useRef<Marker | null>(null);
   const checkingAnswer = useRef(false);
   const modeRequestId = useRef(0);
   const answerRequestId = useRef(0);
-  const [geojson, setGeojson] = useState(getBundledMapGeoData);
+  const [geojson, setGeojson] = useState(getBundledMapGeoData('Europe'));
   const [mapDataVersion, setMapDataVersion] = useState(0);
   const [isMapLoaded, setIsMapLoaded] = useState(false);
   const [isHelpOpen, setIsHelpOpen] = useState(false);
@@ -101,7 +101,7 @@ function Game() {
   const leaderboardRequestId = useRef(0);
   const [mapError, setMapError] = useState<string | null>(null);
   const [leaderboardError, setLeaderboardError] = useState<string | null>(null);
-  const [selectedContinent, setSelectedContinent] = useState<string>(gameText.modes.continents.list[3]);
+  const [selectedContinent, setSelectedContinent] = useState<GameContinents>(gameText.modes.continents.list[2].game);
   const gameState = game.phase;
   const display = game.activeMode?.display ?? DEFAULT_DISPLAY;
   const leaderboards =
@@ -182,12 +182,15 @@ function Game() {
     }
   };
 
-  const selectMode = async (mode: GameMode) => {
+  const selectMode = async (mode: GameMode, continent: GameContinents) => {
     resetGame('selecting');
     const requestId = ++modeRequestId.current;
     dispatch({ type: 'loading', modeId: mode.id });
+    console.log(continent);
+    console.log(mode);
     try {
-      const countryGuessGame = mode.kind === 'countryGuess' ? await createCountryGuessGame() : null;
+      const countryGuessGame = mode.kind === 'countryGuess' ? await createCountryGuessGame(continent) : null;
+      console.log(countryGuessGame);
       const questions = mode.kind === 'countryGuess' ? (countryGuessGame?.questions ?? []) : await getQuestionsForType(mode.type);
       if (requestId !== modeRequestId.current) return;
       if (questions.length === 0) {
@@ -209,7 +212,7 @@ function Game() {
     }
   };
 
-  const selectMapLocation = (data: EuropeMapClickEvent) => {
+  const selectMapLocation = (data: WorldMapClickEvent) => {
     if (game.phase !== 'started' || isCountryGuess || isAnswerSubmitted || checkingAnswer.current) {
       return;
     }
@@ -443,23 +446,27 @@ function Game() {
 
   useEffect(() => {
     const controller = new AbortController();
-    void getMapGeoData(controller.signal)
+    console.log('in selectedContitent getjson');
+    console.log(selectedContinent);
+    void getMapGeoData(selectedContinent, controller.signal)
       .then((mapData) => {
+        setGeojson(mapData);
+        console.log(mapData);
         if (gameStateRef.current !== 'ready') {
           return;
         }
         setIsMapLoaded(false);
-        setGeojson(mapData);
         setMapDataVersion((version) => version + 1);
       })
       .catch((error: unknown) => {
         if (!controller.signal.aborted) {
           setMapError(gameText.errors.mapApiFallback(errorMessage(error)));
         }
+        console.log('in error');
       });
 
     return () => controller.abort();
-  }, []);
+  }, [selectedContinent]);
 
   useEffect(() => {
     const requestId = ++leaderboardRequestId.current;
@@ -501,7 +508,7 @@ function Game() {
   return (
     <main className={styles.shell}>
       <div className={styles.map}>
-        <EuropeMap
+        <WorldMap
           key={mapDataVersion}
           ref={mapRef}
           geojson={geojson}
@@ -680,22 +687,22 @@ function Game() {
               <span className={styles.cardIcon}>{gameText.modes.continents.icon}</span>
               <span className={styles.cardDescription} style={{marginBottom: "1vh", marginTop:"-9px"}}>{gameText.modes.continents.description}</span>
 
-              <label className={styles.cardTitle} htmlFor="floating-position">
+              <label className={styles.cardTitle} htmlFor="select-continentes">
                   {gameText.modes.continents.label}
                 </label>
                 <select
-                  id="floating-position"
+                  id="select-continentes"
                   className={styles.select}
                   value={selectedContinent}
                   onChange={(event) => {
-                    const continent = gameText.modes.continents.list.find((option) => option === event.currentTarget.value);
+                    const continent = gameText.modes.continents.list.find((option) => option.game === event.currentTarget.selectedOptions[0].dataset.key);
                     if (continent) {
-                      setSelectedContinent(continent);
+                      setSelectedContinent(continent.game);
                     }
                   }}
                 >
                   {gameText.modes.continents.list.map((continent) => (
-                    <option key={continent}>{continent}</option>
+                    <option key={continent.game} data-key={continent.game} value={continent.game}>{continent.slo}</option>
                   ))}
                 </select>                      
             </Card>
@@ -703,7 +710,7 @@ function Game() {
           )}
         {!game.activeMode &&
           GAME_MODES.map((mode) => (
-            <Card key={mode.name} onClick={() => void selectMode(mode)}>
+            <Card key={mode.name} onClick={() => void selectMode(mode, selectedContinent)}>
               <span className={styles.cardIcon}>{mode.icon}</span>
               <span className={styles.cardTitle}>{mode.name}</span>
               <span className={styles.cardDescription}>{mode.description}</span>
