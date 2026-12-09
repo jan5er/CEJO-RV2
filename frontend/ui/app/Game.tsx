@@ -17,6 +17,7 @@ import {
   GameplayInstructions,
   Leaderboards,
   LoadingSpinner,
+  MapLegend,
   Overlay,
   PlayerScore,
   QuestionPanel,
@@ -28,8 +29,8 @@ import type {
   ResultSummaryContent,
 } from '@meridiani/components';
 import { getBundledMapGeoData } from '@/api/apiGeoService';
-import { getClimateStations } from '@/api/apiExploreService';
-import type { ClimateStationSummary } from '@/api/types';
+import { getClimateStations, getIndicatorValues } from '@/api/apiExploreService';
+import type { ClimateStationSummary, CountryIndicator, IndicatorValue } from '@/api/types';
 import {
   checkCountryGuess,
   createCountryGuessGame,
@@ -47,6 +48,7 @@ import AccountControls from './AccountControls';
 import AppLoadingSpinner from './AppLoadingSpinner';
 import AuthDialog from './AuthDialog';
 import ExplorePanel, { type ExploreCountry, type ExploreSelection } from './ExplorePanel';
+import { classBreaks, classColor, classLabels, CLASS_COLORS, INDICATORS } from './indicators';
 import MaturaMode from './MaturaMode';
 import ProfileDialog from './ProfileDialog';
 import PointsAward from './PointsAward';
@@ -110,6 +112,8 @@ function Game() {
   const [climateStations, setClimateStations] = useState<ClimateStationSummary[] | null>(null);
   const [exploreSelection, setExploreSelection] = useState<ExploreSelection | null>(null);
   const [exploreError, setExploreError] = useState<string | null>(null);
+  const [thematicIndicator, setThematicIndicator] = useState<CountryIndicator | null>(null);
+  const [indicatorValues, setIndicatorValues] = useState<Partial<Record<CountryIndicator, IndicatorValue[]>>>({});
   const [selectedContinent, setSelectedContinent] = useState<GameContinents>(gameText.modes.continents.list[2].game);
   const gameState = game.phase;
   const display = game.activeMode?.display ?? DEFAULT_DISPLAY;
@@ -168,6 +172,18 @@ function Game() {
         : undefined,
     [isExploring, climateStations, countries],
   );
+  const thematic = useMemo(() => {
+    const values = thematicIndicator ? indicatorValues[thematicIndicator] : undefined;
+    if (!isExploring || !thematicIndicator || !values || values.length === 0) return null;
+    const breaks = classBreaks(values.map((row) => row.value));
+    const countryColors: Record<string, string> = {};
+    for (const row of values) {
+      const country = countries.byIso3.get(row.iso3);
+      if (country) countryColors[country.name] = classColor(row.value, breaks);
+    }
+    const legend = classLabels(thematicIndicator, breaks).map((label, index) => ({ color: CLASS_COLORS[index], label }));
+    return { countryColors, legend };
+  }, [isExploring, thematicIndicator, indicatorValues, countries]);
   const notices = [mapError, exploreError, activeLeaderboardError, game.error].filter(
     (notice): notice is string => notice !== null,
   );
@@ -188,6 +204,7 @@ function Game() {
     checkingAnswer.current = false;
     clearMap();
     setExploreSelection(null);
+    setThematicIndicator(null);
     dispatch({ type: 'reset', phase });
   };
 
@@ -537,6 +554,22 @@ function Game() {
   }, [isExploring, climateStations]);
 
   useEffect(() => {
+    if (!thematicIndicator || indicatorValues[thematicIndicator]) return;
+    const controller = new AbortController();
+    void getIndicatorValues(thematicIndicator, controller.signal)
+      .then((values) => {
+        setIndicatorValues((cached) => ({ ...cached, [thematicIndicator]: values }));
+        setExploreError(null);
+      })
+      .catch((error: unknown) => {
+        if (!controller.signal.aborted) {
+          setExploreError(gameText.errors.loadIndicator(errorMessage(error)));
+        }
+      });
+    return () => controller.abort();
+  }, [thematicIndicator, indicatorValues]);
+
+  useEffect(() => {
     const requestId = ++leaderboardRequestId.current;
 
     void getLeaderboard(leaderboardModeId)
@@ -583,6 +616,7 @@ function Game() {
           display={display}
           style={{ width: '100vw', height: '100vh' }}
           points={stationPoints}
+          countryColors={thematic?.countryColors}
           onClick={selectMapLocation}
           onLoaded={() => setIsMapLoaded(true)}
         />
@@ -694,6 +728,25 @@ function Game() {
           )}
           {isAnswerSubmitted && !isCountryGuess && (
             <PointsAward points={game.questionResults[game.questionIndex].pointsEarned} />
+          )}
+          {isExploring && (
+            <FloatingPanel position="top-left" className={styles.thematicLegend}>
+              <MapLegend
+                title={gameText.explore.thematicTitle}
+                options={[
+                  { id: 'none', label: gameText.explore.thematicNone },
+                  ...INDICATORS.map((indicator) => ({ id: indicator, label: gameText.explore.indicators[indicator] })),
+                ]}
+                activeOptionId={thematicIndicator ?? 'none'}
+                onOptionChange={(id) => setThematicIndicator(id === 'none' ? null : (id as CountryIndicator))}
+                items={
+                  thematic
+                    ? [...thematic.legend, { color: '#d9d9d9', label: gameText.explore.thematicNoData }]
+                    : undefined
+                }
+                note={thematic ? gameText.explore.thematicNote : undefined}
+              />
+            </FloatingPanel>
           )}
           {isExploring && exploreSelection && (
             <FloatingPanel

@@ -2,8 +2,9 @@ import { useEffect, useState } from 'react';
 import { ClimateChart, InfoPanel, type InfoPanelFact } from '@meridiani/components';
 import { ApiError } from '@/api/api';
 import { getClimateStation, getCountryData } from '@/api/apiExploreService';
-import type { ClimateStation, CountryData, CountryIndicator } from '@/api/types';
+import type { ClimateStation, CountryData } from '@/api/types';
 import { gameText } from './gameText';
+import { formatIndicator, INDICATORS } from './indicators';
 import styles from './ExplorePanel.module.css';
 
 export type ExploreCountry = { iso3: string; iso2: string; name: string };
@@ -22,25 +23,10 @@ type Loaded =
   | { kind: 'city'; station: ClimateStation };
 
 const text = gameText.explore;
-const INDICATORS: CountryIndicator[] = ['population', 'area', 'gdp_per_capita', 'population_density'];
 
 const regionNames = new Intl.DisplayNames('sl', { type: 'region' });
 const integer = new Intl.NumberFormat('sl-SI', { maximumFractionDigits: 0 });
-const oneDecimal = new Intl.NumberFormat('sl-SI', { maximumFractionDigits: 1 });
 const twoDecimals = new Intl.NumberFormat('sl-SI', { maximumFractionDigits: 2 });
-
-const formatIndicator = (indicator: CountryIndicator, value: number) => {
-  switch (indicator) {
-    case 'population':
-      return value >= 1_000_000 ? `${twoDecimals.format(value / 1_000_000)} mio.` : integer.format(value);
-    case 'gdp_per_capita':
-      return `${integer.format(value)} USD`;
-    case 'area':
-      return `${integer.format(value)} km²`;
-    case 'population_density':
-      return `${oneDecimal.format(value)} preb./km²`;
-  }
-};
 
 const formatLatLng = (lat: number, lng: number) =>
   `${twoDecimals.format(Math.abs(lat))}° ${lat >= 0 ? 'S' : 'J'}, ${twoDecimals.format(Math.abs(lng))}° ${lng >= 0 ? 'V' : 'Z'}`;

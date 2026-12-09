@@ -213,6 +213,10 @@ export const gameText = {
     },
     climateTitle: (city: string) => `Klimatogram · ${city}`,
     countrySource: 'Vir: Svetovna banka (CC BY 4.0)',
+    thematicTitle: 'Tematska karta',
+    thematicNone: 'Brez',
+    thematicNoData: 'Ni podatkov',
+    thematicNote: 'Vir: Svetovna banka (CC BY 4.0), zadnje leto s podatki za vsako državo',
     climateSource: (start: number, end: number) => `Povprečja ${start}–${end}, vir: ERA5 prek Open-Meteo (CC BY 4.0)`,
   },
   errors: {
@@ -225,6 +229,7 @@ export const gameText = {
     checkAnswer: (error: string) => `Odgovora ni bilo mogoče preveriti. ${error}`,
     updateGame: (error: string) => `Igre ni bilo mogoče posodobiti. ${error}`,
     loadStations: (error: string) => `Mest s klimatogrami ni bilo mogoče naložiti. ${error}`,
+    loadIndicator: (error: string) => `Podatkov za tematsko karto ni bilo mogoče naložiti. ${error}`,
     loadPlace: (error: string) => `Podatkov ni bilo mogoče naložiti. ${error}`,
   },
   feedback: {

@@ -34,7 +34,7 @@ export function MapView() {
 }
 ```
 
-Available exports: `Card`, `CardsModal`, `ClimateChart`, `EuropeMap`, `FloatingPanel`, `GameButton`, `InfoPanel`,
+Available exports: `Card`, `CardsModal`, `ClimateChart`, `EuropeMap`, `FloatingPanel`, `GameButton`, `InfoPanel`, `MapLegend`,
 `GameplayInstructions`, `Leaderboards`, `LoadingSpinner`, `Modal`, `Overlay`,
 `PlayerScore`, `QuestionPanel`, and `ResultSummary`.
 
@@ -144,7 +144,13 @@ two or more options. `isLoading` shows a spinner and `message` shows a note such
 error. The panel scrolls when taller than `--info-panel-max-height`.
 
 `WorldMap` accepts `points`, a GeoJSON collection of points drawn as clickable dots.
-Clicking a dot passes its `id` property to `onClick` as `pointId`.
+Clicking a dot passes its `id` property to `onClick` as `pointId`. For a thematic
+(choropleth) map, pass `countryColors`, an object mapping each feature's `country`
+name to a color; countries without a color are gray. Omit it to restore the default
+colors.
+
+`MapLegend` lets the user pick what the map shows from `options` and explains the
+colors with `items` (`color` and `label`) and an optional source `note`.
 
 The stylesheet includes the component styles and design-token CSS variables. MapLibre's
 CSS is included in that stylesheet.

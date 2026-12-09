@@ -1,5 +1,5 @@
 import { requestJson } from './api';
-import type { ClimateStation, ClimateStationSummary, CountryData } from './types';
+import type { ClimateStation, ClimateStationSummary, CountryData, CountryIndicator, IndicatorValue } from './types';
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null;
@@ -57,4 +57,15 @@ export const getCountryData = async (iso3: string, signal?: AbortSignal): Promis
     throw new TypeError('API returned invalid country data');
   }
   return data as unknown as CountryData;
+};
+
+export const getIndicatorValues = async (indicator: CountryIndicator, signal?: AbortSignal): Promise<IndicatorValue[]> => {
+  const data = await requestJson(`/stats?indicator=${indicator}`, { signal });
+  if (
+    !Array.isArray(data) ||
+    !data.every((row) => isRecord(row) && typeof row.iso3 === 'string' && isStat(row))
+  ) {
+    throw new TypeError('API returned invalid indicator values');
+  }
+  return data as IndicatorValue[];
 };

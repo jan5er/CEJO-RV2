@@ -33,6 +33,8 @@ export type {
   LeaderboardTab,
   LeaderboardsProps,
 } from './components/Leaderboards';
+export { default as MapLegend } from './components/MapLegend';
+export type { MapLegendItem, MapLegendOption, MapLegendProps } from './components/MapLegend';
 export { default as LoadingSpinner } from './components/LoadingSpinner';
 export type { LoadingSpinnerProps } from './components/LoadingSpinner';
 export { default as Modal } from './components/Modal';

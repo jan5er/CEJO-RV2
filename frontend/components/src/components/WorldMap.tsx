@@ -418,6 +418,7 @@ const getCountryColor = (country: unknown) =>
 
 const ANSWER_LINE_SOURCE = 'answer-connector-source';
 const ANSWER_LINE_LAYER = 'answer-connector-layer';
+const MISSING_COUNTRY_COLOR = '#d9d9d9';
 const POINTS_SOURCE = 'points';
 const POINTS_LAYER = 'points-layer';
 const NO_POINTS: FeatureCollection<GeoJsonPoint> = { type: 'FeatureCollection', features: [] };
@@ -463,6 +464,8 @@ type MapProps = {
   display?: WorldMapDisplay;
   geojson: FeatureCollection<Geometry, GeoJsonProperties>;
   points?: FeatureCollection<GeoJsonPoint, GeoJsonProperties>;
+  // Barve po imenu države za tematsko karto; države brez barve so sive
+  countryColors?: Record<string, string> | null;
 
   onLoaded?: () => void;
   onClick?: (data: WorldMapClickEvent) => void;
@@ -613,9 +616,20 @@ const containsPoint = (
   return false;
 };
 
+const applyCountryFill = (map: MapGL, countryColors: Record<string, string> | null | undefined) => {
+  const [first, ...rest] = Object.entries(countryColors ?? {});
+  const fill: ExpressionSpecification | string = !countryColors
+    ? COUNTRY_FILL_COLOR
+    : first
+      ? ['match', ['get', 'country'], first[0], first[1], ...rest.flat(), MISSING_COUNTRY_COLOR]
+      : MISSING_COUNTRY_COLOR;
+  map.setPaintProperty('data-layer', 'fill-color', fill);
+  map.setPaintProperty('data-layer', 'fill-opacity', countryColors ? 0.85 : 0.38);
+};
+
 const createMap = (
   container: HTMLDivElement,
-  { display, geojson, points }: MapProps,
+  { display, geojson, points, countryColors }: MapProps,
 ): MapGL => {
   const map = new MapGL({
     container,
@@ -705,6 +719,8 @@ const createMap = (
       },
     });
 
+    applyCountryFill(map, countryColors);
+
     map.addSource(POINTS_SOURCE, { type: 'geojson', data: points ?? NO_POINTS });
     map.addLayer({
       id: POINTS_LAYER,
@@ -775,7 +791,7 @@ const centerToContinent = (geojson:  FeatureCollection<Geometry, GeoJsonProperti
 }
 
 const WorldMap = ({ ref, ...props }: WorldMapProps) => {
-  const { display, geojson, points, onClick, onLoaded, ...rest } = props;
+  const { display, geojson, points, countryColors, onClick, onLoaded, ...rest } = props;
 
   const mapContainer = useRef<HTMLDivElement>(null);
   const mapInstance = useRef<MapGL>(null);
@@ -783,6 +799,7 @@ const WorldMap = ({ ref, ...props }: WorldMapProps) => {
   const popups = useRef<Popup[]>([]);
   const handlersRef = useRef({ onClick, onLoaded });
   const geojsonRef = useRef(geojson);
+  const countryColorsRef = useRef(countryColors);
   const answerColorRef = useRef('#daa208');
   const navigationControl = useRef<NavigationControl | null>(null);
 
@@ -803,7 +820,7 @@ const WorldMap = ({ ref, ...props }: WorldMapProps) => {
 
   useEffect(() => {
     if (mapContainer.current && !mapInstance.current) {
-      const instance = createMap(mapContainer.current, { display, geojson, points });
+      const instance = createMap(mapContainer.current, { display, geojson, points, countryColors });
 
       instance.on('idle', () => handlersRef.current.onLoaded?.());
       instance.on('click', (event) => {
@@ -848,7 +865,7 @@ const WorldMap = ({ ref, ...props }: WorldMapProps) => {
       geojsonRef.current = geojson;
 
       // Update paint properties
-      mapInstance.current.setPaintProperty('data-layer', 'fill-color', COUNTRY_FILL_COLOR);
+      applyCountryFill(mapInstance.current, countryColorsRef.current);
       mapInstance.current.setPaintProperty('country-outlines', 'line-color', COUNTRY_OUTLINE_COLOR);
       mapInstance.current.setPaintProperty('highlight-fill', 'fill-color', COUNTRY_FILL_COLOR);
       mapInstance.current.setPaintProperty('highlight-line', 'line-color', COUNTRY_OUTLINE_COLOR);
@@ -856,6 +873,15 @@ const WorldMap = ({ ref, ...props }: WorldMapProps) => {
       centerToContinent(geojson, mapInstance.current);
     }
   }, [geojson]);
+
+  useEffect(() => {
+    countryColorsRef.current = countryColors;
+    const map = mapInstance.current;
+    if (!map) return;
+    const apply = () => applyCountryFill(map, countryColorsRef.current);
+    if (map.getLayer('data-layer')) apply();
+    else map.once('load', apply);
+  }, [countryColors]);
 
   useEffect(() => {
     const map = mapInstance.current;

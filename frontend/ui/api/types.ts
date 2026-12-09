@@ -218,3 +218,7 @@ export interface CountryData {
   stats: Record<CountryIndicator, CountryStat | null>;
   stations: ClimateStation[];
 }
+
+export interface IndicatorValue extends CountryStat {
+  iso3: string;
+}
