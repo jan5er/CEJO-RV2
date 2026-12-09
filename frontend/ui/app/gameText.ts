@@ -187,6 +187,34 @@ export const gameText = {
       pointsUnit: 'od 1',
     },
   },
+  explore: {
+    countryEyebrow: 'Država',
+    cityEyebrow: (country: string, capital: boolean) => (capital ? `Glavno mesto · ${country}` : country),
+    closeLabel: 'Zapri podatke',
+    loadingState: 'Nalaganje podatkov…',
+    stationsLabel: 'Mesta s klimatogramom',
+    noData: 'Za to območje še ni podatkov.',
+    showCountry: 'Pokaži podatke o državi',
+    indicators: {
+      population: 'Prebivalci',
+      gdp_per_capita: 'BDP na prebivalca',
+      area: 'Površina',
+      population_density: 'Gostota poselitve',
+    },
+    yearNote: (year: number) => `leto ${year}`,
+    elevationLabel: 'Nadmorska višina',
+    coordinatesLabel: 'Koordinate',
+    climate: {
+      months: ['jan', 'feb', 'mar', 'apr', 'maj', 'jun', 'jul', 'avg', 'sep', 'okt', 'nov', 'dec'],
+      temperature: 'Temperatura',
+      precipitation: 'Padavine',
+      annualSummary: (meanTemperature: string, totalPrecipitation: string) =>
+        `${meanTemperature} · ${totalPrecipitation} letno`,
+    },
+    climateTitle: (city: string) => `Klimatogram · ${city}`,
+    countrySource: 'Vir: Svetovna banka (CC BY 4.0)',
+    climateSource: (start: number, end: number) => `Povprečja ${start}–${end}, vir: ERA5 prek Open-Meteo (CC BY 4.0)`,
+  },
   errors: {
     unknown: 'Prišlo je do napake. Poskusi znova.',
     mapApiFallback: (error: string) =>
@@ -196,6 +224,8 @@ export const gameText = {
     loadQuestions: (error: string) => `Vprašanj ni bilo mogoče naložiti. ${error}`,
     checkAnswer: (error: string) => `Odgovora ni bilo mogoče preveriti. ${error}`,
     updateGame: (error: string) => `Igre ni bilo mogoče posodobiti. ${error}`,
+    loadStations: (error: string) => `Mest s klimatogrami ni bilo mogoče naložiti. ${error}`,
+    loadPlace: (error: string) => `Podatkov ni bilo mogoče naložiti. ${error}`,
   },
   feedback: {
     correct: 'Pravilno!',

@@ -188,3 +188,33 @@ export interface MaturaStats {
   topics: MaturaBreakdownRow[];
   regions: MaturaBreakdownRow[];
 }
+
+export type CountryIndicator = 'population' | 'gdp_per_capita' | 'area' | 'population_density';
+
+export interface CountryStat {
+  value: number;
+  year: number;
+}
+
+export interface ClimateStationSummary {
+  id: number;
+  iso3: string;
+  name: string;
+  capital: boolean;
+  lat: number;
+  lng: number;
+}
+
+export interface ClimateStation extends ClimateStationSummary {
+  elevation: number;
+  periodStart: number;
+  periodEnd: number;
+  temperature: number[];
+  precipitation: number[];
+}
+
+export interface CountryData {
+  iso3: string;
+  stats: Record<CountryIndicator, CountryStat | null>;
+  stations: ClimateStation[];
+}

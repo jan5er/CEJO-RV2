@@ -14,7 +14,15 @@ import {
 } from 'maplibre-gl';
 import styles from './WorldMap.module.css';
 import 'maplibre-gl/dist/maplibre-gl.css';
-import type { Feature, FeatureCollection, GeoJsonProperties, Geometry, LineString, Position } from 'geojson';
+import type {
+  Feature,
+  FeatureCollection,
+  GeoJsonProperties,
+  Geometry,
+  LineString,
+  Point as GeoJsonPoint,
+  Position,
+} from 'geojson';
 
 const INITIAL_VIEW = {
   center: [4, 52.5] as [number, number],
@@ -410,6 +418,9 @@ const getCountryColor = (country: unknown) =>
 
 const ANSWER_LINE_SOURCE = 'answer-connector-source';
 const ANSWER_LINE_LAYER = 'answer-connector-layer';
+const POINTS_SOURCE = 'points';
+const POINTS_LAYER = 'points-layer';
+const NO_POINTS: FeatureCollection<GeoJsonPoint> = { type: 'FeatureCollection', features: [] };
 
 export interface WorldMapRefHandle {
   remove: (r: Marker | Popup) => void;
@@ -433,6 +444,8 @@ export interface WorldMapRefHandle {
 export type WorldMapClickEvent = {
   country?: string;
   city?: string;
+  // Lastnost id kliknjene točke iz points
+  pointId?: string | number;
   point: Point;
   lngLat: LngLat;
 };
@@ -449,6 +462,7 @@ export type WorldMapDisplay = {
 type MapProps = {
   display?: WorldMapDisplay;
   geojson: FeatureCollection<Geometry, GeoJsonProperties>;
+  points?: FeatureCollection<GeoJsonPoint, GeoJsonProperties>;
 
   onLoaded?: () => void;
   onClick?: (data: WorldMapClickEvent) => void;
@@ -601,7 +615,7 @@ const containsPoint = (
 
 const createMap = (
   container: HTMLDivElement,
-  { display, geojson }: MapProps,
+  { display, geojson, points }: MapProps,
 ): MapGL => {
   const map = new MapGL({
     container,
@@ -690,6 +704,25 @@ const createMap = (
         'line-opacity': 0.95,
       },
     });
+
+    map.addSource(POINTS_SOURCE, { type: 'geojson', data: points ?? NO_POINTS });
+    map.addLayer({
+      id: POINTS_LAYER,
+      type: 'circle',
+      source: POINTS_SOURCE,
+      paint: {
+        'circle-radius': 5,
+        'circle-color': '#28334f',
+        'circle-stroke-color': '#fff',
+        'circle-stroke-width': 1.5,
+      },
+    });
+    map.on('mouseenter', POINTS_LAYER, () => {
+      map.getCanvas().style.cursor = 'pointer';
+    });
+    map.on('mouseleave', POINTS_LAYER, () => {
+      map.getCanvas().style.cursor = '';
+    });
   });
 
   return map;
@@ -742,7 +775,7 @@ const centerToContinent = (geojson:  FeatureCollection<Geometry, GeoJsonProperti
 }
 
 const WorldMap = ({ ref, ...props }: WorldMapProps) => {
-  const { display, geojson, onClick, onLoaded, ...rest } = props;
+  const { display, geojson, points, onClick, onLoaded, ...rest } = props;
 
   const mapContainer = useRef<HTMLDivElement>(null);
   const mapInstance = useRef<MapGL>(null);
@@ -770,11 +803,12 @@ const WorldMap = ({ ref, ...props }: WorldMapProps) => {
 
   useEffect(() => {
     if (mapContainer.current && !mapInstance.current) {
-      const instance = createMap(mapContainer.current, { display, geojson });
+      const instance = createMap(mapContainer.current, { display, geojson, points });
 
       instance.on('idle', () => handlersRef.current.onLoaded?.());
       instance.on('click', (event) => {
         const features = instance.queryRenderedFeatures(event.point);
+        const clickedPoint = features.find((feature) => feature.layer.id === POINTS_LAYER);
         const relevantFeatures = features.filter((feature) => feature.layer.id === 'data-layer');
         const clickedFeature =
           relevantFeatures.find((feature) => 'city' in feature.properties && 'country' in feature.properties) ??
@@ -784,6 +818,7 @@ const WorldMap = ({ ref, ...props }: WorldMapProps) => {
           lngLat: event.lngLat,
           point: event.point,
           city: clickedFeature?.properties.city,
+          pointId: clickedPoint?.properties.id,
           country: clickedFeature?.properties.country,
         });
       });
@@ -821,6 +856,14 @@ const WorldMap = ({ ref, ...props }: WorldMapProps) => {
       centerToContinent(geojson, mapInstance.current);
     }
   }, [geojson]);
+
+  useEffect(() => {
+    const map = mapInstance.current;
+    if (!map) return;
+    const apply = () => (map.getSource(POINTS_SOURCE) as GeoJSONSource | undefined)?.setData(points ?? NO_POINTS);
+    if (map.getSource(POINTS_SOURCE)) apply();
+    else map.once('load', apply);
+  }, [points]);
 
   // Prikaz se lahko spremeni med delovanjem (npr. ob izbiri načina igre), zato ga uveljavljamo v efektih
   useEffect(() => {

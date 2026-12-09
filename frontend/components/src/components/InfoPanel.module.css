@@ -1,0 +1,147 @@
+.panel {
+  composes: floatingSurface from '../shared.module.css';
+
+  display: grid;
+  gap: 1rem;
+  max-height: var(--info-panel-max-height, calc(100vh - 2.5rem));
+  overflow-y: auto;
+  padding: 1.1rem 1.2rem 1.2rem;
+  box-shadow: var(--shadow-floating);
+  color: var(--color-text-strong);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.flag {
+  display: flex;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 0.3rem;
+  box-shadow: 0 0 0 1px var(--color-border);
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.heading {
+  display: grid;
+  min-width: 0;
+  flex: 1;
+  gap: 0.2rem;
+}
+
+.eyebrow {
+  composes: eyebrow from '../shared.module.css';
+
+  --eyebrow-transform: uppercase;
+  --eyebrow-spacing: 0.1em;
+}
+
+.title {
+  margin: 0;
+  overflow-wrap: anywhere;
+  color: var(--color-text);
+  font-size: 1.35rem;
+  font-weight: 850;
+  line-height: 1.15;
+}
+
+.close {
+  composes: focusRing from '../shared.module.css';
+
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  flex-shrink: 0;
+  align-self: flex-start;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-card);
+  color: var(--color-muted);
+  cursor: pointer;
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+.close:hover {
+  color: var(--color-text);
+}
+
+.spinner {
+  min-height: 8rem;
+}
+
+.message {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.fact {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: 0.75rem;
+  background: var(--color-card);
+}
+
+.fact dt {
+  color: var(--color-muted);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.fact dd {
+  display: grid;
+  margin: 0;
+  color: var(--color-text);
+  font-size: 1rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.note {
+  color: var(--color-muted);
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.option {
+  composes: focusRing from '../shared.module.css';
+
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-text-strong);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.option[aria-pressed='true'] {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: #fff;
+}

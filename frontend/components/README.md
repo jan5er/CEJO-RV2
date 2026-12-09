@@ -34,7 +34,7 @@ export function MapView() {
 }
 ```
 
-Available exports: `Card`, `CardsModal`, `ClimateChart`, `EuropeMap`, `FloatingPanel`, `GameButton`,
+Available exports: `Card`, `CardsModal`, `ClimateChart`, `EuropeMap`, `FloatingPanel`, `GameButton`, `InfoPanel`,
 `GameplayInstructions`, `Leaderboards`, `LoadingSpinner`, `Modal`, `Overlay`,
 `PlayerScore`, `QuestionPanel`, and `ResultSummary`.
 
@@ -135,6 +135,16 @@ const content: ClimateChartContent = {
 
 The chart fills its container's width. Override `--climate-temperature` and
 `--climate-precipitation` on its class to change colors.
+
+`InfoPanel` shows details about a place: a `title`, optional `eyebrow` and `flag`, a
+grid of `facts` (`label`, `value` and an optional `note`), and any `children` below
+them, such as a `ClimateChart`. Pass `options` with `activeOptionId` and
+`onOptionChange` to let the user switch between items; the switcher appears only with
+two or more options. `isLoading` shows a spinner and `message` shows a note such as an
+error. The panel scrolls when taller than `--info-panel-max-height`.
+
+`WorldMap` accepts `points`, a GeoJSON collection of points drawn as clickable dots.
+Clicking a dot passes its `id` property to `onClick` as `pointId`.
 
 The stylesheet includes the component styles and design-token CSS variables. MapLibre's
 CSS is included in that stylesheet.

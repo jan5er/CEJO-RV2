@@ -283,3 +283,7 @@ button.account:focus-visible,
     transition: none;
   }
 }
+
+.explorePanel {
+  --info-panel-max-height: calc(100vh - 9rem);
+}

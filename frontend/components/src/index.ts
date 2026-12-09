@@ -24,6 +24,8 @@ export type {
   GameplayInstructionStep,
   GameplayInstructionsProps,
 } from './components/GameplayInstructions';
+export { default as InfoPanel } from './components/InfoPanel';
+export type { InfoPanelFact, InfoPanelOption, InfoPanelProps } from './components/InfoPanel';
 export { default as Leaderboards } from './components/Leaderboards';
 export type {
   LeaderboardContent,
