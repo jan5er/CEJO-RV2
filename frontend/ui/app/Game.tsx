@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import type {
   WorldMapClickEvent,
   WorldMapDisplay,
@@ -17,6 +17,7 @@ import {
   GameplayInstructions,
   Leaderboards,
   LoadingSpinner,
+  MapLegend,
   Overlay,
   PlayerScore,
   QuestionPanel,
@@ -28,6 +29,8 @@ import type {
   ResultSummaryContent,
 } from '@meridiani/components';
 import { getBundledMapGeoData } from '@/api/apiGeoService';
+import { getClimateStations, getIndicatorValues } from '@/api/apiExploreService';
+import type { ClimateStationSummary, CountryIndicator, IndicatorValue } from '@/api/types';
 import {
   checkCountryGuess,
   createCountryGuessGame,
@@ -44,6 +47,8 @@ import { useAuth } from './useAuth';
 import AccountControls from './AccountControls';
 import AppLoadingSpinner from './AppLoadingSpinner';
 import AuthDialog from './AuthDialog';
+import ExplorePanel, { type ExploreCountry, type ExploreSelection } from './ExplorePanel';
+import { classBreaks, classColor, classLabels, CLASS_COLORS, INDICATORS } from './indicators';
 import MaturaMode from './MaturaMode';
 import ProfileDialog from './ProfileDialog';
 import PointsAward from './PointsAward';
@@ -104,6 +109,11 @@ function Game() {
   const leaderboardRequestId = useRef(0);
   const [mapError, setMapError] = useState<string | null>(null);
   const [leaderboardError, setLeaderboardError] = useState<string | null>(null);
+  const [climateStations, setClimateStations] = useState<ClimateStationSummary[] | null>(null);
+  const [exploreSelection, setExploreSelection] = useState<ExploreSelection | null>(null);
+  const [exploreError, setExploreError] = useState<string | null>(null);
+  const [thematicIndicator, setThematicIndicator] = useState<CountryIndicator | null>(null);
+  const [indicatorValues, setIndicatorValues] = useState<Partial<Record<CountryIndicator, IndicatorValue[]>>>({});
   const [selectedContinent, setSelectedContinent] = useState<GameContinents>(gameText.modes.continents.list[2].game);
   const gameState = game.phase;
   const display = game.activeMode?.display ?? DEFAULT_DISPLAY;
@@ -125,13 +135,56 @@ function Game() {
   const isMatura = game.activeMode?.kind === 'matura';
   // Prosti način in matura nimata vprašanj na zemljevidu, točk ali premora
   const isSandbox = game.activeMode?.kind === 'sandbox' || isMatura;
+  const isExploring = game.activeMode?.kind === 'sandbox' && game.phase === 'started';
   const isCountryGuessRunning = isCountryGuess && game.phase === 'started';
   const highlightedCountries =
     (isCountryGuessRunning || (isCountryGuess && isPaused)) && currentQuestion && 'mapCountries' in currentQuestion
       ? currentQuestion.mapCountries
       : null;
   const lastResult = game.questionResults[game.questionResults.length - 1];
-  const notices = [mapError, activeLeaderboardError, game.error].filter(
+  const countries = useMemo(() => {
+    const byIso3 = new Map<string, ExploreCountry>();
+    const byName = new Map<string, ExploreCountry>();
+    for (const feature of geojson.features) {
+      const iso3 = feature.properties?.['ISO3166-1-Alpha-3'];
+      const iso2 = feature.properties?.['ISO3166-1-Alpha-2'];
+      const name = feature.properties?.country;
+      if (typeof iso3 !== 'string' || typeof iso2 !== 'string' || typeof name !== 'string' || iso3 === '-99') continue;
+      const country = { iso3, iso2, name };
+      byIso3.set(iso3, country);
+      byName.set(name, country);
+    }
+    return { byIso3, byName };
+  }, [geojson]);
+  const stationPoints = useMemo(
+    () =>
+      isExploring && climateStations
+        ? {
+            type: 'FeatureCollection' as const,
+            features: climateStations
+              .filter((station) => countries.byIso3.has(station.iso3))
+              .map((station) => ({
+                type: 'Feature' as const,
+                properties: { id: station.id },
+                geometry: { type: 'Point' as const, coordinates: [station.lng, station.lat] },
+              })),
+          }
+        : undefined,
+    [isExploring, climateStations, countries],
+  );
+  const thematic = useMemo(() => {
+    const values = thematicIndicator ? indicatorValues[thematicIndicator] : undefined;
+    if (!isExploring || !thematicIndicator || !values || values.length === 0) return null;
+    const breaks = classBreaks(values.map((row) => row.value));
+    const countryColors: Record<string, string> = {};
+    for (const row of values) {
+      const country = countries.byIso3.get(row.iso3);
+      if (country) countryColors[country.name] = classColor(row.value, breaks);
+    }
+    const legend = classLabels(thematicIndicator, breaks).map((label, index) => ({ color: CLASS_COLORS[index], label }));
+    return { countryColors, legend };
+  }, [isExploring, thematicIndicator, indicatorValues, countries]);
+  const notices = [mapError, exploreError, activeLeaderboardError, game.error].filter(
     (notice): notice is string => notice !== null,
   );
   
@@ -150,6 +203,8 @@ function Game() {
     answerRequestId.current += 1;
     checkingAnswer.current = false;
     clearMap();
+    setExploreSelection(null);
+    setThematicIndicator(null);
     dispatch({ type: 'reset', phase });
   };
 
@@ -221,6 +276,15 @@ function Game() {
   };
 
   const selectMapLocation = (data: WorldMapClickEvent) => {
+    if (isExploring) {
+      const country = data.country ? countries.byName.get(data.country) : undefined;
+      if (data.pointId !== undefined) {
+        setExploreSelection({ kind: 'city', stationId: Number(data.pointId) });
+      } else if (country) {
+        setExploreSelection({ kind: 'country', iso3: country.iso3 });
+      }
+      return;
+    }
     if (game.phase !== 'started' || isCountryGuess || isSandbox || isAnswerSubmitted || checkingAnswer.current) {
       return;
     }
@@ -474,6 +538,38 @@ function Game() {
   }, [selectedContinent]);
 
   useEffect(() => {
+    if (!isExploring || climateStations) return;
+    const controller = new AbortController();
+    void getClimateStations(controller.signal)
+      .then((stations) => {
+        setClimateStations(stations);
+        setExploreError(null);
+      })
+      .catch((error: unknown) => {
+        if (!controller.signal.aborted) {
+          setExploreError(gameText.errors.loadStations(errorMessage(error)));
+        }
+      });
+    return () => controller.abort();
+  }, [isExploring, climateStations]);
+
+  useEffect(() => {
+    if (!thematicIndicator || indicatorValues[thematicIndicator]) return;
+    const controller = new AbortController();
+    void getIndicatorValues(thematicIndicator, controller.signal)
+      .then((values) => {
+        setIndicatorValues((cached) => ({ ...cached, [thematicIndicator]: values }));
+        setExploreError(null);
+      })
+      .catch((error: unknown) => {
+        if (!controller.signal.aborted) {
+          setExploreError(gameText.errors.loadIndicator(errorMessage(error)));
+        }
+      });
+    return () => controller.abort();
+  }, [thematicIndicator, indicatorValues]);
+
+  useEffect(() => {
     const requestId = ++leaderboardRequestId.current;
 
     void getLeaderboard(leaderboardModeId)
@@ -519,6 +615,8 @@ function Game() {
           geojson={geojson}
           display={display}
           style={{ width: '100vw', height: '100vh' }}
+          points={stationPoints}
+          countryColors={thematic?.countryColors}
           onClick={selectMapLocation}
           onLoaded={() => setIsMapLoaded(true)}
         />
@@ -630,6 +728,41 @@ function Game() {
           )}
           {isAnswerSubmitted && !isCountryGuess && (
             <PointsAward points={game.questionResults[game.questionIndex].pointsEarned} />
+          )}
+          {isExploring && (
+            <FloatingPanel position="top-left" className={styles.thematicLegend}>
+              <MapLegend
+                title={gameText.explore.thematicTitle}
+                options={[
+                  { id: 'none', label: gameText.explore.thematicNone },
+                  ...INDICATORS.map((indicator) => ({ id: indicator, label: gameText.explore.indicators[indicator] })),
+                ]}
+                activeOptionId={thematicIndicator ?? 'none'}
+                onOptionChange={(id) => setThematicIndicator(id === 'none' ? null : (id as CountryIndicator))}
+                items={
+                  thematic
+                    ? [...thematic.legend, { color: '#d9d9d9', label: gameText.explore.thematicNoData }]
+                    : undefined
+                }
+                note={thematic ? gameText.explore.thematicNote : undefined}
+              />
+            </FloatingPanel>
+          )}
+          {isExploring && exploreSelection && (
+            <FloatingPanel
+              position="bottom-right"
+              mobilePosition="bottom-center"
+              priority="high"
+              className={styles.explorePanel}
+            >
+              <ExplorePanel
+                key={exploreSelection.kind === 'city' ? `city-${exploreSelection.stationId}` : exploreSelection.iso3}
+                selection={exploreSelection}
+                findCountry={(iso3) => countries.byIso3.get(iso3)}
+                onSelect={setExploreSelection}
+                onClose={() => setExploreSelection(null)}
+              />
+            </FloatingPanel>
           )}
           {isCountryGuessRunning && currentQuestion && (
             <FloatingPanel position="left-center" mobilePosition="bottom-center">

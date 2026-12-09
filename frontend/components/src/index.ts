@@ -4,6 +4,8 @@ export { default as Card } from './components/Card';
 export type { CardProps } from './components/Card';
 export { default as CardsModal } from './components/CardsModal';
 export type { CardsModalProps } from './components/CardsModal';
+export { default as ClimateChart } from './components/ClimateChart';
+export type { ClimateChartContent, ClimateChartProps } from './components/ClimateChart';
 export { default as CountryGuessPanel } from './components/CountryGuessPanel';
 export type { CountryGuessPanelProps } from './components/CountryGuessPanel';
 export { default as WorldMap } from './components/WorldMap';
@@ -22,6 +24,8 @@ export type {
   GameplayInstructionStep,
   GameplayInstructionsProps,
 } from './components/GameplayInstructions';
+export { default as InfoPanel } from './components/InfoPanel';
+export type { InfoPanelFact, InfoPanelOption, InfoPanelProps } from './components/InfoPanel';
 export { default as Leaderboards } from './components/Leaderboards';
 export type {
   LeaderboardContent,
@@ -29,6 +33,8 @@ export type {
   LeaderboardTab,
   LeaderboardsProps,
 } from './components/Leaderboards';
+export { default as MapLegend } from './components/MapLegend';
+export type { MapLegendItem, MapLegendOption, MapLegendProps } from './components/MapLegend';
 export { default as LoadingSpinner } from './components/LoadingSpinner';
 export type { LoadingSpinnerProps } from './components/LoadingSpinner';
 export { default as Modal } from './components/Modal';

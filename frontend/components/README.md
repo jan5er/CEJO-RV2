@@ -34,7 +34,7 @@ export function MapView() {
 }
 ```
 
-Available exports: `Card`, `CardsModal`, `EuropeMap`, `FloatingPanel`, `GameButton`,
+Available exports: `Card`, `CardsModal`, `ClimateChart`, `EuropeMap`, `FloatingPanel`, `GameButton`, `InfoPanel`, `MapLegend`,
 `GameplayInstructions`, `Leaderboards`, `LoadingSpinner`, `Modal`, `Overlay`,
 `PlayerScore`, `QuestionPanel`, and `ResultSummary`.
 
@@ -109,6 +109,48 @@ const content: LeaderboardContent = {
 Tabs are optional and generic: the consuming application supplies their IDs and
 labels, tracks the active tab, and loads the matching entries. `isLoading` and
 `loadingLabel` can be used while those entries are being fetched.
+
+`ClimateChart` draws 12 monthly precipitation bars and a temperature line. The left
+axis is in °C and the right in mm; both share gridlines and precipitation starts on the
+0 °C line. Month labels and legend text come from `content`, and `annualSummary` is
+optional:
+
+```tsx
+import { ClimateChart, type ClimateChartContent } from 'map-component';
+
+const content: ClimateChartContent = {
+  months: ['jan', 'feb', 'mar', 'apr', 'maj', 'jun', 'jul', 'avg', 'sep', 'okt', 'nov', 'dec'],
+  temperature: 'Temperatura',
+  precipitation: 'Padavine',
+  annualSummary: (meanTemperature, totalPrecipitation) => <>{meanTemperature} · {totalPrecipitation} letno</>,
+};
+
+<ClimateChart
+  title="Ljubljana"
+  temperature={[0.4, 2.9, 5.9, 10.2, 14.2, 20.1, 21.6, 21.2, 16.3, 11.5, 5.9, 1.5]}
+  precipitation={[85.7, 85.2, 83, 83.8, 140.3, 82.5, 97.5, 88.5, 149, 114.3, 137.2, 98.9]}
+  content={content}
+/>;
+```
+
+The chart fills its container's width. Override `--climate-temperature` and
+`--climate-precipitation` on its class to change colors.
+
+`InfoPanel` shows details about a place: a `title`, optional `eyebrow` and `flag`, a
+grid of `facts` (`label`, `value` and an optional `note`), and any `children` below
+them, such as a `ClimateChart`. Pass `options` with `activeOptionId` and
+`onOptionChange` to let the user switch between items; the switcher appears only with
+two or more options. `isLoading` shows a spinner and `message` shows a note such as an
+error. The panel scrolls when taller than `--info-panel-max-height`.
+
+`WorldMap` accepts `points`, a GeoJSON collection of points drawn as clickable dots.
+Clicking a dot passes its `id` property to `onClick` as `pointId`. For a thematic
+(choropleth) map, pass `countryColors`, an object mapping each feature's `country`
+name to a color; countries without a color are gray. Omit it to restore the default
+colors.
+
+`MapLegend` lets the user pick what the map shows from `options` and explains the
+colors with `items` (`color` and `label`) and an optional source `note`.
 
 The stylesheet includes the component styles and design-token CSS variables. MapLibre's
 CSS is included in that stylesheet.

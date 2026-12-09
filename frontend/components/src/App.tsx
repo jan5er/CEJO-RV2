@@ -4,6 +4,7 @@ import './App.css';
 import './theme.css';
 import Card from './components/Card';
 import CardsModal from './components/CardsModal';
+import ClimateChart, { type ClimateChartContent } from './components/ClimateChart';
 import WorldMap, {
   type WorldMapClickEvent,
   type WorldMapDisplay,
@@ -75,6 +76,40 @@ const GAME_MODES = [
   },
 ];
 
+const CLIMATE_CITIES = [
+  {
+    name: 'Ljubljana',
+    temperature: [0.4, 2.9, 5.9, 10.2, 14.2, 20.1, 21.6, 21.2, 16.3, 11.5, 5.9, 1.5],
+    precipitation: [85.7, 85.2, 83.0, 83.8, 140.3, 82.5, 97.5, 88.5, 149.0, 114.3, 137.2, 98.9],
+  },
+  {
+    name: 'Ulaanbaatar',
+    temperature: [-18.7, -14.8, -4.1, 3.3, 10.0, 16.4, 18.9, 16.0, 10.2, 0.5, -9.2, -17.1],
+    precipitation: [2.3, 3.0, 8.9, 16.4, 27.4, 53.0, 82.4, 94.8, 43.8, 12.9, 11.4, 3.4],
+  },
+  {
+    name: 'Conakry',
+    temperature: [27.0, 27.1, 27.2, 27.5, 27.5, 26.5, 25.4, 25.3, 25.7, 26.3, 27.1, 27.4],
+    precipitation: [1.1, 0.1, 2.1, 10.3, 111.1, 352.7, 904.5, 829.4, 570.6, 264.6, 113.3, 8.3],
+  },
+  {
+    name: 'Cairo',
+    temperature: [14.1, 15.2, 18.5, 22.6, 26.8, 29.8, 31.2, 31.0, 29.0, 25.2, 20.7, 16.3],
+    precipitation: [4.1, 6.1, 9.1, 2.1, 0.2, 0.4, 0.0, 0.1, 0.1, 3.6, 1.8, 5.8],
+  },
+];
+
+const CLIMATE_CONTENT: ClimateChartContent = {
+  months: ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'],
+  temperature: 'Temperature',
+  precipitation: 'Precipitation',
+  annualSummary: (meanTemperature, totalPrecipitation) => (
+    <>
+      {meanTemperature} · {totalPrecipitation}/year
+    </>
+  ),
+};
+
 const LEADERBOARD_CONTENT: LeaderboardContent = {
   eyebrow: 'THE CLASSROOM CHALLENGE',
   title: 'Top explorers',
@@ -132,6 +167,7 @@ const App = () => {
   const [selectedMode, setSelectedMode] = useState<string>('Capital Cities');
   const [activeButton, setActiveButton] = useState<GameButtonType>('start');
   const [isSpinnerOpen, setIsSpinnerOpen] = useState(false);
+  const [climateCity, setClimateCity] = useState(CLIMATE_CITIES[0]);
   const [isOverlayOpen, setIsOverlayOpen] = useState(true);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isCardsModalOpen, setIsCardsModalOpen] = useState(false);
@@ -342,6 +378,36 @@ const App = () => {
                   Preview spinner <span aria-hidden="true">↗</span>
                 </button>
               </div>
+            </div>
+
+            <div className={styles.sampleCard}>
+              <div className={styles.sampleHeader}>
+                <div>
+                  <p className={styles.sampleEyebrow}>ERA5 · 2016–2025 MONTHLY MEANS</p>
+                  <h3>ClimateChart</h3>
+                </div>
+                <span className={styles.componentTag}>ClimateChart</span>
+              </div>
+              <div className={styles.mapToolbar}>
+                {CLIMATE_CITIES.map((city) => (
+                  <label key={city.name}>
+                    <input
+                      type="radio"
+                      name="climate-city"
+                      checked={climateCity === city}
+                      onChange={() => setClimateCity(city)}
+                    />{' '}
+                    {city.name}
+                  </label>
+                ))}
+              </div>
+              <ClimateChart
+                className={styles.climateChart}
+                title={climateCity.name}
+                temperature={climateCity.temperature}
+                precipitation={climateCity.precipitation}
+                content={CLIMATE_CONTENT}
+              />
             </div>
           </section>
 
