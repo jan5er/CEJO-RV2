@@ -1123,3 +1123,7 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+.climateChart {
+  max-width: 520px;
+}
